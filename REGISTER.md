@@ -17,7 +17,11 @@ Results quoted are discovery period (2010-2022) unless stated.
 | L2 measurement M1-M5, M9 | entry study, lifecycle attribution, exits, interaction, mature winners, cohort | RUN | cta003/main_l2.py, wplib.py, wpcfg.py | 4184e1f5, 966218cf, 7fbf89a4; fe945719 INVALID |
 | L2 policy arms | A1a A1b A2D A2S A2DS A3 (+0.5/2) | A2D ACCEPTED as candidate; others ARCHIVED | same, cfg POLICY/LVL | see infrastructure/qc_backtests_register.tsv |
 | L3 | entry x management 2x2, weekly rebalancing, A2-D attribution, controlled interaction | RUN; Q05 ARCHIVED; weekly promising, mechanism unexplained | cta003/main_l3.py ck 207769312, wplib3.py ck 133656336, wpcfg3.py | 4ae75d7c ... 08f71933 |
-
+| CTA-LIFE-ATTR-002 | incremental lifecycle attribution, medium-exit counterfactual | RUN: A2-D adds most in 61-130 and 131+ bands; continuation beyond session 60 +6.88M (t 1.22), weekly +10.39M (t 1.30) | experiments/CTA-LIFE-ATTR-002 | LA, LW |
+| CTA-RESIZE-001 | value of established-position resizes; weekly gap P&L | RUN: reductions not followed by mean reversion; total resize value negative (rounding residual largest); weekly gain from holding more than target | experiments/CTA-RESIZE-001 | RA-RD |
+| CTA-WEEKLY-RISK-001 | weekly at comparable ex-ante risk; weekday robustness | RUN: weekday-robust (+1.0 to +1.8 pp/yr) but at matched ex-ante risk +0.29 pp/yr, t 1.06; challenger does not meet the selection rule | experiments/CTA-WEEKLY-RISK-001 | W0-W6 |
+| CTA-COST-STRESS-001 | 2x, 3x slippage, roll legs 3x | RUN: A2-D minus base +1.5 to +1.7 pp/yr, t >= 3.4 in all scenarios; base near zero at 3x; weekly has the smallest cost drag | experiments/CTA-COST-STRESS-001 | CB*, CD*, CW* |
+| CTA-ENTRY-FORM-001 stage 1 | E1-E4 entry representations vs E0 and same-year null (EXPLORATORY) | NEGATIVE: no timing value for any representation; E4 timing worse than random (t -4.2 to -5.3); stage 2 not run | experiments/CTA-ENTRY-FORM-001 | EF1 |
 ## Equity / WuPhase programme (to migrate from the Claude project and QC projects)
 STATE-001 (closed failed), RD-001, ENGINE v1-v3, Strategy v1 and controls, REC15 findings, OBS-001, TEST-001,
 LIFE-001 architecture rev2-3.3, b0-A to b0-E, BUILD1, reconciliations, C-001, M-001 v1.0/v1.1 (waiting for a research

@@ -14,3 +14,6 @@
 | 2026-11-28 | Maturity x pullback resilience recorded as a session-weighted finding only; vanishes under equal-trade weighting with controls | L3 inference |
 | 2026-11-28 | Repository wuphase-quant-research approved; research node for mechanism discovery, native LEAN for validation | |
 | 2026-11-28 | Validation categories: previously inspected periods with unseen policies; reserved markets with confirmed or uncertain exposure; prospective observations after freeze | holdouts/ |
+| 2026-11-28 (Claude, per registered rule) | A2-D remains PRIMARY: the weekly challenger fails the fixed selection rule at matched ex-ante risk (W2 +0.29 pp/yr, t 1.06) | CTA-FINAL-PROTOCOL rule; for Bowen to confirm |
+| 2026-11-28 (Claude, per protocol) | Entry representations E1-E4 archived; stage 2 of CTA-ENTRY-FORM-001 not run | stage 1 negative |
+| 2026-11-28 (Claude) | Registered discovery sequence complete; no further discovery experiments added without a decision-log entry | CTA-FINAL-PROTOCOL |
