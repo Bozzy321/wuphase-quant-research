@@ -5,7 +5,7 @@ Validity: every measurement copy reproduced its recorded final equity exactly (A
 ## Part A: executed resizes of established positions
 | | A2-D daily | Base daily | A2-D weekly | Base weekly |
 |---|---|---|---|---|
-| Resize events (established) | 17,917 | 16,727 | 5,596 | ~4,690 |
+| Resize orders in established positions (events with complete 21-session windows) | 17,917 (17,837) | 16,727 (16,651) | 5,596 (5,563) | n/a (4,690) |
 | Decreases: move vs matched controls h5 / h21 (daily sigma) | -0.06 (t -2.0) / +0.02 (t 0.2) | +0.05 (t 1.5) / +0.30 (t 5.1) | -0.11 (t -4.9) / +0.01 (t 0.1) | -0.08 (t -4.8) / +0.12 (t 1.7) |
 | Increases: move vs matched h5 / h21 | +0.07 (t 1.8) / +0.26 (t 2.0) | +0.12 (t 3.7) / +0.41 (t 5.1) | +0.11 (t 2.8) / -0.08 (t -1.1) | +0.18 (t 3.6) / +0.07 (t 2.2) |
 | Sum of change value vs keeping previous exposure, net of the change's cost, h5 / h21 | -5.17M (t -3.2) / -10.86M (t -2.8) | -4.82M (t -3.4) / -10.19M (t -2.9) | -2.72M (t -2.6) / -10.02M (t -2.2) | -2.12M (t -2.9) / -7.53M (t -1.8) |
