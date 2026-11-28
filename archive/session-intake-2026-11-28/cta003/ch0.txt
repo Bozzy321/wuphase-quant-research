@@ -1,0 +1,241 @@
+# =============================================================================================================
+# WUPHASE CTA-BASE-002 V1 (one file, QC backtest). No ObjectStore. Touches no other project.
+#
+# FROZEN BEFORE THE FIRST RUN (28 Nov 2026). Nothing below is tuned on results.
+#
+# DATA DISCIPLINE
+#   Discovery window: data from Jun 2009 (QC futures start) to 31 Dec 2022. END is hard coded.
+#   Sealed time holdout: 1 Jan 2023 onward. Not run until this file's spec is frozen and hashed. Exposure note:
+#     CTA-BASE-001 builds 3-6 and the V0 pilot printed whole-period money tables, so no period is pristine for CTA
+#     returns in general; no result of the risk engine below has ever been seen on any period.
+#   Sealed market holdout (never loaded by any WuPhase run): 6C 6S ZL ZM HO RB PL PA YM HE.
+#   Walk-forward: the only fitted object (HAR weights, variant H) is refitted on 1 January each year from resolved
+#     past observations only, and scored on that year.
+#
+# EXECUTION (fixes V0 defects D2-D7)
+#   Own contract selection from the chain: liquid cycle months only; roll 5 business days before first notice
+#   (rates, metals, grains) or before expiry (everything else). One decision per day at 19:00 New York, after every
+#   market's daily bar. A contract with no price is never ordered. Every fill is reconciled by an independent ledger.
+#
+# SIGNAL (same in every variant): CTA-BASE-001's forecast. f_h = (P_t - P_{t-h}) / (sigma_pts sqrt h), h = 20, 60,
+#   130, 260 on the back-adjusted series; F = clip(1.568 x mean f_h, +/-2). sigma_pts from the baseline EWMA (com 60).
+# SIZING: equal risk per asset class then per market, IDM = 1/sqrt(x'Cx) capped 2.5 (C: 252 sessions), 10% annual
+#   target at |F| = 1, 2x notional cap per market, 10% buffer. The daily $ risk per contract that divides the target
+#   is the ONLY thing that differs by VARIANT:
+#     B   baseline: EWMA of squared $ changes, centre of mass 60 (CTA-BASE-001)
+#     S   sigma*: equal-weight mean of EWMA variances with half-lives 1, 5, 10, 21 sessions (all updated every session)
+#     SA  adverse sigma*: the same four horizons on moves against the position only (2 x semi-variance), floored at
+#         half of sigma* so a one-way trend cannot produce an unbounded position
+#     H   HAR walk-forward forecast of the next 21 sessions' variance (refitted yearly, past only)
+#
+# REGISTERED TESTS
+#   R1  forecasting (all variants print it): QLIKE of the next 5 and 21 sessions' realised variance, S and H against B,
+#       per market-year. PASS: mean yearly difference < 0, t <= -2 across years, negative in 2010-2015 and 2016-2022.
+#       REJECTED: mean > 0 and t >= 2. Otherwise INCONCLUSIVE.
+#   R2  sizing (compare the four runs): yearly return difference against B, same rule; plus winner capture (top 10% of
+#       position episodes' share of positive P&L) and giveback. No variant is promoted on CAGR alone.
+#   R3  volatility shape (exploratory, measurement only): for |F| >= 1, trend-aligned forward 21-session move in
+#       volatility units when weekly vol is above monthly (expanding) against below (calming).
+#   R4  correlation shock (exploratory, measurement only): mean pairwise correlation over 21 sessions minus over 126,
+#       against the book's forward 21-session return.
+# Output goes to runtime statistics (QC's 100 KB log cap is not used).
+# CTA-BASE-003 C1 adds two corrections, each behind a flag (both False reproduces frozen B exactly):
+#   DATAFIX  The OPEN_INTEREST continuous series is flat on 20% of FX sessions and 12% of SI sessions because LEAN maps
+#            to thin off-cycle contracts. With DATAFIX the forecast and risk series are built from day-on-day changes of
+#            the contract our own roll rule selects (liquid cycle months, the contract we trade). On a roll the change
+#            is still measured on the outgoing contract, so no roll gap enters the series. A day with no bar for that
+#            contract adds nothing (no invented flat day); the next bar carries the whole move.
+#   BUFFIX   Frozen B traded whenever the rounded target changed sign, bypassing the buffer, and sized the buffer as
+#            10% of the current target (which shrinks to nothing near F = 0). With BUFFIX the buffer is 10% of the
+#            position the market would hold at |F| = 1 (the spec's own sizing unit), floor 0.5 contract, applied the
+#            same way whatever the sign. The 10% is the frozen spec's number; nothing is retuned.
+# V1-D adds measurement only (PATH-A anatomy, ATTRIBUTION, execution distribution, ledger reconciliation, FX/SI data
+# check). With VARIANT B and SIGNAL MAIN it must reproduce V1-B's trades exactly (final equity 15,606,925).
+# =============================================================================================================
+from AlgorithmImports import *
+import math
+import time as _time
+import traceback
+from collections import defaultdict, deque, Counter
+from datetime import datetime, timedelta
+
+import numpy as np
+
+VERSION = "WuPhase CTA-BASE-003 C1 (data and buffer corrections, 28 Nov 2026)"
+DATAFIX = False                 # True: forecast and risk series built from the liquid contract our own roll rule selects
+BUFFIX = False                  # True: buffer = 10% of the market's |F|=1 position (floor 0.5 contract), no sign override
+VARIANT = "B"
+SIGNAL = "MAIN"                 # MAIN (frozen B) or S20 / S60 / S130 / S260 (CTA-SPEED single horizons)
+START, END = (2009, 6, 1), (2022, 12, 31)
+MARKETS = {"equity": ["ES", "NQ", "RTY", "NKD"], "rates": ["ZT", "ZF", "ZN", "ZB"], "fx": ["6E", "6J", "6B", "6A"],
+           "metals": ["GC", "SI", "HG"], "energy": ["CL", "NG"], "ags": ["ZW", "ZC", "ZS"]}
+PHYSICAL = {"rates", "metals", "ags"}
+CYCLE = {"ES": (3, 6, 9, 12), "NQ": (3, 6, 9, 12), "RTY": (3, 6, 9, 12), "NKD": (3, 6, 9, 12),
+         "ZT": (3, 6, 9, 12), "ZF": (3, 6, 9, 12), "ZN": (3, 6, 9, 12), "ZB": (3, 6, 9, 12),
+         "6E": (3, 6, 9, 12), "6J": (3, 6, 9, 12), "6B": (3, 6, 9, 12), "6A": (3, 6, 9, 12),
+         "GC": (2, 4, 6, 8, 10, 12), "SI": (3, 5, 7, 9, 12), "HG": (3, 5, 7, 9, 12),
+         "CL": tuple(range(1, 13)), "NG": tuple(range(1, 13)),
+         "ZW": (3, 5, 7, 9, 12), "ZC": (3, 5, 7, 9, 12), "ZS": (1, 3, 5, 7, 11)}
+NEXT_MONTH_CONTRACT = {"CL", "NG"}          # expiry falls in the month before the contract month
+ROLL_BDAYS = 5
+SPEEDS = (20, 60, 130, 260)
+_E = math.sqrt(2.0 / math.pi)
+SCALE_ONE = 1.0 / _E
+SCALE_MAIN = 1.0 / (_E * math.sqrt(sum(math.sqrt(min(a, b) / max(a, b)) for a in SPEEDS for b in SPEEDS)) / len(SPEEDS))
+CLIP, TARGET_VOL, IDM_CAP, MAX_NOTIONAL, BUFFER = 2.0, 0.10, 2.5, 2.0, 0.10
+HL = (1, 5, 10, 21)
+ALPHA = [1.0 - 0.5 ** (1.0 / h) for h in HL]
+A_BASE = 1.0 / 61.0
+MIN_OBS = 120
+FC_H = (5, 21)
+COV_N = 252
+CAPITAL = 10_000_000
+GROUP_OF = {tk: g for g, L in MARKETS.items() for tk in L}
+HALF1, HALF2 = range(2010, 2016), range(2016, 2023)
+
+
+def qlike(y, f):
+    if not (y > 0 and f > 0):
+        return None
+    x = y / f
+    return x - math.log(x) - 1.0
+
+
+def tstat(xs):
+    xs = [x for x in xs if x is not None and np.isfinite(x)]
+    if len(xs) < 3:
+        return float("nan"), float("nan"), len(xs)
+    a = np.array(xs)
+    sd = a.std(ddof=1)
+    return float(a.mean()), float(a.mean() / (sd / math.sqrt(len(a)))) if sd > 0 else float("nan"), len(a)
+
+
+def verdict(by_year):
+    """Registered rule (R1, R2): yearly series of differences (negative = better than baseline)."""
+    m, t, n = tstat(list(by_year.values()))
+    h1 = [v for y, v in by_year.items() if y in HALF1]
+    h2 = [v for y, v in by_year.items() if y in HALF2]
+    m1 = float(np.mean(h1)) if h1 else float("nan")
+    m2 = float(np.mean(h2)) if h2 else float("nan")
+    if np.isfinite(t) and m < 0 and t <= -2 and m1 < 0 and m2 < 0:
+        v = "PASS"
+    elif np.isfinite(t) and m > 0 and t >= 2:
+        v = "REJECTED"
+    else:
+        v = "INCONCLUSIVE"
+    return f"{v} mean {m:+.4f} t {t:+.2f} n {n} halves {m1:+.4f}/{m2:+.4f}"
+
+
+class Risk:
+    """Multi-horizon risk for one market, in $ per contract per session. Every horizon updates every session."""
+    def __init__(self):
+        self.v, self.d, self.u = [None] * 4, [None] * 4, [None] * 4
+        self.vb, self.n = None, 0
+        self.r2 = deque(maxlen=21)
+
+    def update(self, r):
+        q = r * r
+        dn = 2 * q if r < 0 else (q if r == 0 else 0.0)
+        up = 2 * q if r > 0 else (q if r == 0 else 0.0)
+        for i, a in enumerate(ALPHA):
+            self.v[i] = q if self.v[i] is None else (1 - a) * self.v[i] + a * q
+            self.d[i] = dn if self.d[i] is None else (1 - a) * self.d[i] + a * dn
+            self.u[i] = up if self.u[i] is None else (1 - a) * self.u[i] + a * up
+        self.vb = q if self.vb is None else (1 - A_BASE) * self.vb + A_BASE * q
+        self.r2.append(q)
+        self.n += 1
+
+    def star(self):
+        return float(np.mean(self.v))
+
+    def adverse(self, sign):
+        """Variance of moves against the position, floored at a quarter of sigma*'s variance (half its volatility)."""
+        x = float(np.mean(self.d if sign > 0 else self.u))
+        return max(x, 0.25 * self.star())
+
+    def har_x(self):
+        r = list(self.r2)
+        return np.array([1.0, r[-1], float(np.mean(r[-5:])), float(np.mean(r))])
+
+    def shape(self):
+        return 0.5 * math.log(self.v[1] / self.v[3]) if self.v[1] and self.v[3] else 0.0
+
+
+class Forecasts:
+    """Walk-forward forecast scoring for one market (R1). Forecasts made at t are scored only after h more sessions;
+    HAR weights are refitted on 1 January from resolved pairs only."""
+    def __init__(self):
+        self.pend = []
+        self.XtX = {h: np.zeros((4, 4)) for h in FC_H}
+        self.Xty = {h: np.zeros(4) for h in FC_H}
+        self.nfit = {h: 0 for h in FC_H}
+        self.beta = {h: None for h in FC_H}
+        self.acc = defaultdict(lambda: [0.0, 0.0, 0.0, 0, 0.0, 0.0, 0])   # qB qS n | qB_h qH nH (per year, h)
+        self.fallback = 0
+        self.year = None
+
+    def har(self, h, x, vb):
+        b = self.beta[h]
+        if b is None:
+            return None
+        f = float(x @ b)
+        if f <= 0:
+            self.fallback += 1
+            return vb
+        return f
+
+    def step(self, r, risk, year):
+        q = r * r
+        keep = []
+        for p in self.pend:
+            p[0] += q
+            p[1] += 1
+            if p[1] < p[2]:
+                keep.append(p)
+                continue
+            y = p[0] / p[2]
+            h, yr, fB, fS, fH, x = p[2], p[3], p[4], p[5], p[6], p[7]
+            a = self.acc[(yr, h)]
+            lb, ls = qlike(y, fB), qlike(y, fS)
+            if lb is not None and ls is not None:
+                a[0] += lb
+                a[1] += ls
+                a[2] += 1
+                if fH is not None:
+                    lh = qlike(y, fH)
+                    if lh is not None:
+                        a[3] += lb
+                        a[4] += lh
+                        a[5] += 1
+            self.XtX[h] += np.outer(x, x)
+            self.Xty[h] += x * y
+            self.nfit[h] += 1
+        self.pend = keep
+        if self.year is not None and year != self.year:
+            for h in FC_H:
+                if self.nfit[h] >= 250:
+                    try:
+                        self.beta[h] = np.linalg.solve(self.XtX[h] + 1e-12 * np.eye(4) * np.trace(self.XtX[h]), self.Xty[h])
+                    except Exception:
+                        pass
+        self.year = year
+        risk.update(r)
+        if risk.n >= MIN_OBS and len(risk.r2) == 21:
+            x = risk.har_x()
+            for h in FC_H:
+                self.pend.append([0.0, 0, h, year, risk.vb, risk.star(), self.har(h, x, risk.vb), x])
+
+
+class CtaBase002V1(QCAlgorithm):
+
+    def initialize(self):
+        self.set_start_date(*START)
+        self.set_end_date(*END)
+        self.set_cash(CAPITAL)
+        self.set_brokerage_model(BrokerageName.INTERACTIVE_BROKERS_BROKERAGE, AccountType.MARGIN)
+        self.t0 = _time.time()
+        self.errors = []
+        self.F, self.tk_of = {}, {}
+        for tk in GROUP_OF:
+            try:
+                f = self.add_future(tk, Resolution.DAILY, data_normalization_mode=DataNormalizationMode.BACKWARDS_PANAMA

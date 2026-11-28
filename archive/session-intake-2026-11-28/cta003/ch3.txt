@@ -1,0 +1,181 @@
+)
+        p21 = [r for r in R if r["post21"] is not None]
+        p63 = [r for r in R if r["post63"] is not None]
+        mean = lambda rs, k: float(np.mean([r[k] for r in rs])) if rs else float("nan")
+        st("P4 post-exit", f"direction-adjusted move after exit (monthly vol units): 21s mean {mean(p21, 'post21'):+.2f} share>=1 "
+           f"{np.mean([r['post21'] >= 1 for r in p21]):.2f}; 63s mean {mean(p63, 'post63'):+.2f} share>=1 {np.mean([r['post63'] >= 1 for r in p63]):.2f} "
+           f"share<=-1 {np.mean([r['post63'] <= -1 for r in p63]):.2f}; 63s winners {mean([r for r in p63 if r['pnl'] > 0], 'post63'):+.2f} "
+           f"losers {mean([r for r in p63 if r['pnl'] <= 0], 'post63'):+.2f}")
+        st("P5 re-entry", f"same-direction re-entry within 21 sessions {np.mean([r['reentry'] for r in R]):.2f}; opposite entry within 5 "
+           f"{np.mean([r['flip_in'] for r in R]):.2f}; episodes per market-year {len(R) / max(1, len(set((r['tk'], r['year']) for r in R))):.1f}")
+        fees, slip, roll = (sum(r[k] for r in R) for k in ("fees", "slip", "roll"))
+        st("P6 costs", f"fees {fees / 1e3:,.0f}k signed slippage {slip / 1e3:,.0f}k (1-tick model charge {self.tickc / 1e3:,.0f}k, timing drift "
+           f"{(slip - self.tickc) / 1e3:,.0f}k), rolls (fees+slippage) {roll / 1e3:,.0f}k; "
+           f"episode P&L before costs {(pnl.sum() + fees + slip) / 1e3:,.0f}k, after {pnl.sum() / 1e3:,.0f}k")
+        cf = np.array([r["cf"] for r in R])
+        st("P7 exposure changes", f"actual minus constant-entry-size P&L {(pnl.sum() - cf.sum()) / 1e3:,.0f}k (winners "
+           f"{(pnl[win].sum() - cf[win].sum()) / 1e3:,.0f}k, losers {(pnl[~win].sum() - cf[~win].sum()) / 1e3:,.0f}k); constant-size {cf.sum() / 1e3:,.0f}k")
+        per, cls = defaultdict(float), defaultdict(lambda: [0.0, 0.0])
+        srt = sorted(R, key=lambda r: -r["pnl"])
+        k5 = max(1, len(R) // 20)
+        top = set(id(r) for r in srt[:k5])
+        for r in R:
+            per["2010-15" if r["year"] <= 2015 else ("2016-19" if r["year"] <= 2019 else "2020-22")] += r["pnl"]
+            g = GROUP_OF[r["tk"]]
+            cls[g][0] += r["pnl"]
+            cls[g][1] += r["pnl"] if id(r) in top else 0.0
+        st("P8 concentration", "by entry period $k " + " ".join(f"{k}:{v / 1e3:+,.0f}" for k, v in sorted(per.items())) +
+           "; by class total/top5% " + " ".join(f"{k}:{v[0] / 1e3:+,.0f}/{v[1] / 1e3:+,.0f}" for k, v in sorted(cls.items())) +
+           f"; top 5% episodes {sum(r['pnl'] for r in srt[:k5]) / 1e3:,.0f}k")
+        A = defaultdict(lambda: [0, 0.0, 0.0])
+        for r in R:
+            fore = (r["post63"] or 0.0) * r["v"] * math.sqrt(21) * abs(r["q0"]) * r["mult"]
+            if r["flipped"] and r["dur"] < 21:
+                k = "1 oscillation"
+            elif r["mfe"] < math.sqrt(21) and r["pnl"] <= 0:
+                k = "2 failed start"
+            elif r["post63"] is not None and r["post63"] >= 1:
+                k = "3 premature exit"
+            elif r["peak"] > 0 and r["pnl"] < 0.5 * r["peak"] and (r["post63"] is None or r["post63"] <= 0):
+                k = "4 late exit"
+            elif r["pnl"] > 0:
+                k = "5 winner kept"
+            else:
+                k = "6 other loss"
+            A[k][0] += 1
+            A[k][1] += r["pnl"]
+            A[k][2] += max(fore, 0.0)
+        st("AT classes", " | ".join(f"{k}: n {v[0]} P&L {v[1] / 1e3:+,.0f}k continuation after exit {v[2] / 1e3:,.0f}k" for k, v in sorted(A.items())))
+        ys = {y: v for y, v in getattr(self, "yearly", {}).items() if y >= 2010}
+        ex = [v for y, v in ys.items() if y not in (2020, 2022)]
+        st("AT ex2020_2022", f"annualised {100 * (np.prod([1 + v for v in ex]) ** (1 / max(1, len(ex))) - 1):+.2f}% over {len(ex)} years; "
+           f"all {len(ys)} years {100 * (np.prod([1 + v for v in ys.values()]) ** (1 / max(1, len(ys))) - 1):+.2f}%")
+        q = lambda a: " ".join(f"p{p} {np.percentile(a, p):.1f}" for p in (50, 75, 90, 95, 99)) + f" max {np.max(a):.1f}"
+        st("E dev ticks", "; ".join(f"{k} n {len(v)}: {q(np.array(v))}" for k, v in self.dev.items() if v))
+        G = np.array(self.gap_hist) if self.gap_hist else np.zeros((1, 2))
+        res = G[:, 0] - G[:, 1]
+        st("E ledger", f"LEAN minus ledger final {G[-1, 0]:,.0f} = price-source gap {G[-1, 1]:,.0f} + residual {res[-1]:,.0f}; max |total| "
+           f"{np.abs(G[:, 0]).max():,.0f} max |gap| {np.abs(G[:, 1]).max():,.0f} max |residual| {np.abs(res).max():,.0f}")
+        U = np.array(self.upd_hist) if self.upd_hist else np.array([0])
+        Qm = np.array(self.qmis) if self.qmis else np.array([0.0])
+        st("E qty", f"decisions where LEAN holdings differ from the ledger's {int((Qm > 0).sum())}; max contracts differing {Qm.max():.0f}; "
+           f"LEAN total fees {float(self.portfolio.total_fees):,.0f} vs ledger {self.fees:,.0f}")
+        mat = [r for r in R if abs(r["F0"]) >= 0.5]
+        if mat:
+            mp_ = np.array([r["pnl"] for r in mat])
+            st("P9 material", f"episodes entered with |F| >= 0.5: n {len(mat)}, winners {int((mp_ > 0).sum())}, P&L {mp_.sum() / 1e3:,.0f}k, "
+               f"duration median {np.median([r['dur'] for r in mat]):.0f}; smaller-signal episodes n {len(R) - len(mat)} P&L "
+               f"{(pnl.sum() - mp_.sum()) / 1e3:,.0f}k")
+        st("E sessions", f"decisions {len(self.eq)}; market updates per decision median {np.median(U):.0f} p5 {np.percentile(U, 5):.0f} "
+           f"max {U.max()}; decisions with fewer than 10 markets {int((U < 10).sum())}; sessions per market {min(self.nsess.values())} to {max(self.nsess.values())}")
+        rows = []
+        for tk in self.F:
+            D = self.dchk[tk]
+            cb, hb = max(D["cont_bars"], 1), max(D["held_bars"], 1)
+            rows.append(f"{tk} c0 {D['cont_zero_chg'] / cb:.3f} oiNoBar {D['oi_mapped_no_bar'] / cb:.2f} oiSerial {D['oi_mapped_serial'] / cb:.2f} "
+                        f"z&s {D['zero_and_serial']} h0 {D['held_zero_chg'] / hb:.3f} hv0 {D['held_zero_vol'] / hb:.3f}")
+        st("D data 1", "; ".join(rows[:10]))
+        st("D data 2", "; ".join(rows[10:]))
+
+    # ---------- results ----------
+    def on_end_of_algorithm(self):
+        st = self.set_runtime_statistic
+        try:
+            for tk, e in list(self.ep.items()):
+                cum = self.pnl_mkt[tk]
+                self.episodes.append((tk, e[0], cum - e[1], max(e[2], cum - e[1]), len(self.eq) - e[3]))
+                self._ep_close(tk, cum)
+            E = np.array([v for _, v in self.eq])
+            D = [d for d, _ in self.eq]
+            ret = E[1:] / E[:-1] - 1 if len(E) > 2 else np.array([0.0])
+            yrs = max((D[-1] - D[0]).days / 365.25, 1e-9)
+            dd = float((E / np.maximum.accumulate(E) - 1).min())
+            st("A run", f"{VERSION} variant {VARIANT} DATAFIX {DATAFIX} BUFFIX {BUFFIX}; {D[0]} to {D[-1]}; decisions {len(E)}; errors {len(self.errors)}; {_time.time() - self.t0:,.0f}s")
+            st("A perf", f"CAGR {100 * ((E[-1] / E[0]) ** (1 / yrs) - 1):+.2f}% vol {100 * ret.std() * math.sqrt(252):.2f}% "
+               f"Sharpe {ret.mean() / ret.std() * math.sqrt(252) if ret.std() > 0 else float('nan'):.2f} maxDD {100 * dd:.1f}% "
+               f"fees {self.fees:,.0f} final {E[-1]:,.0f}")
+            yr = defaultdict(lambda: 1.0)
+            for (d, _), r in zip(self.eq[1:], ret):
+                yr[d.year] *= 1 + r
+            self.yearly = {y: v - 1 for y, v in yr.items()}
+            st("A years", " ".join(f"{y}:{100 * v:+.1f}" for y, v in sorted(self.yearly.items())))
+            g = defaultdict(float)
+            for tk, v in self.pnl_mkt.items():
+                g[GROUP_OF.get(tk, "?")] += v
+            st("A class $k", " ".join(f"{k}:{v / 1e3:+,.0f}" for k, v in sorted(g.items())))
+            mk = sorted(self.pnl_mkt.items(), key=lambda kv: kv[1])
+            st("A mkts $k", " ".join(f"{k}:{v / 1e3:+,.0f}" for k, v in mk))
+            ep = sorted(self.episodes, key=lambda e: -e[2])
+            pos = [e[2] for e in ep if e[2] > 0]
+            top = ep[:max(1, len(ep) // 10)]
+            gb = [(e[3] - e[2]) / e[3] for e in ep if e[3] > 0 and e[2] > 0]
+            st("A winners", f"episodes {len(ep)}; top10% share of positive P&L {sum(max(e[2], 0) for e in top) / max(sum(pos), 1):.3f}; "
+               f"net P&L top10% {sum(e[2] for e in top) / 1e3:,.0f}k rest {sum(e[2] for e in ep[len(top):]) / 1e3:,.0f}k; "
+               f"median giveback of winners {np.median(gb) if gb else float('nan'):.3f}; long-lived (>126 decisions) P&L "
+               f"{sum(e[2] for e in ep if e[4] > 126) / 1e3:,.0f}k")
+            ft = np.array(self.fill_ticks) if self.fill_ticks else np.array([np.nan])
+            ld = np.array(self.led_diff) if self.led_diff else np.array([0.0])
+            st("A exec", f"{dict(self.cnt)}; expired {len(self.expired)} {self.expired[:2]}; fill ticks median {np.nanmedian(ft):.1f} "
+               f"p90 {np.nanpercentile(ft, 90):.1f}; ledger diff final {ld[-1]:,.0f} max {ld.max():,.0f}")
+            # R1
+            for h in FC_H:
+                dS, dH = defaultdict(list), defaultdict(list)
+                win, tot, fb = 0, 0, 0
+                for tk, fc in self.fc.items():
+                    fb += fc.fallback
+                    for (y, hh), a in fc.acc.items():
+                        if hh != h or a[2] < 20:
+                            continue
+                        dS[y].append(a[1] / a[2] - a[0] / a[2])
+                        win += int(a[1] < a[0])
+                        tot += 1
+                        if a[5] >= 20:
+                            dH[y].append(a[4] / a[5] - a[3] / a[5])
+                yS = {y: float(np.mean(v)) for y, v in dS.items()}
+                yH = {y: float(np.mean(v)) for y, v in dH.items()}
+                st(f"R1 h{h} S-B", verdict(yS) + f"; market-years S better {win}/{tot}")
+                st(f"R1 h{h} H-B", verdict(yH) + f"; HAR fallbacks {fb}")
+            permk = []
+            for tk, fc in self.fc.items():
+                s = [a[1] / a[2] - a[0] / a[2] for (y, hh), a in fc.acc.items() if hh == 21 and a[2] >= 20]
+                permk.append(f"{tk}:{np.mean(s):+.3f}" if s else f"{tk}:na")
+            st("R1 h21 by market S-B", " ".join(permk))
+            # R3
+            diff = {}
+            for y in sorted(set(k[0] for k in self.shape_acc)):
+                a1, a0 = self.shape_acc[(y, True)], self.shape_acc[(y, False)]
+                if a1[1] >= 30 and a0[1] >= 30:
+                    diff[y] = a1[0] / a1[1] - a0[0] / a0[1]
+            n1 = sum(v[1] for k, v in self.shape_acc.items() if k[1])
+            n0 = sum(v[1] for k, v in self.shape_acc.items() if not k[1])
+            m, t, n = tstat(list(diff.values()))
+            st("R3 shape", f"expanding minus calming fwd 21 (vol units): mean {m:+.4f} t {t:+.2f} years {n} "
+               f"halves {np.mean([v for y, v in diff.items() if y in HALF1]):+.4f}/{np.mean([v for y, v in diff.items() if y in HALF2]):+.4f}; "
+               f"obs expanding {n1} calming {n0} (overlapping daily)")
+            # R4
+            if len(self.shock) > 100:
+                eqv = E
+                xs, ys = [], []
+                for i, s in self.shock:
+                    if i + 21 < len(eqv):
+                        xs.append(s)
+                        ys.append(eqv[i + 21] / eqv[i] - 1)
+                xs, ys = np.array(xs), np.array(ys)
+                hi = xs >= np.quantile(xs, 0.8)
+                st("R4 corr shock", f"corr(shock, fwd21) {np.corrcoef(xs, ys)[0, 1]:+.3f}; fwd21 mean top quintile "
+                   f"{100 * ys[hi].mean():+.2f}% rest {100 * ys[~hi].mean():+.2f}%; n {len(xs)} (overlapping)")
+            try:
+                self._diag_report(st)
+            except Exception:
+                st("Z diag error", traceback.format_exc()[-400:])
+            st("Z err", self.errors[0][-300:] if self.errors else "none")
+        except Exception:
+            st("Z end error", traceback.format_exc()[-400:])
+
+
+class TickSlip:
+    def get_slippage_approximation(self, asset, order):
+        try:
+            return float(asset.symbol_properties.minimum_price_variation)
+        except Exception:
+            return 0.0

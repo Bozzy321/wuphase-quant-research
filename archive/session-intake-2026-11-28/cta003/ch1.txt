@@ -1,0 +1,286 @@
+_CANAL,
+                                    data_mapping_mode=DataMappingMode.OPEN_INTEREST, contract_depth_offset=0)
+                f.set_filter(0, 400)
+                self.F[tk] = f
+                self.tk_of[f.symbol] = tk
+            except Exception as ex:
+                self.errors.append(f"add_future {tk}: {str(ex)[:120]}")
+        self.set_security_initializer(self._init_sec)
+        self.mult = {}
+        self.px = {tk: deque(maxlen=270) for tk in self.F}
+        self.last_bar = {}
+        self.cc, self.cc_prev, self.sigc, self.p1 = {}, {}, {}, {}
+        self.risk = {tk: Risk() for tk in self.F}
+        self.fc = {tk: Forecasts() for tk in self.F}
+        self.sig = {}
+        self.chain = {tk: [] for tk in self.F}
+        self.held = {}
+        self.z = deque(maxlen=COV_N)
+        self.zday = {}
+        self.updated = False
+        # R3
+        self.shape_pend = defaultdict(list)
+        self.shape_acc = defaultdict(lambda: [0.0, 0, 0.0, 0])
+        # ledger and attribution
+        self.pos, self.mark = defaultdict(float), {}
+        self.ledger, self.pnl_mkt = 0.0, defaultdict(float)
+        self.fees, self.fill_ticks = 0.0, []
+        self.order_ref = {}
+        self.cnt = Counter()
+        self.expired = []
+        self.eq = []
+        self.shock = []
+        self.ep = {}
+        self.episodes = []
+        self.led_diff = []
+        # ---- diagnostics (measurement only; no trading effect) ----
+        self.nsess, self.fage, self.fsg = Counter(), {}, {}
+        self.ep_x, self.ep_rec, self.post, self.last_exit = {}, [], defaultdict(list), {}
+        self.fees_mkt, self.slip_mkt, self.roll_mkt = defaultdict(float), defaultdict(float), defaultdict(float)
+        self.dev, self.order_kind = defaultdict(list), {}
+        self.gap_hist, self.upd, self.upd_hist = [], 0, []
+        self.dchk = defaultdict(Counter)
+        self.tickc, self.qmis = 0.0, []
+        self.schedule.on(self.date_rules.every_day(), self.time_rules.at(19, 0), self._decide)
+
+    def _init_sec(self, sec):
+        try:
+            if sec.symbol.security_type == SecurityType.FUTURE:
+                sec.set_slippage_model(TickSlip())
+        except Exception:
+            pass
+
+    # ---------- helpers ----------
+    def _priced(self, sym):
+        try:
+            s = self.securities[sym]
+            return bool(s.has_data) and float(s.price) != 0.0
+        except Exception:
+            return False
+
+    def _m(self, sym):
+        try:
+            return float(self.securities[sym].symbol_properties.contract_multiplier)
+        except Exception:
+            return float("nan")
+
+    def _contract_month(self, tk, exp):
+        if tk in NEXT_MONTH_CONTRACT:
+            return (exp.year + (exp.month // 12), exp.month % 12 + 1)
+        return (exp.year, exp.month)
+
+    def _roll_date(self, tk, exp):
+        y, m = self._contract_month(tk, exp)
+        if GROUP_OF[tk] in PHYSICAL:
+            first = np.datetime64(f"{y:04d}-{m:02d}-01")
+            fnd = np.busday_offset(first, -1, roll="forward")
+            return np.busday_offset(fnd, -ROLL_BDAYS, roll="backward")
+        return np.busday_offset(np.datetime64(exp.date()), -ROLL_BDAYS, roll="backward")
+
+    def _target(self, tk, today):
+        best = None
+        for sym, exp in self.chain[tk]:
+            if self._contract_month(tk, exp)[1] not in CYCLE[tk]:
+                continue
+            if self._roll_date(tk, exp) <= today:
+                continue
+            if best is None or exp < best[1]:
+                best = (sym, exp)
+        return best
+
+    # ---------- data ----------
+    def on_order_event(self, oe):
+        if oe.status != OrderStatus.FILLED and oe.status != OrderStatus.PARTIALLY_FILLED:
+            return
+        try:
+            sym, q, px = oe.symbol, float(oe.fill_quantity), float(oe.fill_price)
+            fee = float(oe.order_fee.value.amount) if oe.order_fee is not None else 0.0
+            m = self._m(sym)
+            mk = self.mark.get(sym, float(self.securities[sym].price))
+            tk = self.tk_of.get(sym.canonical, "?")
+            d = q * (mk - px) * m - fee
+            self.ledger += d
+            self.pnl_mkt[tk] += d
+            self.mark[sym] = mk
+            self.pos[sym] += q
+            self.fees += fee
+            ref = self.order_ref.pop(oe.order_id, None)
+            t = float(self.securities[sym].symbol_properties.minimum_price_variation)
+            if ref is not None and t > 0:
+                self.fill_ticks.append(abs(px - ref) / t)
+            try:
+                kind = self.order_kind.pop(oe.order_id, "trade")
+                self.fees_mkt[tk] += fee
+                if ref is not None and t > 0:
+                    self.dev[kind].append(abs(px - ref) / t)
+                    sl = (px - ref) * q * m
+                    self.slip_mkt[tk] += sl
+                    self.tickc += t * abs(q) * m
+                    if kind == "roll":
+                        self.roll_mkt[tk] += sl + fee
+                elif kind == "roll":
+                    self.roll_mkt[tk] += fee
+            except Exception:
+                pass
+        except Exception:
+            self.errors.append(traceback.format_exc()[-400:])
+
+    def on_data(self, data):
+        try:
+            for sym in list(self.pos.keys()):
+                if data.bars.contains_key(sym):
+                    c = float(data.bars[sym].close)
+                    if sym in self.mark and self.pos[sym] != 0:
+                        try:
+                            tkd = self.tk_of.get(sym.canonical, "?")
+                            self.dchk[tkd]["held_bars"] += 1
+                            self.dchk[tkd]["held_zero_chg"] += int(c == self.mark[sym])
+                            self.dchk[tkd]["held_zero_vol"] += int(float(data.bars[sym].volume) <= 0)
+                        except Exception:
+                            pass
+                        d = self.pos[sym] * (c - self.mark[sym]) * self._m(sym)
+                        self.ledger += d
+                        self.pnl_mkt[self.tk_of.get(sym.canonical, "?")] += d
+                    self.mark[sym] = c
+            for kv in data.future_chains:
+                tk = self.tk_of.get(kv.key)
+                if tk is not None:
+                    self.chain[tk] = [(c.symbol, c.expiry) for c in kv.value]
+                    if DATAFIX:
+                        for c in kv.value:
+                            s_ = c.symbol
+                            if data.bars.contains_key(s_):
+                                b_ = data.bars[s_]
+                                old = self.cc.get(s_)
+                                if old is None or old[1] != b_.end_time:
+                                    self.cc_prev[s_] = old
+                                    self.cc[s_] = (float(b_.close), b_.end_time)
+            if DATAFIX:
+                tnp_ = np.datetime64(self.time.date())
+                for tk, f in self.F.items():
+                    k = self.sigc.get(tk)
+                    if k is not None and data.bars.contains_key(k) and k in self.cc:
+                        c_now, t_now = self.cc[k]
+                        if self.last_bar.get(tk) != t_now:
+                            P_ = self.px[tk]
+                            if not P_:
+                                self.last_bar[tk] = t_now
+                                self._dcheck(tk, f, data, c_now)
+                                self._market_update(tk, c_now, t_now)
+                            elif self.cc_prev.get(k) is not None:
+                                self.last_bar[tk] = t_now
+                                c = P_[-1] + (c_now - self.cc_prev[k][0])
+                                self._dcheck(tk, f, data, c)
+                                self._market_update(tk, c, t_now)
+                    tg = self._target(tk, tnp_)
+                    if tg is not None and data.bars.contains_key(tg[0]):
+                        self.sigc[tk] = tg[0]
+                    elif k is None and tg is not None:
+                        self.sigc[tk] = tg[0]
+                return
+            for tk, f in self.F.items():
+                cs = f.symbol
+                if not data.bars.contains_key(cs):
+                    continue
+                b = data.bars[cs]
+                if self.last_bar.get(tk) == b.end_time:
+                    continue
+                self.last_bar[tk] = b.end_time
+                self._dcheck(tk, f, data, float(b.close))
+                self._market_update(tk, float(b.close), b.end_time)
+        except Exception:
+            self.errors.append(traceback.format_exc()[-500:])
+
+    def _market_update(self, tk, c, t):
+        if tk not in self.mult:
+            m = self._m(self.F[tk].symbol)
+            if not (m > 0):
+                return
+            self.mult[tk] = m
+        m = self.mult[tk]
+        P = self.px[tk]
+        R = self.risk[tk]
+        if P:
+            r = (c - P[-1]) * m
+            vb_prev = R.vb
+            self.fc[tk].step(r, R, t.year)
+            if vb_prev and vb_prev > 0:
+                self.zday.setdefault(t.date(), {})[tk] = r / math.sqrt(vb_prev)
+            # R3 resolution
+            keep = []
+            for e in self.shape_pend[tk]:
+                e[0] -= 1
+                if e[0] > 0:
+                    keep.append(e)
+                    continue
+                fwd = e[1] * (c - e[2]) * m / (e[3] * math.sqrt(21))
+                a = self.shape_acc[(e[4], e[5])]
+                a[0] += fwd
+                a[1] += 1
+            self.shape_pend[tk] = keep
+        P.append(c)
+        self.updated = True
+        F = None
+        if R.n >= MIN_OBS and len(P) > SPEEDS[-1] and R.vb and R.vb > 0:
+            sp = math.sqrt(R.vb) / m
+            fs = [(P[-1] - P[-1 - h]) / (sp * math.sqrt(h)) for h in SPEEDS]
+            if SIGNAL == "MAIN":
+                F = max(-CLIP, min(CLIP, SCALE_MAIN * float(np.mean(fs))))
+            else:
+                F = max(-CLIP, min(CLIP, SCALE_ONE * fs[SPEEDS.index(int(SIGNAL[1:]))]))
+            if abs(F) >= 1.0:
+                self.shape_pend[tk].append([21, float(np.sign(F)), c, math.sqrt(R.vb), t.year, R.shape() > 0])
+        self.sig[tk] = F
+        self._diag_update(tk, c, F)
+
+    # ---------- the daily decision ----------
+    def _decide(self):
+        if not self.updated:
+            return
+        self.updated = False
+        try:
+            self._decide_inner()
+        except Exception:
+            self.errors.append(traceback.format_exc()[-500:])
+
+    def _corr(self, keys, n):
+        rows = list(self.z)[-n:]
+        if len(rows) < max(20, n // 2):
+            return None
+        Z = np.array([[r.get(k, 0.0) for k in keys] for r in rows])
+        with np.errstate(all="ignore"):
+            C = np.corrcoef(Z.T)
+        C = np.where(np.isfinite(C), C, 0.0)
+        np.fill_diagonal(C, 1.0)
+        return C
+
+    def _decide_inner(self):
+        today = self.time.date()
+        tnp = np.datetime64(today)
+        # z rows for correlation: one row per bar date seen
+        for d in sorted(k for k in self.zday if k <= today):
+            self.z.append(self.zday.pop(d))
+        tpv = float(self.portfolio.total_portfolio_value)
+        lean = tpv - CAPITAL
+        self.led_diff.append(abs(lean - self.ledger))
+        try:
+            gap = 0.0
+            for sym, qv in self.pos.items():
+                if qv != 0 and sym in self.mark:
+                    gap += qv * (float(self.securities[sym].price) - self.mark[sym]) * self._m(sym)
+            self.gap_hist.append((lean - self.ledger, gap))
+            mis = 0.0
+            for kv in self.portfolio:
+                h_ = kv.value
+                if h_.symbol.security_type == SecurityType.FUTURE and abs(float(h_.quantity) - self.pos.get(h_.symbol, 0.0)) > 1e-9:
+                    mis += abs(float(h_.quantity) - self.pos.get(h_.symbol, 0.0))
+            self.qmis.append(mis)
+            self.upd_hist.append(self.upd)
+            self.upd = 0
+        except Exception:
+            pass
+        self.eq.append((today, tpv))
+        for kv in self.portfolio:
+            h = kv.value
+            if h.quantity != 0 and h.symbol.security_type == SecurityType.FUTURE and h.symbol.id.date.date() < today:
+                self.expired.appe

@@ -1,0 +1,65 @@
+project_id	backtest_id	name	status_note
+36133827	2a1398ebd59d81480e286f937b0beb7e	Logical Fluorescent Pink Baboon	original CYP project (holds CYP-AS-RUN); read only, never modify
+36133827	6a217daebac64c4f5b36bfdddcf06c55	Calm Yellow Penguin	CYP-AS-RUN reference backtest (S0 manifest)
+36133827	7da93cb55c0d6c9959d9ad53fec99ec2	Determined Brown Sheep	original CYP project; purpose not recorded here
+36133827	5c4ca14c2c8f90e2613e17bfb2a576bc	Adaptable Green Guanaco	original CYP project; purpose not recorded here
+38647280	ff9ed7dd24e767821d504509e9fcae27	Logical Black Owl	purpose not recorded here
+38647280	c0400fbaf2480bd241d1c7707cdc7ce6	Fat Tan Anguilline	purpose not recorded here
+38647280	f00575499e61d1db4e18a3393f40c3bd	Casual Tan Lemur	purpose not recorded here
+38647280	2c503693efcc13dc51300bb688bb58f0	CYP-CONTROL 2000	b0-C control slice
+38647280	1ba362e9412958ca0cddff0579073271	CYP-CONTROL 2002	b0-C control slice
+38647280	0ed43c9ecb67b7e1fd3187ffc7d7d8e5	CYP-CONTROL 2008	b0-C control slice
+38647280	303e1588c26a18e3982965db75afe507	CYP-CONTROL 2014	b0-C control slice
+38647280	d03102b6f2f14079ac29ec14734cadcf	CYP-CONTROL 2017	b0-C control slice
+38647280	238a9c782ac158d0c5f19b55467c1f0d	CYP-CONTROL 2020	b0-C control slice
+38647280	17af21fdd8f7f0b95de196763f109103	CYP-CONTROL 2024	b0-C control slice
+38647280	0d7c444bdcc936a15d01fad4cdf8f0e5	CYP-CONTROL FULL	b0-C control full period
+38647280	8a94c2f1f03763d8767fd9c2c91b6f47	C-001 coverage audit (backtest edition v1.0)	equity coverage audit
+38647280	21dcb25df43b1407d33dd3376e5008e5	C-001 coverage audit (backtest edition v1.1)	equity coverage audit
+38647280	87457f89d638c5306818480d0581a982	PATH-A trade anatomy v1.0	CYP-CONTROL trade anatomy
+38687123	0d3d5c509a7e45aca9ddf78b51615ca9	WP b0-E cyp f7b1444c	b0-E
+38687123	cfc0b9b05ecabffc48b2f643f61cdf11	WP b0-E d2 f7b1444c	b0-E
+38687123	3df9a3e674ba2fdc19e2182b2e732548	WP b0-E d3 f7b1444c	b0-E
+38687123	c20c983079723290f20d800e63fc0a76	WP b0-E d2d3 f7b1444c	b0-E
+40110424	24f55ca8f54f3231370237f1a465d5a3	UNI-002 pilot v1.0 2021-2022	equity universe pilot
+40110424	5364b72facb8dc3730cbdee32d9ba4fe	UNI-002 pilot v1.1 2021-2022	equity universe pilot
+40110927	78ae34201fd4195eaf4ea8cf6158d558	exchange-code probe 1998-2025	data probe
+40110927	ee3baf24a0f19e535cc69b96605b6171	exchange-code probe v1.1 1998-2025	data probe
+40112505	0d4f3d039d5e638f46833f193f868816	V0 validation pilot 2009-2025	CTA; RAN THROUGH 2025 (time-holdout exposure)
+40112505	1b22c2f5215afc3bd25010daed83c41f	V0.1 validation pilot 2009-2025	CTA; RAN THROUGH 2025 (time-holdout exposure)
+40112505	b2ce5d5a14bd2cd41b9c68f0bf1850c0	V1 variant B (discovery 2009-2022)	frozen B reference, final 15,606,925
+40112505	ca01e2a2b48aaa72672c2323a9078343	V1 variant S (discovery 2009-2022)	risk engine sigma*
+40112505	b34e06ce72fa1c863a39e3ca59e55135	V1 variant SA (discovery 2009-2022)	risk engine adverse sigma*
+40112505	24c1fbe670f16b4298e64f2c9cc9b8b0	V1 variant H (discovery 2009-2022)	risk engine HAR
+40112505	f6cc4e15de201aa66e2c829b024ba551	V1-D B diagnostic (discovery 2009-2022)	slippage measured with abs(): superseded by V1-D2
+40112505	28e04a5914dfad85093d0cb3a53031cd	V1-D2 B diagnostic (discovery 2009-2022)	PATH-A / ATTRIBUTION on frozen B
+40112505	9c0691ed02c46772f6aa232d0c212133	V1-D2 SPEED S20	CTA-SPEED
+40112505	0e21430da229651af77895abc9511cc6	V1-D2 SPEED S60	CTA-SPEED
+40112505	c1bcbd4bf6b6a1bfd3b7ffcc8ac0dcbd	V1-D2 SPEED S130	CTA-SPEED
+40112505	52a7e1a0a5a5347f45dc597d41a9f71a	V1-D2 SPEED S260	CTA-SPEED
+40112505	27b14ce51cfdbea54345c3b73e2e456a	C1 DATAFIX+BUFFIX	corrected base, final 15,853,016
+40112505	1a2608928bfc5056b95cc66365eb215b	C1 DATAFIX only	correction decomposition
+40112505	06ae61ebb3f5259936c32817c800472e	C1 BUFFIX only	correction decomposition
+40112505	686309845e36e4b5f2fa90d78b5e5ae9	L1 lifecycle measurement (DATAFIX+BUFFIX)	output partly lost to runtime-statistic key cap
+40112505	1c7936c54599128bdf7d685ce03fb700	L1 lifecycle part 1	L1 output part 1
+40112505	a4ba3e1fdf333f05837988c9c80ded27	L1 lifecycle part 2	L1 output part 2
+40112505	60ff563a31cf6eb44a68e8de41a84ec0	C1 flags off (must equal frozen B)	reproduction check passed (15,606,925)
+40112505	fe945719df80a4abfb8c66dd88f93e31	L2 BASE part 1 (entry study)	INVALID: upload rejected (64k cap), ran stale C1 flags-off code
+40112505	4184e1f5d8946563e51a31a90f3dc03d	L2 BASE part 1 (entry study)	M1 entry study (valid)
+40112505	966218cf399a2a1a334f5b1a77228462	L2 BASE part 2 (lifecycle attribution)	M2 M3 M5
+40112505	7fbf89a4c6ce6484a38d32197c040a25	L2 BASE part 3 (mature winners, cohort)	M4 M9
+40112505	91e433f3ab0bde46628e66237f783a19	L2 policy PB "BASE" LVL 1.0	policy arm
+40112505	5d3a22a488d5d145d4fb2d09861f1127	L2 policy PA1a "A1a" LVL 1.0	archived arm
+40112505	e5d7e5e405dddf781facb12c58b4347c	L2 policy PA1b "A1b" LVL 1.0	archived arm
+40112505	26c74cbedeb777343d3ca928c0610ed2	L2 policy PA2D "A2D" LVL 1.0	PRIMARY CANDIDATE first run, final 19,291,357
+40112505	86d82c75097e6c69d6d88997bf7c6b15	L2 policy PA2S "A2S" LVL 1.0	archived arm
+40112505	1c050bd1e4e2d6f5374095fb09f28bcb	L2 policy PA2DS "A2DS" LVL 1.0	archived arm
+40112505	5735f11e9d6ad1ffa5828fff41ebced5	L2 policy PA3 "A3" LVL 1.0	archived arm
+40112505	98d3ff70dfb2c91f558576f4b7f82605	L2 policy PA3h "A3" LVL 0.5	sensitivity only
+40112505	cd8ae2d8cc9af2a7f93db8f7a2ed4d5a	L2 policy PA3d "A3" LVL 2.0	sensitivity only
+40112505	4ae75d7c61325aae5482770e26fe13f5	L3 Q1 "BASE" "F0" "DAILY"	reproduction of corrected base passed
+40112505	17bf46162cc1760a65d38c70159154f8	L3 Q2 "BASE" "Q05" "DAILY"	archived (entry qualification)
+40112505	da72c99008f0039bb9bdc31456071ee3	L3 Q3 "A2D" "F0" "DAILY"	PRIMARY CANDIDATE reproduction (19,291,357)
+40112505	6fee9a4b9eed3a255abafbad94d33090	L3 Q4 "A2D" "Q05" "DAILY"	archived (entry qualification)
+40112505	ae71b451749b2d562f4fc0fe3d79b49b	L3 Q5 "BASE" "F0" "WEEKLY"	weekly on corrected base
+40112505	08f71933a807ee436640af00317fd87f	L3 Q6 "A2D" "F0" "WEEKLY"	CHALLENGER, final 23,775,820

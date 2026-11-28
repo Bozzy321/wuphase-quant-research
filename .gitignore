@@ -1,0 +1,15 @@
+# Never commit market data, exports with prices, credentials or account material
+*.csv
+*.parquet
+*.feather
+*.h5
+*.zip
+*.pkl
+*.npz
+*.env
+.env*
+*secret*
+*credential*
+*token*
+# notebooks only after outputs are stripped (commit as .py or with outputs cleared)
+*.ipynb

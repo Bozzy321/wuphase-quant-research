@@ -1,0 +1,26 @@
+# Reserved evaluation data: exposure history and classification (recorded 2026-11-28)
+
+## 1. Time period 2023-01-01 onward: PREVIOUSLY INSPECTED PERIOD, UNSEEN CANDIDATE POLICIES
+* CTA-BASE-001 (research notebook, builds up to 8) ran with END = None and printed whole-period books, yearly returns
+  and crisis tables through 2025/2026 for the 20-market universe (ES NQ RTY ZT ZF ZN ZB 6E 6J 6B 6A CL BZ NG GC SI HG
+  ZC ZW ZS).
+* CTA-BASE-002 V0 and V0.1 validation pilots (backtests 0d4f3d03..., 1b22c2f5...) ran 2009-2025.
+* No CTA-BASE-002 V1, C1, L1, L2 or L3 result (including A2-D and A2-D + weekly) has been computed on any date after
+  2022-12-31.
+* Interpretation: a test on 2023+ is a test of unseen policies on a period whose general CTA behaviour was seen. It is
+  not pristine independent validation.
+
+## 2. Ten reserved markets (6C 6S ZL ZM HO RB PL PA YM HE): RESERVED, EXPOSURE PARTLY UNCERTAIN
+* Never loaded by CTA-BASE-001 or any CTA-BASE-002 run (source review of both).
+* Referenced by older QuantConnect projects (scan of all 63 projects on 2026-11-28):
+  * 31011308 "Crying Fluorescent Pink Sheep" (May 2026) research.ipynb: ZL ZM HO RB PL PA
+  * 25158736 "Futures" (Sep 2025) main.py: YM
+  * 23369759 "Volatility breakout" (Jun 2025) main.py: YM
+* Whether those results were inspected is not established. Until it is, the group is "reserved, uncertain exposure"
+  for ZL ZM HO RB PL PA YM and "reserved, no known exposure" for 6C 6S HE.
+
+## 3. Prospective record: GENUINELY PROSPECTIVE
+* Starts at the freeze of A2-D (primary) and A2-D + weekly (challenger). Protocol in holdouts/prospective-shadow/.
+* Outcomes are not fed back into discovery research. Any candidate change starts a new version and a new record.
+
+Reserved datasets stay closed during discovery. Opening either needs the frozen evaluation protocol.

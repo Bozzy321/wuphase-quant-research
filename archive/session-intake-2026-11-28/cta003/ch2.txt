@@ -1,0 +1,252 @@
+nd(f"{h.symbol.value} {today}")
+        # 1. contract management: roll held contracts into the target, never into an unpriced contract
+        tgt_sym = {}
+        for tk in self.F:
+            tg = self._target(tk, tnp)
+            tgt_sym[tk] = tg[0] if tg else None
+            hs = self.held.get(tk)
+            if hs is None:
+                continue
+            q = float(self.portfolio[hs].quantity)
+            if q == 0:
+                self.held.pop(tk, None)
+                continue
+            if tgt_sym[tk] is not None and tgt_sym[tk] != hs:
+                if self._priced(tgt_sym[tk]) and self._priced(hs):
+                    o1 = self.market_order(hs, -q, tag=f"roll out {tk}")
+                    o2 = self.market_order(tgt_sym[tk], q, tag=f"roll in {tk}")
+                    self._tagk(o1, hs, "roll")
+                    self._tagk(o2, tgt_sym[tk], "roll")
+                    self.held[tk] = tgt_sym[tk]
+                    self.cnt["rolls"] += 1
+                else:
+                    if self._roll_date(tk, hs.id.date) <= tnp:
+                        if self._priced(hs):
+                            self._tagk(self.market_order(hs, -q, tag=f"forced flat {tk}"), hs, "forced")
+                        self.held.pop(tk, None)
+                        self.cnt["forced_flat_unpriced"] += 1
+                    else:
+                        self.cnt["roll_wait_unpriced"] += 1
+        # 2. targets
+        keys = [tk for tk in self.F if self.sig.get(tk) is not None and tgt_sym.get(tk) is not None
+                and self._priced(tgt_sym[tk])]
+        for tk in self.F:
+            if self.sig.get(tk) is not None and tk not in keys:
+                self.cnt["signal_no_priced_contract"] += 1
+        tgt = {tk: 0.0 for tk in self.F}
+        if keys:
+            groups = sorted(set(GROUP_OF[k] for k in keys))
+            a = {k: 1.0 / (len(groups) * sum(1 for j in keys if GROUP_OF[j] == GROUP_OF[k])) for k in keys}
+            C = self._corr(keys, COV_N)
+            xh = np.array([a[k] * np.sign(self.sig[k]) for k in keys])
+            pv = math.sqrt(max(float(xh @ C @ xh), 0.0)) if C is not None else 0.0
+            idm = min(IDM_CAP, 1.0 / pv) if pv > 0 else 1.0
+            kk = TARGET_VOL / math.sqrt(252.0) * tpv * idm
+            for k in keys:
+                R, F = self.risk[k], self.sig[k]
+                if VARIANT == "S":
+                    v = R.star()
+                elif VARIANT == "SA":
+                    v = R.adverse(np.sign(F))
+                elif VARIANT == "H":
+                    v = self.fc[k].har(21, R.har_x(), R.vb) if len(R.r2) == 21 else None
+                    v = v if v else R.vb
+                else:
+                    v = R.vb
+                if not v or v <= 0:
+                    continue
+                n = a[k] * F * kk / math.sqrt(v)
+                n1 = a[k] * kk / math.sqrt(v)
+                sym = tgt_sym[k]
+                pxn = abs(float(self.securities[sym].price)) * self._m(sym)
+                if pxn > 0:
+                    cap = MAX_NOTIONAL * tpv / pxn
+                    n = max(-cap, min(cap, n))
+                    n1 = min(cap, n1)
+                tgt[k] = n
+                self.p1[k] = n1
+            # R4 measurement
+            Cs, Cl = self._corr(keys, 21), self._corr(keys, 126)
+            if Cs is not None and Cl is not None and len(keys) > 2:
+                iu = np.triu_indices(len(keys), 1)
+                self.shock.append((len(self.eq) - 1, float(Cs[iu].mean() - Cl[iu].mean())))
+        # 3. orders in the target contract
+        for tk in self.F:
+            sym = tgt_sym.get(tk)
+            hs = self.held.get(tk)
+            cur_sym = hs if hs is not None else sym
+            cur = float(self.portfolio[cur_sym].quantity) if cur_sym is not None else 0.0
+            want = float(round(tgt[tk]))
+            if sym is None or not self._priced(sym):
+                continue
+            if hs is not None and hs != sym:
+                continue                                  # waiting for a priced roll
+            if want == cur:
+                self._episode(tk, want)
+                continue
+            if BUFFIX:
+                go = abs(tgt[tk] - cur) > max(BUFFER * (self.p1.get(tk, 0.0) if tk in keys else 0.0), 0.5)
+            else:
+                go = abs(tgt[tk] - cur) > max(BUFFER * abs(tgt[tk]), 0.5) or np.sign(want) != np.sign(cur)
+            if go:
+                o = self.market_order(sym, want - cur, tag=f"{VARIANT} {tk}")
+                try:
+                    self.order_ref[o.order_id] = float(self.securities[sym].price)
+                except Exception:
+                    pass
+                if want != 0:
+                    self.held[tk] = sym
+                else:
+                    self.held.pop(tk, None)
+                self._episode(tk, want)
+            else:
+                self._episode(tk, cur)
+
+    def _episode(self, tk, q):
+        s = int(np.sign(q))
+        e = self.ep.get(tk)
+        cum = self.pnl_mkt[tk]
+        self._ep_tick(tk, cum)
+        if e is not None:
+            e[2] = max(e[2], cum - e[1])
+            if s != e[0]:
+                self.episodes.append((tk, e[0], cum - e[1], e[2], len(self.eq) - e[3]))
+                self._ep_close(tk, cum)
+                e = None
+                self.ep.pop(tk, None)
+        if e is None and s != 0:
+            self.ep[tk] = [s, cum, 0.0, len(self.eq)]
+            self._ep_open(tk, s, q)
+
+    # ---------- diagnostics (measurement only) ----------
+    def _tagk(self, o, sym, kind):
+        try:
+            self.order_ref[o.order_id] = float(self.securities[sym].price)
+            self.order_kind[o.order_id] = kind
+        except Exception:
+            pass
+
+    def _dcheck(self, tk, f, data, c):
+        try:
+            D = self.dchk[tk]
+            D["cont_bars"] += 1
+            P = self.px[tk]
+            zero = bool(P) and c == P[-1]
+            D["cont_zero_chg"] += int(zero)
+            mp = f.mapped
+            if mp is None or not data.bars.contains_key(mp):
+                D["oi_mapped_no_bar"] += 1
+            if mp is not None:
+                serial = self._contract_month(tk, mp.id.date)[1] not in CYCLE[tk]
+                D["oi_mapped_serial"] += int(serial)
+                D["zero_and_serial"] += int(zero and serial)
+        except Exception:
+            pass
+
+    def _diag_update(self, tk, c, F):
+        try:
+            self.nsess[tk] += 1
+            self.upd += 1
+            n = self.nsess[tk]
+            if F is not None:
+                s = int(np.sign(F))
+                if self.fsg.get(tk) == s:
+                    self.fage[tk] = self.fage.get(tk, 0) + 1
+                else:
+                    self.fsg[tk], self.fage[tk] = s, 0
+            x = self.ep_x.get(tk)
+            if x is not None:
+                fav = x["s"] * (c - x["p0"])
+                x["cf"] += x["q0"] * (c - x["pl"]) * self.mult[tk]
+                x["pl"] = c
+                if fav > x["best"]:
+                    x["best"], x["t_best"] = fav, n
+                    if fav > x["best_at_dd"]:
+                        x["rec"] = True
+                x["worst"] = min(x["worst"], fav)
+                dd = x["best"] - fav
+                if dd > x["maxdd"]:
+                    x["maxdd"], x["best_at_dd"], x["rec"] = dd, x["best"], False
+            keep = []
+            for p in self.post[tk]:
+                p[0] += 1
+                mv = p[1] * (c - p[2]) / p[3]
+                if p[0] == 21:
+                    self.ep_rec[p[4]]["post21"] = mv
+                if p[0] == 63:
+                    self.ep_rec[p[4]]["post63"] = mv
+                    continue
+                keep.append(p)
+            self.post[tk] = keep
+        except Exception:
+            self.errors.append("diag " + traceback.format_exc()[-300:])
+
+    def _ep_tick(self, tk, cum):
+        x = self.ep_x.get(tk)
+        if x is not None:
+            pv = cum - x["cum0"]
+            x["pmin"], x["ppk"] = min(x["pmin"], pv), max(x["ppk"], pv)
+
+    def _ep_open(self, tk, s, q):
+        try:
+            c = self.px[tk][-1]
+            v = math.sqrt(self.risk[tk].vb) / self.mult[tk]
+            prev = self.last_exit.get(tk)
+            n = self.nsess[tk]
+            self.ep_x[tk] = dict(s=s, p0=c, pl=c, v=v, q0=abs(q) * s, cf=0.0, best=0.0, worst=0.0, t_best=n, maxdd=0.0,
+                                 best_at_dd=0.0, rec=True, n0=n, d0=len(self.eq), age=self.fage.get(tk, 0),
+                                 cum0=self.pnl_mkt[tk], fee0=self.fees_mkt[tk], slip0=self.slip_mkt[tk],
+                                 roll0=self.roll_mkt[tk], pmin=0.0, ppk=0.0, F0=self.sig.get(tk) or 0.0,
+                                 reentry=(prev is not None and prev[1] == s and n - prev[0] <= 21),
+                                 flip_in=(prev is not None and prev[1] == -s and n - prev[0] <= 5))
+            if prev is not None and prev[1] == -s and n - prev[0] <= 5:
+                self.ep_rec[prev[2]]["flipped"] = True
+        except Exception:
+            self.errors.append("ep_open " + traceback.format_exc()[-300:])
+
+    def _ep_close(self, tk, cum):
+        try:
+            x = self.ep_x.pop(tk, None)
+            if x is None:
+                return
+            n = self.nsess[tk]
+            pnl = cum - x["cum0"]
+            c = self.px[tk][-1]
+            self.ep_rec.append(dict(tk=tk, s=x["s"], pnl=pnl, peak=max(x["ppk"], pnl), mfe=x["best"] / x["v"],
+                                    mae=x["worst"] / x["v"], maxdd=x["maxdd"] / x["v"], rec=x["rec"], dur=n - x["n0"],
+                                    since_best=n - x["t_best"], age=x["age"], year=self.eq[max(0, x["d0"] - 1)][0].year,
+                                    cf=x["cf"], fees=self.fees_mkt[tk] - x["fee0"], slip=self.slip_mkt[tk] - x["slip0"],
+                                    roll=self.roll_mkt[tk] - x["roll0"], reentry=x["reentry"], flip_in=x["flip_in"],
+                                    flipped=False, post21=None, post63=None, v=x["v"], q0=x["q0"], mult=self.mult[tk],
+                                    F0=x["F0"]))
+            self.post[tk].append([0, x["s"], c, x["v"] * math.sqrt(21), len(self.ep_rec) - 1])
+            self.last_exit[tk] = (n, x["s"], len(self.ep_rec) - 1)
+        except Exception:
+            self.errors.append("ep_close " + traceback.format_exc()[-300:])
+
+    def _diag_report(self, st0):
+        def st(k, v):
+            v = str(v)
+            for i in range(0, max(len(v), 1), 200):
+                st0(k + ("" if i == 0 else f" .{i // 200}"), v[i:i + 200])
+        R = self.ep_rec
+        if not R:
+            st("P0", "no episodes")
+            return
+        pnl = np.array([r["pnl"] for r in R])
+        peak = np.array([r["peak"] for r in R])
+        dur = np.array([r["dur"] for r in R])
+        mfe = np.array([r["mfe"] for r in R])
+        mae = np.array([r["mae"] for r in R])
+        win, pp = pnl > 0, peak > 0
+        gb = peak[pp] - pnl[pp]
+        st("P1 episodes", f"n {len(R)} winners {int(win.sum())} losers {int((~win).sum())}; P&L winners {pnl[win].sum() / 1e3:,.0f}k "
+           f"losers {pnl[~win].sum() / 1e3:,.0f}k; duration median {np.median(dur):.0f} p90 {np.percentile(dur, 90):.0f}; winners "
+           f"{np.median(dur[win]):.0f} losers {np.median(dur[~win]):.0f} sessions")
+        st("P2 path", f"MFE (daily vol units) median {np.median(mfe):.1f} p90 {np.percentile(mfe, 90):.1f}; MAE median {np.median(mae):.1f} "
+           f"p10 {np.percentile(mae, 10):.1f}; deepest correction median {np.median([r['maxdd'] for r in R]):.1f}; recovered to a new "
+           f"extreme after it {np.mean([r['rec'] for r in R]):.2f}; sessions from best price to exit median "
+           f"{np.median([r['since_best'] for r in R]):.0f}; trend age at entry median {np.median([r['age'] for r in R]):.0f}")
+        st("P3 giveback", f"ever in profit {int(pp.sum())} of {len(R)}, of which ended losing {int((pp & ~win).sum())}; given back from peak "
+           f"{gb.sum() / 1e3:,.0f}k (winners {(peak[pp & win] - pnl[pp & win]).sum() / 1e3:,.0f}k, turned losers "
+           f"{(peak[pp & ~win] - pnl[pp & ~win]).sum() / 1e3:,.0f}k); ratio median {np.median(gb / peak[pp]):.2f} p75 {np.percentile(gb / peak[pp], 75):.2f}"
