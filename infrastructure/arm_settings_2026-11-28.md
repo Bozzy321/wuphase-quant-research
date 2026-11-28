@@ -1,0 +1,17 @@
+# Per-arm cfg settings, runs of 28 Nov 2026 (QC project 40112505)
+Each arm = the committed template cfg (wpcfg_r1.py, defaults REBAL_DOW None, GUARD False, COST_MULT 1.0, ROLL_MULT 1.0)
+with only these keys overridden. Source R1 = experiments/CTA-RESIZE-001/src, R2 = experiments/CTA-ENTRY-FORM-001/src.
+Regenerating a cfg must be verified by checksum before it is called identical.
+
+RA POLICY A2D, REBAL DAILY, OUT 5 (R1)
+RB POLICY BASE, REBAL DAILY, OUT 5 (R1)
+RC POLICY A2D, REBAL WEEKLY, OUT 5 (R1)
+RD POLICY BASE, REBAL WEEKLY, OUT 5 (R1)
+W0 POLICY A2D, REBAL DAILY, OUT 6 (R1)
+W1 POLICY A2D, REBAL WEEKLY, OUT 6 (R1)
+W2 POLICY A2D, REBAL WEEKLY, GUARD True, OUT 6 (R1)
+W3 to W6 POLICY A2D, REBAL WEEKLY, REBAL_DOW 1 / 2 / 3 / 4, OUT 6 (R1)
+CB2 / CB3 / CBR POLICY BASE, REBAL DAILY, COST_MULT 2/3/1, ROLL_MULT 2/3/3, OUT 4 (R1)
+CD2 / CD3 / CDR POLICY A2D, REBAL DAILY, COST_MULT 2/3/1, ROLL_MULT 2/3/3, OUT 4 (R1)
+CW2 / CW3 / CWR POLICY A2D, REBAL WEEKLY, COST_MULT 2/3/1, ROLL_MULT 2/3/3, OUT 4 (R1)
+EF1 POLICY BASE, REBAL DAILY, OUT 7 (R2)
