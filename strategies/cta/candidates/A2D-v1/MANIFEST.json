@@ -1,0 +1,49 @@
+{
+ "name": "A2D-v1",
+ "role": "PRIMARY",
+ "frozen": "2026-11-28",
+ "status": "FROZEN: do not modify; any change is a new version",
+ "qc_project": 40112505,
+ "qc_backtest": "da72c99008f0039bb9bdc31456071ee3",
+ "final_equity": 19291357,
+ "period": "2009-06-01 to 2022-12-31 (discovery only)",
+ "settings": {
+  "POLICY": "A2D",
+  "ENTRY": "F0",
+  "REBAL": "DAILY",
+  "LVL": 1.0,
+  "FLOOR": 0.5,
+  "QTH": 0.5,
+  "OUT": 4,
+  "VARIANT": "B",
+  "DATAFIX": true,
+  "BUFFIX": true,
+  "BASE_COHORT": "144 fixed base top-5% windows (reporting only, no trading effect)"
+ },
+ "execution": {
+  "brokerage": "Interactive Brokers model (LEAN)",
+  "slippage": "1 tick per side (TickSlip)",
+  "decision": "daily 19:00 New York",
+  "roll": "own contract selection, 5 business days before first notice (physical) or expiry",
+  "data": "QuantConnect US futures, daily, no ObjectStore"
+ },
+ "universe": "ES NQ RTY NKD ZT ZF ZN ZB 6E 6J 6B 6A GC SI HG CL NG ZW ZC ZS",
+ "files": {
+  "main.py": {
+   "sha256": "29a4853791256eca13169657cec2d3ead36ca91ef45813ebccdebec1b74e055a",
+   "chars": 61138,
+   "ck": 207769312
+  },
+  "wplib.py": {
+   "sha256": "bdda764869f8f26fa9ad6c2ad73e2585ad8327610d1e466c3467ec77a465826f",
+   "chars": 38337,
+   "ck": 133656336
+  },
+  "wpcfg.py": {
+   "sha256": "0a63cc5fdfb1bfc277ca8fa84bd47c102c6c939c0f77b4b59cc7b8bd71919170",
+   "chars": 5659,
+   "ck": 14036486
+  }
+ },
+ "reproduction": "QuantConnect run of these exact files (ck verified on upload) produced the recorded final equity; cfg regenerated locally and matched the uploaded cfg checksum"
+}
