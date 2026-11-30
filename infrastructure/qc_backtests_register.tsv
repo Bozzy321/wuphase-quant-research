@@ -159,9 +159,32 @@ project_id	backtest_id	name	status_note
 40220870	790971aebe098df35a2f6e2929ed94e4	CE-002 CAP_M1_250000	CE-002 secondary: M1 250k
 40220870	1441ea3d9c4dad725f9fb6956f3065d1	CE-002 CAP_M1_500000	CE-002 secondary: M1 500k
 40226658	6acf7bd5c4aeeabc6726b119bfc68349	CE-003 CE-M1-R0	CE-003: reproduces CE-002 CAP M1 order for order (3,936 orders); C3 lines lost to QC 50-statistic cap
-40226658	71ba983d119089f209f74994c69e3d16	CE-003 CE-M1-R1	CE-003: R1 sizing, monthly hold; C3 lines lost to statistic cap; RA lines read
 40226658	6c822e19e4226466cada5cfaa68792a5	CE-003 CE-M3-R1	CE-003: monthly sign, daily R1 resizing; full C3 log read
-40226658	313b96f6c84c5dfc844298eec72cd7d5	CE-003 CE-M1-R0 (log)	CE-003: rerun with log output; not read (browser connection lost)
+40226658	71ba983d119089f209f74994c69e3d16	CE-003 CE-M1-R1	CE-003: R1 sizing, monthly hold (first run; C3 lines lost to statistic cap)
+40226658	313b96f6c84c5dfc844298eec72cd7d5	CE-003 CE-M1-R0 (log)	CE-003: logged rerun, identical to 6acf7bd5; full C3 read
+40226658	07066909bbc3b9ad153c5bd343724c62	CE-003 CE-M1-R1 (log)	CE-003: logged rerun, identical to 71ba983d; full C3 read
+40226658	d46ca4d942493a252cbc8e859fc76465	LIVE research CE-M1-R0 to 2026-11-30	CE shadow live-day check: research harness to 2026-11-30 (decision 2026-11-27)
+40226658	d508dd46908ef15ba8338eb998ff0dff	LIVE research CE-M1-R1 to 2026-11-30	CE shadow live-day check: research harness
+40226658	242dad96d7c8c6ff116d88ddb2083bb8	LIVE research CE-M3-R1 to 2026-11-30	CE shadow live-day check: research harness
+40226788	1c85a2fb34c693fa97d79e6f6368667e	SHCE verify CE-M1-R0 to 2026-10-31	shadow v3.1-CE (wplib 188307232) vs research: 3,936 orders identical
+40226788	2968b630338aa98971e1a030156e6b92	SHCE verify CE-M1-R1 to 2026-10-31	shadow v3.1-CE vs research: 4,124 orders identical
+40226788	e684e7b76848b80c8b50fee5cf4b1e98	SHCE verify CE-M3-R1 to 2026-10-31	shadow v3.1-CE vs research: 4,923 orders identical
+40226788	413d1820f9ef6bf58015592c2002b558	LIVE shadow CE-M1-R0 to 2026-11-30	shadow (wplib 188307232) live day: identical to research; record truncated by 50-statistic cap
+40226788	254d798bd9f38e9afc89e3e457d8318a	LIVE shadow CE-M1-R1 to 2026-11-30	shadow live day: identical; record truncated by cap
+40226788	9604e77d29a824c810f474d38b5a73f3	LIVE shadow CE-M3-R1 to 2026-11-30	shadow live day: identical; record truncated by cap
+40226798	e4425ed6f19772325610610831e3abc1	KINDS discovery A2D	scratch v2.1 with discovery log (not frozen code)
+40226798	e612c310c6b563cf5b4f18010daa740e	KINDS discovery BASE	scratch discovery
+40226798	c3fed945d735805c63cf79336987764e	KINDS discovery WEEKLY	scratch discovery
+40226802	8f20bce062585faf627dc143dc1023e8	KINDS discovery M1	scratch v3.1 discovery
+40226802	7c1e7871cdbb9ed598161c46082272a0	KINDS discovery D1	scratch discovery
+40226798	45a4363245e0e81856ab836c5747f9a3	KINDS verify A2D 2010-10-19	exact v2.1: F recorded correctly
+40226798	ea1b51e3213e964e29c9a484151e9a06	KINDS verify A2D 2010-08-25	exact v2.1: C
+40226798	f61a57bd3acbc03f8f5961b7a3014109	KINDS verify BASE 2010-08-25	exact v2.1: C
+40226798	288ff473ac57aceb824224cbe89a2aec	KINDS verify WEEKLY 2010-10-19	exact v2.1: F
+40226798	51a062fcaaf2eb7cb398731a9df377e6	KINDS verify WEEKLY 2010-08-25	exact v2.1: C
+40226802	adcb5c72eda11853842d53d97a411f64	KINDS verify M1 2010-07-14	exact v3.1: O
+40226802	33c06c51aefa8753d1a65934512ae5ee	KINDS verify M1 2010-11-24	exact v3.1: C and 8 O
+40226802	45fca5bf5540d9cc72e35c9b2c49a6b6	KINDS verify D1 2010-11-24	exact v3.1: C
 40237867	9b3045f60822a89fe1fc64519af75599	XS SMOKE 2009-2011	XS-001 code check only (all sleeves, 2009-06 to 2011-06); not a result
 40237867	38a5720b5bb2c339a9910e8782c80bec	XS-001 S-T12	XS-001 trend sleeve (12-month sign, monthly, all 20 markets) at 1M; CAGR +4.32 Sharpe 0.43; corr CE-M1-R0 monthly 0.85
 40237867	b5cb54de448e7a2ed9d45777cd081741	XS-001 S-CXS	XS-001 carry cross-sectional (Koijen) at 1M; CAGR -3.03 Sharpe -0.20 maxDD -64.6
