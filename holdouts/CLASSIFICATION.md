@@ -24,3 +24,8 @@
 * Outcomes are not fed back into discovery research. Any candidate change starts a new version and a new record.
 
 Reserved datasets stay closed during discovery. Opening either needs the frozen evaluation protocol.
+
+## 4. Status after the A2D-v1 evaluation (2026-11-30): BOTH HISTORICAL DATASETS NOW INSPECTED
+Stage A (reserved markets 2009-2022) and Stage B (20 markets 2023-01-01 to 2026-10-31) were run on 2026-11-30. Both are
+inspected data for all later research and cannot be presented as holdouts. Untouched validation remaining: the
+prospective record (from its first operational record) and any genuinely untouched historical source identified later.
