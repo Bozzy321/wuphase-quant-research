@@ -120,10 +120,8 @@ def _worst(r, k):
 
 
 def report(self):
-    def st(k, v):
-        v = str(v)
-        for i in range(0, max(len(v), 1), 190):
-            self.set_runtime_statistic(k + ("" if i == 0 else f" .{i // 190}"), v[i:i + 190])
+    def st(k, v):   # to the backtest log, not runtime statistics (QC caps their count; read with backtests/read/log)
+        self.log(f"{k}| {v}")
     try:
         _init(self)
         X = self.c3
@@ -228,4 +226,4 @@ def report(self):
         st("C3 meta", f"first held {d0}; sessions {len(rn)}; years {yrs:.2f}; mean equity {meq:,.0f}; final {E[-1]:,.0f}; "
            f"ledger vs LEAN max abs gap {max(self.led_diff) if self.led_diff else 0:,.2f}; cash interest: none modelled")
     except Exception:
-        self.set_runtime_statistic("C3 report error", traceback.format_exc()[-190:])
+        self.log("C3 report error| " + traceback.format_exc()[-600:])
