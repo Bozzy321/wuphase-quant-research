@@ -20,8 +20,8 @@ to the specific architectures tested; they say nothing about other payoff, asymm
 * Failed-attempt cost. Probe and scale cut failed-attempt cost per unit of risk by about 27%, while keeping 0.93 of the
   top 5% winners. The saving was real but was offset elsewhere once risk was matched. This feeds H-PAYOFF-002
   (opportunity expenditure), which continues as an independent investigation.
-* Profit capture. Recycling policies raised capture of own maximum favourable excursion on the largest winners (0.66 to
-  0.69 to 0.75) and cut giveback (2.30 to 1.10 to 2.05 depending on policy), with winner P&L per unit of risk kept. Better
+* Profit capture. Recycling policies raised capture of own maximum favourable excursion on the largest A0 winners (from 0.66 to
+  between 0.69 and 0.75) and cut giveback (from 2.30 to between 1.10 and 2.05, depending on policy), with winner P&L per unit of risk kept. Better
   capture on winners did not translate into better compounding because the policies also cut exposure to the next leg
   of the same and other trends.
 * Short exposure in the slow symmetric book. With the 12-month monthly direction the symmetric long/short book beat
