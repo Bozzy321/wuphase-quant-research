@@ -1,0 +1,60 @@
+{
+ "main": {
+  "src_ck": 179420756,
+  "out_ck": 181763020,
+  "out_len": 54894,
+  "reps": [
+   [
+    "# WuPhase H-SLOWFREQ-001 research harness SF1 (2026-11-30).",
+    "# WuPhase RA research harness (2026-11-30): SF1 (main ck 179420756) plus CAPITAL switch and RA-001 sizing arms (wpra.py).\n# WuPhase H-SLOWFREQ-001 research harness SF1 (2026-11-30)."
+   ],
+   [
+    "CAPITAL = 10_000_000\n",
+    "CAPITAL = 10_000_000\ntry:\n    from wpcfg import RA_CAPITAL as CAPITAL   # RA/CE capital switch\nexcept Exception:\n    pass\n"
+   ],
+   [
+    "import wplib as _lib\n",
+    "import wplib as _lib\nimport wpra as _ra\n"
+   ],
+   [
+    "        _lib.rz_guard(self, tgt)\n",
+    "        _ra.ra_size(self, keys, tgt, tgt_sym, tpv, FP, a if keys else {}, C if keys else None)\n        _lib.rz_guard(self, tgt)\n"
+   ],
+   [
+    "            if go:\n",
+    "            if go or (tk in self.rcap and tk not in self.force):\n"
+   ],
+   [
+    "    def _episode(self, tk, q):\n",
+    "    def _episode(self, tk, q):\n        self.hq[tk] = q\n"
+   ],
+   [
+    "        if oe.status != OrderStatus.FILLED and oe.status != OrderStatus.PARTIALLY_FILLED:\n",
+    "        if oe.status == OrderStatus.INVALID:\n            self.cnt[\"RA_invalid\"] += 1\n        if oe.status != OrderStatus.FILLED and oe.status != OrderStatus.PARTIALLY_FILLED:\n"
+   ],
+   [
+    "    def on_end_of_algorithm(self):\n",
+    "    def on_end_of_algorithm(self):\n        _ra.ra_report(self)\n"
+   ]
+  ]
+ },
+ "wplib": {
+  "src_ck": 173536243,
+  "out_ck": 173141160,
+  "out_len": 49814,
+  "reps": [
+   [
+    "# WuPhase CTA-LIFE L2 report library",
+    "# RA copy (CAPITAL switch) of wplib ck 173536243. WuPhase CTA-LIFE L2 report library"
+   ],
+   [
+    "CAPITAL = 10_000_000\n",
+    "CAPITAL = 10_000_000\ntry:\n    from wpcfg import RA_CAPITAL as CAPITAL   # RA/CE capital switch\nexcept Exception:\n    pass\n"
+   ]
+  ]
+ },
+ "wpra": {
+  "ck": 46344556,
+  "len": 13355
+ }
+}
