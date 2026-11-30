@@ -1,0 +1,77 @@
+{
+ "main_v21": {
+  "src": "main_sh.py",
+  "src_ck": 212992778,
+  "out": "main_sh21.py",
+  "out_ck": 214378201,
+  "out_len": 62706,
+  "reps": [
+   [
+    "# =============================================================================================================\n# WUPHASE CTA-BASE-002 V1",
+    "# WuPhase shadow harness v2.1 (2026-11-30): v2 (main ck 212992778) plus a reporting-only order record (SH o lines).\n# =============================================================================================================\n# WUPHASE CTA-BASE-002 V1"
+   ],
+   [
+    "        tnp = np.datetime64(today)\n",
+    "        tnp = np.datetime64(today)\n        self.sho = {}   # SHADOW v2.1 order record (reporting only)\n"
+   ],
+   [
+    "                    self._tagk(o2, tgt_sym[tk], \"roll\")\n",
+    "                    self._tagk(o2, tgt_sym[tk], \"roll\")\n                    _lib.sho(self, tk, -q, hs, \"R\")\n                    _lib.sho(self, tk, q, tgt_sym[tk], \"R\")\n"
+   ],
+   [
+    "self._tagk(self.market_order(hs, -q, tag=f\"forced flat {tk}\"), hs, \"forced\")\n",
+    "self._tagk(self.market_order(hs, -q, tag=f\"forced flat {tk}\"), hs, \"forced\")\n                            _lib.sho(self, tk, -q, hs, \"X\")\n"
+   ],
+   [
+    "                o = self.market_order(sym, want - cur, tag=f\"{VARIANT} {tk}\")\n",
+    "                o = self.market_order(sym, want - cur, tag=f\"{VARIANT} {tk}\")\n                _lib.sho(self, tk, want - cur, sym, _lib.sho_k(self, tk, cur, want, 0))\n"
+   ]
+  ]
+ },
+ "main_v31": {
+  "src": "main_sh3.py",
+  "src_ck": 176875752,
+  "out": "main_sh31.py",
+  "out_ck": 179019055,
+  "out_len": 54224,
+  "reps": [
+   [
+    "# WuPhase shadow harness v3 (2026-11-30):",
+    "# WuPhase shadow harness v3.1 (2026-11-30): v3 (main ck 176875752) plus a reporting-only order record (SH o lines).\n# WuPhase shadow harness v3 (2026-11-30):"
+   ],
+   [
+    "        tnp = np.datetime64(today)\n",
+    "        tnp = np.datetime64(today)\n        self.sho = {}   # SHADOW v2.1 order record (reporting only)\n"
+   ],
+   [
+    "                    self._tagk(o2, tgt_sym[tk], \"roll\")\n",
+    "                    self._tagk(o2, tgt_sym[tk], \"roll\")\n                    _lib.sho(self, tk, -q, hs, \"R\")\n                    _lib.sho(self, tk, q, tgt_sym[tk], \"R\")\n"
+   ],
+   [
+    "self._tagk(self.market_order(hs, -q, tag=f\"forced flat {tk}\"), hs, \"forced\")\n",
+    "self._tagk(self.market_order(hs, -q, tag=f\"forced flat {tk}\"), hs, \"forced\")\n                            _lib.sho(self, tk, -q, hs, \"X\")\n"
+   ],
+   [
+    "                o = self.market_order(sym, want - cur, tag=f\"{VARIANT} {tk}\")\n",
+    "                o = self.market_order(sym, want - cur, tag=f\"{VARIANT} {tk}\")\n                _lib.sho(self, tk, want - cur, sym, _lib.sho_k(self, tk, cur, want, SF_RISKX if (SF_HOLD == \"MONTHLY\" and not self.mday) else 0))\n"
+   ]
+  ]
+ },
+ "wplib_v21": {
+  "src": "wplib_sh.py",
+  "src_ck": 181956176,
+  "out": "wplib_sh21.py",
+  "out_ck": 188404346,
+  "out_len": 53650,
+  "reps": [
+   [
+    "import math\n",
+    "# shadow wplib v2.1 (2026-11-30): wplib ck 181956176 plus the reporting-only order record (sh_report SH o lines, sho, sho_k).\nimport math\n"
+   ],
+   [
+    "    except Exception:\n        st(\"SH error\", traceback.format_exc()[-400:])\n",
+    "        O = getattr(self, \"sho\", {})\n        nm = 0\n        for tk in self.F:\n            L = O.get(tk, [])\n            hs = self.held.get(tk)\n            v = \"; \".join(f\"ord {q:+.0f} {s} {'D' if k == 'D' else 'M'} {k}\" for q, s, k in L) if L else f\"ord 0 {hs.value if hs is not None else '-'} - -\"\n            nm += sum(1 for x in L if x[2] != \"D\")\n            for i in range(0, len(v), 190):\n                st(f\"SH o {tk}\" + (\"\" if i == 0 else f\" .{i // 190}\"), v[i:i + 190])\n        st(\"SH orders\", f\"decision {t:%Y-%m-%d %H:%M}; orders {sum(len(x) for x in O.values())}; mandatory {nm}; M mandatory, D discretionary; \"\n           f\"kind R roll, X forced flat unpriced, F policy exit, C notional cap, O overshoot, D discretionary\")\n    except Exception:\n        st(\"SH error\", traceback.format_exc()[-400:])\n\n\ndef sho(self, tk, q, sym, k):   # SHADOW v2.1 order record: quantity submitted, contract, kind (reporting only)\n    try:\n        self.sho.setdefault(tk, []).append((float(q), sym.value, k))\n    except Exception:\n        pass\n\n\ndef sho_k(self, tk, cur, want, hold):   # kind of a target order (reporting only): F, C, O mandatory; D discretionary\n    try:\n        if tk in self.force:\n            return \"F\"\n        if abs(cur) > self.capq.get(tk, 1e18) and abs(want) < abs(cur):\n            return \"C\"\n        if hold and cur != 0 and want != 0 and np.sign(want) == np.sign(cur) and abs(cur) > hold * abs(want):\n            return \"O\"\n        return \"D\"\n    except Exception:\n        return \"?\"\n"
+   ]
+  ]
+ }
+}
