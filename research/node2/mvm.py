@@ -134,7 +134,7 @@ def opp_stats(L):
         r = SIG[w.tk][0].loc[BEG:FIN].fillna(0.0); idx = r.index[w.a:w.b]; rv = r.values[w.a:w.b]
         h = np.sign(L["POSD"][w.tk].reindex(r.index).ffill().fillna(0.0).shift(1).fillna(0.0).values[w.a:w.b])
         usd = L["DPNL"][w.tk].reindex(idx).fillna(0.0).sum()
-        rows.append(dict(al=(h == w.dir).mean(), fl=(h == 0).mean(), op=(h == -w.dir).mean(), usd=usd, any=(h != 0).any(),
+        rows.append(dict(al=(h == w.dir).mean(), fl=(h == 0).mean(), op=(h == -w.dir).mean(), usd=usd, anyp=(h != 0).any(),
                          cap_r=(w.dir * rv * (h == w.dir)).sum()))
     return pd.DataFrame(rows, index=OPW.index)
 for k, L in LED.items():
@@ -166,7 +166,7 @@ for k, L in LED.items():
         wd = w_.n
         cap_sw = o_.usd.sum() / (w_.move.sum() * L["risk"])
         out.append(f"  opportunities {per}: n {len(w_)} | alignment (day-weighted) aligned {(o_.al * wd).sum() / wd.sum():.0%} flat {(o_.fl * wd).sum() / wd.sum():.0%} opposite {(o_.op * wd).sum() / wd.sum():.0%}"
-                   f" | windows never positioned {int((~o_.any).sum())} | USD inside {o_.usd.sum() / 1e3:+,.0f}k | size-weighted capture {cap_sw:+.2f}"
+                   f" | windows never positioned {int((~o_.anyp).sum())} | USD inside {o_.usd.sum() / 1e3:+,.0f}k | size-weighted capture {cap_sw:+.2f}"
                    f" | directional capture (aligned move / move) {o_.cap_r.sum() / w_.move.sum():+.2f}")
     allm = sum(L["DPNL"][t].loc[BEG:FIN].sum() for t in P2)
     out.append(f"  marks inside windows {os_.usd.sum() / 1e3:+,.0f}k, outside {(allm - os_.usd.sum()) / 1e3:+,.0f}k (all marks {allm / 1e3:+,.0f}k)")
@@ -181,7 +181,7 @@ for k, L in LED.items():
 if "M1" in LED and "A2D" in LED:
     a, m = LED["A2D"]["OPP"], LED["M1"]["OPP"]
     out.append("== same windows, A2-D vs M1: share of windows with alignment >= 50%: "
-               f"A2D {(a.al >= 0.5).mean():.0%}, M1 {(m.al >= 0.5).mean():.0%}; M1 never positioned {int((~m.any).sum())} of {len(m)}"
-               f" (in markets M1 traded at some point: {int((~m.any & OPW.tk.isin(LED['M1']['EP'].tk.unique())).sum())})")
+               f"A2D {(a.al >= 0.5).mean():.0%}, M1 {(m.al >= 0.5).mean():.0%}; M1 never positioned {int((~m.anyp).sum())} of {len(m)}"
+               f" (in markets M1 traded at some point: {int((~m.anyp & OPW.tk.isin(LED['M1']['EP'].tk.unique())).sum())})")
 MVM_OUT = "\n".join(out)
 print(MVM_OUT)
