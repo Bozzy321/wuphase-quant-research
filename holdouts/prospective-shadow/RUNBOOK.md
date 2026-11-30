@@ -40,3 +40,11 @@ no earlier state is reconstructed.
 * Missed runs are not back-filled: a day without a record stays a gap (the next record shows the then-current state).
 * From 2026-12-01: after saving, run `python3 holdouts/prospective-shadow/check_gaps.py` and commit records/LOG.md with
   the day's records. Integrity and scoring rules: INTEGRITY.md.
+
+## Harness v3 and the H-SLOWFREQ-001 W2 arms (from 2026-11-30)
+* M1 (12-month sign, monthly decisions, monthly hold with mandatory daily checks) and D1 (same signal, daily) are
+  recorded daily as the registered prospective window W2 of H-SLOWFREQ-001. Diagnostic for A2-D; never a selection
+  alternative to it.
+* They run in a separate QC project 40216607 with shadow harness v3 (src/main_sh3.py ck 176875752, wplib unchanged
+  ck 181956176). A2D, BASE and WEEKLY stay on project 40209177 with harness v2, untouched.
+* Order each day: A2D, BASE, WEEKLY, M1, D1. runner.js verifies the files of the project each strategy uses.

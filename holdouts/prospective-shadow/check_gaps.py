@@ -5,7 +5,7 @@ import datetime as dt, json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); REC = os.path.join(HERE, "records")
 FIRST = dt.date(2026, 11, 30)                      # first record (manual, Monday); schedule runs Tue-Sat Sydney
 today = dt.datetime.now(dt.timezone(dt.timedelta(hours=11))).date() if len(sys.argv) < 2 else dt.date.fromisoformat(sys.argv[1])
-STRATS = ("A2D", "BASE", "WEEKLY")
+STRATS = ("A2D", "BASE", "WEEKLY", "M1", "D1")   # M1 and D1 (H-SLOWFREQ-001 W2) from 2026-11-30
 def eq6(path):
     try:
         d = json.load(open(path)); s = d.get("SH", {}).get("SH eq6", "")
