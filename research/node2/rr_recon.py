@@ -68,12 +68,19 @@ for s in miss_h:   # per contract retry
         pass
 HB_A2D = HB
 out.append(f"contract histories {sum(s in HB for s in SYM)} of {len(SYM)} (batched miss {len(miss_h)})")
-# ---- mapped contract of the continuous series per day
-MAPX = {}
+# ---- which contract the continuous series maps to each day: the RAW continuous close equals the mapped contract's own
+# close, so a held contract is "on the map" on day t when its close equals the raw continuous close on t and on t-1
+# (relative difference below 1e-7). (The history 'expiry' column was not usable for this: first run classified almost all
+# held days as off-map, so that version's a/b1 split is withdrawn.)
+RAWC = {}
 for tk in ROOTS:
-    h = qb.history(FSYM[tk], datetime(2009, 6, 1), datetime(2026, 11, 1), Resolution.DAILY).reset_index()
-    h["d"] = pd.to_datetime(h["time"]).dt.normalize(); h["ex"] = pd.to_datetime(h["expiry"]).dt.normalize()
-    MAPX[tk] = h.groupby("d").ex.last()
+    try:
+        h = qb.history(FSYM[tk], datetime(2009, 6, 1), datetime(2026, 11, 1), Resolution.DAILY, data_normalization_mode=DataNormalizationMode.RAW).reset_index()
+    except Exception:
+        f_ = qb.add_future(tk, Resolution.DAILY, data_normalization_mode=DataNormalizationMode.RAW, data_mapping_mode=DataMappingMode.LAST_TRADING_DAY, contract_depth_offset=0)
+        h = qb.history(f_.symbol, datetime(2009, 6, 1), datetime(2026, 11, 1), Resolution.DAILY).reset_index()
+    h["d"] = pd.to_datetime(h["time"]).dt.normalize()
+    RAWC[tk] = h.groupby("d").close.last()
 # ---- contract marks, fill terms
 def cser(hb):
     c = hb["close"].copy() if "close" in hb else pd.Series(dtype=float)
@@ -98,7 +105,7 @@ for tk in ROOTS:
         q = dq.reindex(idx).fillna(0.0).cumsum()
         mk = (q.shift(1) * Ci.diff() * m).fillna(0.0)
         mk_tk.append(mk)
-        held_rows.append(pd.DataFrame({"q": q.shift(1).fillna(0.0), "ex": EXP[sid]}, index=idx))
+        held_rows.append(pd.DataFrame({"q": q.shift(1).fillna(0.0), "c0": Ci.values, "c1": Ci.shift(1).values}, index=idx))
         qend = q.iloc[-1] if len(q) else 0.0
         endval += qend * Ci.iloc[-1] * m if qend else 0.0
         fill_total += (-(f.dq * f.px).sum() * m)
@@ -123,9 +130,9 @@ for tk in ROOTS:
                            pxq=abs(r.px - Qs) if ok else np.nan))
     MK[tk] = pd.concat(mk_tk, axis=1).sum(axis=1).groupby(level=0).sum() if mk_tk else pd.Series(dtype=float)
     hr = pd.concat(held_rows); hr = hr[hr.q != 0]
-    mp = MAPX[tk]
-    hr["mx"] = mp.reindex(mp.index.union(hr.index.unique())).ffill().reindex(hr.index).values
-    hr["onmap"] = hr.ex == hr.mx
+    rc = RAWC[tk]; rcu = rc.reindex(rc.index.union(hr.index.unique()))
+    r0 = rcu.reindex(hr.index).values; r1 = rcu.shift(1).reindex(hr.index).values
+    hr["onmap"] = (np.abs(hr.c0.values - r0) <= 1e-7 * np.abs(r0)) & (np.abs(hr.c1.values - r1) <= 1e-7 * np.abs(r1))
     HELDX[tk] = hr.groupby(level=0).onmap.all()
 FT = pd.DataFrame(FT)
 fees = O.fee.sum()
@@ -187,8 +194,8 @@ for y in sorted(T.y.unique()): out.append(row(str(int(y)), T[T.y == y]))
 om = []
 for tk in ROOTS:
     hx = HELDX[tk]; n_off = int((~hx).sum())
-    om.append(f"{tk} {n_off}")
-out.append("off-map held days per market (b1 days): " + ", ".join(om))
+    om.append(f"{tk} {n_off}/{len(hx)}")
+out.append("off-map held days per market (b1 days / held days): " + ", ".join(om))
 o_ = FT[FT.outl].copy(); o_["eff"] = o_.c
 out.append(f"== outlier fills (rule: order-side quote open more than 1% outside the bar's traded range): {len(o_)} of {len(FT)}; c on them {o_.eff.sum() / 1e3:+,.0f}k; by market: "
            + ", ".join(f"{k} {len(g)} {g.eff.sum() / 1e3:+,.0f}k" for k, g in o_.groupby("tk")))
