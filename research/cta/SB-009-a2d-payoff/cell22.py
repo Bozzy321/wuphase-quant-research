@@ -3,7 +3,9 @@
 # d x r since the episode start (vol units, point in time, known at the close). Sizes fixed in advance:
 # FULL: |x| = 1 throughout. PROBE: |x| = 1/3 while p < 1, 2/3 while 1 <= p < 2, 1 once p >= 2 (never reduced again
 # within the episode: uncapped participation). Positions apply from the next session. Cost 0.02 per unit of |change|.
-# Portfolio = equal-risk average over 20 markets. Compared on Sharpe (PROBE carries less average exposure).
+# Portfolio = equal-risk average over 20 markets. Controls FIX13 and FIX23 hold 1/3 and 2/3 of full size throughout, to
+# separate conditional scaling from simply carrying less risk. Full-sample volatility matching below is DESCRIPTIVE only;
+# executable conclusions need point-in-time risk scaling (next step). Simplified: sign of the blend, not the A2-D lifecycle.
 import math
 def sim(rule):
     P, T = [], []
@@ -17,6 +19,10 @@ def sim(rule):
                 prog += d[i] * rv[i]
             if rule == "FULL":
                 lvl = 1.0
+            elif rule == "FIX13":
+                lvl = 1 / 3
+            elif rule == "FIX23":
+                lvl = 2 / 3
             else:
                 lvl = max(lvl, 1 / 3 if prog < 1 else (2 / 3 if prog < 2 else 1.0))
             x[i] = d[i] * lvl
@@ -24,7 +30,7 @@ def sim(rule):
         P.append((xs.shift(1) * r).loc[S0:].rename(tk)); T.append(xs.diff().abs().loc[S0:].rename(tk))
     return pd.concat(P, axis=1).fillna(0.0).mean(axis=1), pd.concat(T, axis=1).fillna(0.0).mean(axis=1), pd.concat(P, axis=1).fillna(0.0)
 out = []
-for rule in ("FULL", "PROBE"):
+for rule in ("FULL", "FIX13", "FIX23", "PROBE"):
     g, t, Pn = sim(rule); n = g - 0.02 * t
     sr_ = lambda x: x.mean() / x.std() * math.sqrt(252)
     yr = n.groupby(n.index.year).sum()
