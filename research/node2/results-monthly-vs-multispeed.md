@@ -102,7 +102,44 @@ equity +3,876/-2,280, rates +507/+2,059, FX -2,737/+2,332, metals +2,943/-1,570,
 4. The marks basis overstates fills for every book (M1 marks +2.11M against fills +1.50M); see
    results-residual-reconciliation.md for why.
 
-## Not done
-mvm2.py (alignment only over windows where each book held the market, and A2-D and BASE marks restricted to M1's held
-market-days) is committed (596e17e) but was not run: the Chrome connection dropped. CE-M1-R1 and CE-M3-R1 were not
-available.
+## Addendum 2026-12-01: CE-003 R1 candidates and conditional measures
+Runs (Track B, project 40226658, USD 1M): CE-M1-R1 71ba983d119089f209f74994c69e3d16 (4,124 orders, total +1,924,538,
+final equity 2,922,929), CE-M3-R1 6c822e19e4226466cada5cfaa68792a5 (4,923 orders, +1,747,324). Same mvm.py code
+(mvm_ext.py adds them); outputs o_mvm5 and o_mvm2.
+| | CE-M1-R0 | CE-M1-R1 | CE-M3-R1 |
+|---|---|---|---|
+| episodes closed / open | 235 / 10 | 236 / 10 | 234 / 10 |
+| average dollar risk per held market-day | 2,682 | 3,216 (+20%) | 3,102 (+16%) |
+| 2010-22: n, P&L, %/yr, win, mean R | 179, +1,152k, +9.16%, 45%, +3.9 | 180, +1,434k, +11.40%, 45%, +3.6 | 177, +1,363k, +10.83%, 46%, +4.3 |
+| 2023-26: n, P&L, %/yr, win, mean R | 66, +353k, +9.21%, 39%, +1.7 | 66, +491k, +12.81%, 38%, +1.6 | 67, +384k, +10.03%, 39%, +1.2 |
+| winners / losers (R), 2010-22 | +17.4 / -7.3 | +17.0 / -7.4 | +18.5 / -7.7 |
+| capture 2010-22 / 2023-26 | 0.21 / 0.16 | 0.22 / 0.17 | 0.22 / 0.14 |
+| repeated attempts (cost of losing ones) | 17 (-262k) | 17 (-303k) | 17 (-294k) |
+| 2023-26 long / short P&L | +417k / -64k | +572k / -81k | +494k / -110k |
+| 2023-26 correction entries | n16 -206k | n16 -278k | n16 -284k |
+| opportunity windows: size-weighted capture all | 0.29 | 0.30 | 0.30 |
+| marks inside / outside windows | +2,437k / -324k | +2,956k / -379k | +2,847k / -436k |
+The three candidates make the same decisions (same episode counts, same states, same markets, same alignment) and differ
+in size: R1 carries about 20% more dollar risk per position and earns correspondingly more in dollars, with the same
+outcomes per unit of risk (mean R, win rates, capture unchanged). At the trade level there is no evidence of extra
+alpha from R1; it is more exposure (consistent with Track B's finding that R0 and R1 differ by the IDM cap). M3-R1's daily
+resizing changes little at the episode level (slightly more turnover, 4,923 orders against 4,124).
+
+Conditional measures (mvm2.py): alignment and capture only over windows in which each book held the market at some point.
+| | windows positioned | aligned / flat / opposite | size-weighted capture | directional capture |
+|---|---|---|---|---|
+| A2-D | 99 | 85 / 1 / 14% | 1.01 | 0.86 |
+| BASE | 51 | 77 / 11 / 12% | 1.02 | 0.82 |
+| M1 (R0; R1 and M3-R1 identical shares) | 51 | 73 / 9 / 18% | 0.56 (R1 0.56) | 0.74 |
+On the markets it actually holds, BASE captures about one average-risk move per window, as A2-D does; M1 captures about
+half of that and spends more window days on the wrong side (18%), the price of a 12-month signal that turns late. In
+2023-26 (7 positioned windows) M1 was 92% aligned with capture 1.16 (R1 1.28).
+Same market-days: marks per unit of each book's own average dollar risk on the market-days M1 held a position: A2-D
+2010-22 +804, 2023-26 -212; BASE +762, -107; M1 +699, +89. On M1's own markets and days the multi-speed books earned a
+little more than M1 in 2010-22 and lost in 2023-26 where M1 gained; A2-D's extra 2010-22 earnings (+1,713 on all its
+days) came from the markets and days outside M1's set.
+
+## Reading after the addendum
+The monthly book's advantage over the multi-speed book on the same markets is concentrated in 2023-26 and in the cost
+of being wrong between large moves; in 2010-22, on the same market-days, the faster book captured more of the big
+moves. R1 and M3-R1 scale M1's exposure; they do not change what it trades or how well.

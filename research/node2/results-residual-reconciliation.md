@@ -20,8 +20,9 @@ Fees: the kernel API does not expose fee amounts, so fees use the QC schedule se
 Gap = fill-based P&L minus continuous marks (root net position times the Panama series change, switching at the fill bar
 close, as in results-A2D-ledger.md). Exact split:
 * (a+b1) contract marks minus continuous marks: the held contract marked close to close against the Panama series.
-  (a) is meant to be the part on days when the held contract is the one the series maps to, (b1) the part on days when
-  it is not (roll timing, calendar spread). See the open point below: the split is not yet valid, only the sum is.
+  (a) is the part on days when the held contract is the one the series maps to, (b1) the part on days when it is not
+  (roll timing, calendar spread). The first run's split used the history expiry column and was invalid; the split is
+  from the 2026-12-01 rerun (section at the end): a = 0, b1 = all of it.
 * (b2) roll legs: every execution term of the "roll in/out" fills (fill-bar leg, spread, slippage, outliers).
 * For all other fills, on the traded contract's own fill bar (O, H, L trade bar, Qs quote open on the order's side):
   (e1) fill-bar timing leg dq (C - O); (c) spread at the fill dq (O - Qs); (d) modelled slippage dq (Qs - fill);
@@ -103,17 +104,28 @@ range), which has no consistent sign. Largest single effects: ZW 2021-11-26 -241
    marks also switch after the fill. The earlier a2d_gap.py figure for the fill-bar leg (+0.55M, measured on the
    continuous series' own bars) is superseded by the contract-level -0.49M (non-roll -0.38M, roll legs -0.11M).
 5. Consequence for the A2-D ledger: the mark-based capture figures overstate what fills could earn by about 0.74M a
-   year in 2010-22 (9.3M over 12.6 years), of which about 40% is held-contract versus continuous-series marking, roughly
-   a quarter explicit cost (non-roll slippage 1.86M and fees 0.53M) and the rest spread, roll legs and fill-bar timing.
+   year in 2010-22 (9.3M over 12.6 years), of which about 40% is held-contract versus continuous-series marking (all on
+   days the series mapped to a different contract), roughly a quarter explicit cost (non-roll slippage 1.86M and fees 0.53M) and the rest spread, roll legs and fill-bar timing.
    Mark-based and fill-based statements nearly agree in 2023-26 (gap -0.64M over 3.8 years).
 
-## Open point (not done, browser connection lost)
-The a versus b1 split is not valid in this run: the continuous history's expiry column did not identify the mapped
-contract (nearly all 4,000 held days per market were classed off-map, so a = 0 is an artefact). rr_recon.py at
-c53b917 replaces it with a data rule (a held contract is on the map on day t when its own close equals the RAW
-continuous close on t and t-1), but the Chrome connection dropped before it could be uploaded and run (the QC copy is
-still the b9efec5 version). Until it
-runs, the 3.25M (and the FX -2.9M in 2010-22) can be described only as "held contract marked against the Panama
-series"; whether it sits on roll-switch days (back-adjustment handling) or on days when A2-D held a different contract
-from the series is unresolved. Run: exec(open('wp_load.py').read()); exec(open('wp_io.py').read());
-run('rr_recon.py', 'RR_OUT', 'o_rr3') in node2.ipynb.
+## Mapping versus roll-calendar split (rerun 2026-12-01, rr_recon.py at 5b3ba3e, output o_rr3)
+Rule (data based, fixed): a held contract is on the map on day t when its own close equals the RAW continuous close on t
+and on t-1 (relative difference below 1e-7). Every other component of the run is unchanged (identical totals).
+* (a) mapping on on-map days: 0 in every market and year (to the dollar). When the strategy holds the contract the
+  continuous series maps to, the Panama back-adjusted changes are exactly the contract's own changes; back-adjustment
+  itself creates no P&L difference.
+* (b1) all 3,246k (2010-22 -3,836k, 2023-26 +591k) sits on days when A2-D held a different contract from the series.
+  Off-map held days / held days: 6E 3,032/4,162, 6J 2,992/4,110, 6B 2,995/4,133, 6A 3,030/4,150 (about 73%), GC
+  4,023/4,023, SI 3,867/3,869, HG 4,095/4,097 (all), ZS 1,796/4,068, ZT 1,652/4,218, ZF 1,628/4,170, ZN 1,145/4,099,
+  ZB 1,148/4,127, ZW 1,091/4,069, ZC 1,094/4,065, CL 763/4,115, NG 747/4,147, ES 260/4,135, NQ 256/4,134, NKD
+  252/4,137, RTY 129/2,094. The LAST_TRADING_DAY series maps to the nearest listed contract, including thin serial
+  months (FX, metals) and expiring contracts after the strategy has rolled (rates and grains roll before first notice).
+* What b1 is: the difference between the contract held and the series' contract over the same days, i.e. term-structure
+  (calendar spread) movement, not execution. The contract-economics study (results-contract-economics.md) shows that no
+  real-contract rule recovers it: holding the nearest contract to expiry, the higher open-interest contract or rolling
+  30 days before expiry all earn about the same as A2-D's actual contracts on FX (6A 2010-22: series +972k, rules +28k
+  to +106k, A2-D's held contracts about +56k). The continuous series overstates what directional exposure in FX contracts
+  actually earned (partly also GC and SI; HG the other way); this is a property of the theoretical series, not a cost.
+Final attribution of the 9.96M gap: instrument difference (held contract versus continuous series) 3.25M, all of it
+roll-calendar (b1), mapping (a) 0; genuine execution cost 6.33M (slippage 3.13M, spread 2.09M, fees 0.72M, roll-leg
+fill-bar timing 0.11M, quote outliers 0.25M net, no-bar fills 0.04M) plus the non-roll fill-bar timing leg 0.38M.

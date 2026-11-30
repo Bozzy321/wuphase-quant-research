@@ -161,7 +161,7 @@ for tk in ROOTS:
 rec = []
 for tk in ROOTS:
     mk, ct = MK[tk], CONT[tk]
-    idx = mk.index.union(ct.index)
+    idx = pd.DatetimeIndex(ct.index.union(pd.DatetimeIndex(mk.index)))
     df = pd.DataFrame({"mk": mk.reindex(idx).fillna(0.0), "ct": ct.reindex(idx).fillna(0.0)})
     onm = HELDX[tk].reindex(idx)
     df["onmap"] = onm.fillna(True).astype(bool)     # days with nothing held: both sides are zero
