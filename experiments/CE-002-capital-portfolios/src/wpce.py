@@ -1,13 +1,14 @@
 # WuPhase CE-002 capital-level portfolio module (registration 2026-11-30 plus amendment 1). Used by the CE harness
 # (main_ce.py = RA harness plus CE hooks). Point-in-time candidate contracts (standard or micro), deterministic monthly
 # eligibility loop, driver cap, and diversification/implementation reporting. No forecast, return or P&L enters the
-# eligibility rule: desired size is computed at |F| = 1 with an IDM computed on all-positive unit exposures (sign-free).
+# eligibility rule: desired size is computed at |F| = 1 with an IDM computed on all-positive unit exposures (sign-free),
+# at the arm's fixed registered capital (RA_CAPITAL), not current equity, so no P&L enters eligibility either.
 import math
 import traceback
 from collections import defaultdict, deque
 from datetime import date
 import numpy as np
-from wpcfg import CE_MODE, MARKETS
+from wpcfg import CE_MODE, MARKETS, RA_CAPITAL
 
 MICRO = {"ES": "MES", "NQ": "MNQ", "RTY": "M2K", "6E": "M6E", "6J": "MJY", "6B": "M6B", "6A": "M6A", "GC": "MGC",
          "SI": "SIL", "CL": "MCL"}
@@ -144,7 +145,7 @@ def pre(self, tgt_sym, tpv):   # start of the target step, every decision
         mo = (today.year, today.month)
         if C["mo"] != mo:
             C["mo"] = mo
-            S, nrep = _review(self, today, tpv)
+            S, nrep = _review(self, today, float(RA_CAPITAL))
             C["active"] = set(S)
             if today.month == 1 or len(C["hist"]) < 1:
                 C["hist"].append(f"{today:%Y-%m} " + ",".join(sorted(S)))
