@@ -1,0 +1,19 @@
+# Hypothesis breadth log (all streams; kept so research-selection and multiple-testing risk stay visible)
+Status: OPEN | EXPLORING | REGISTERED | TESTED-POSITIVE | TESTED-NEGATIVE | ARCHIVED | RETHINK.
+Origin: discovered (exploratory) vs independently tested is always stated.
+
+| ID | Hypothesis | Origin | Status | Record |
+|---|---|---|---|---|
+| H-CTA-SPEED | single horizon beats the blend | discovery | TESTED-NEGATIVE | REGISTER CTA-SPEED |
+| H-RISK-ENGINE | multi-horizon / adverse sigma / HAR risk estimator | discovery | TESTED-NEGATIVE | CTA-BASE-002 V1 |
+| H-PROBATION | probation entry management (A1a, A1b) | discovery | ARCHIVED | L2 |
+| H-SIZING | lifecycle sizing (A2-S, A2-DS, A3) | discovery | ARCHIVED | L2 |
+| H-A2D | persistent directional management with exposure floor | discovery | TESTED-POSITIVE in discovery; frozen for evaluation | L2, L3, LIFE-ATTR-002 |
+| H-Q05 | 0.5 entry qualification | discovery | TESTED-NEGATIVE | L3 Q2/Q4 |
+| H-WEEKLY | weekly resizing of established positions | discovery | TESTED: fails matched ex-ante risk | WEEKLY-RISK-001 |
+| H-RESIZE-REVERT | daily resizes chase moves that reverse | discovery | TESTED-NEGATIVE | RESIZE-001 |
+| H-MATURITY-PB | maturity improves pullback resilience | discovery | RETHINK: concentrated in long-lived trends | L3 inference |
+| H-ENTRY-E1..E4 | breakout60, emerging TSMOM60, EMA16x64, recovery in trend add timing value | exploratory | TESTED-NEGATIVE (implementations only) | ENTRY-FORM-001 |
+| H-AEP-001 | asymmetric exposure persistence: reductions need different evidence than additions, at comparable ex-ante risk | discovered from WEEKLY/RESIZE | OPEN (Stream B) | research/ |
+| H-GRAN-001 | contract granularity creates turnover and blocks diversification, worse at small capital | discovered from RESIZE rounding residual | OPEN (Stream B) | research/ |
+| H-OPP-001 | trend opportunity population independent of current trades; remaining opportunity differs from distance travelled | mandate s7/s8 | OPEN (Stream B) | research/ |
