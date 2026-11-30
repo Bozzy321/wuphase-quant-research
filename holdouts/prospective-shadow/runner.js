@@ -63,6 +63,8 @@ window.__SH = (() => {
       if (!b.completed) return "running " + (b.progress || 0);
       const rs = b.runtimeStatistics || {};
       const SH = {}; Object.keys(rs).filter(k => k.startsWith("SH")).sort().forEach(k => { SH[k] = rs[k]; });
+      // QC can flag a backtest complete before its runtime statistics are readable: wait for them, never save an empty record
+      if (!SH["SH portfolio"] && b.status && /Completed/.test(b.status)) return "completed, statistics not yet readable: poll again";
       const rec = { strategy: cur.s, harness: { "main.py": EXP["main.py"], "wplib.py": EXP["wplib.py"] }, verify: cur.verify,
         cfg_ck: cur.cfg_ck, cfg: cur.cfg, qc_project: PID, backtest_id: cur.bt, status: b.status, error: b.error || null,
         started_utc: cur.started_utc, recorded_utc: new Date().toISOString(), SH };
