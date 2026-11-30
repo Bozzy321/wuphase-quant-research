@@ -243,10 +243,12 @@ def ra_report(self):
         st("RA corrfactor", f"sqrt(d'Cd)/|d| mean {np.nanmean(cf):.3f} p5 {np.nanpercentile(cf, 5):.3f} p95 {np.nanpercentile(cf, 95):.3f}")
         st("RA margin", f"margin/equity mean {100 * mg.mean():.1f}% p95 {100 * _pct(mg, 95):.1f}% max {100 * mg.max():.1f}%")
         ctr = float(sum(self.ctr.values()))
-        slip = float(sum(self.slip_mkt.values())) if hasattr(self, "slip_mkt") else float("nan")
+        tick = float(getattr(self, "tickc", 0.0))
+        mv = float(sum(self.slip_mkt.values())) if hasattr(self, "slip_mkt") else float("nan")
         meq = float(E.mean()) if len(E) else float("nan")
-        st("RA costs", f"contracts {ctr:,.0f} ({ctr / yrs:,.0f}/yr); fees {self.fees:,.0f}; slippage {slip:,.0f}; "
-           f"fees+slippage per yr {100 * (self.fees + slip) / yrs / meq:.2f}% of mean equity; mean equity {meq:,.0f}")
+        st("RA costs", f"contracts {ctr:,.0f} ({ctr / yrs:,.0f}/yr); fees {self.fees:,.0f}; modelled slippage (1 tick) {tick:,.0f}; "
+           f"costs per yr {100 * (self.fees + tick) / yrs / meq:.2f}% of mean equity; mean equity {meq:,.0f}; "
+           f"decision-to-fill price move (not a cost) {mv:,.0f}")
         it = R["it"]
         st("RA erc", " ".join(f"{k} {v}" for k, v in sorted(R["erc"].items())) +
            (f"; iterations mean {np.mean(it):.1f} max {max(it)}" if it else "") + f"; R3 binding days {R['bind']} of {R['days']}")
