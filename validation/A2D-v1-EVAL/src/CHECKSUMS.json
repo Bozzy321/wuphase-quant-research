@@ -23,5 +23,11 @@
   "chars": 893,
   "ck": 2267706,
   "sha256": "96395585f252a79cffe37f607e39c1c0527b11e270ec12751eb25869dbbd8726"
+ },
+ "main_ev_r2.py": {
+  "chars": 62172,
+  "ck": 213660460,
+  "sha256": "cf91caaa3af8d7a7ff864514f54619382f0b5aea72dab193db8e148420917f36",
+  "note": "RD-001 reporting fix only; trade-identical to main_ev.py"
  }
 }

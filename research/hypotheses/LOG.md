@@ -24,3 +24,5 @@ Origin: discovered (exploratory) vs independently tested is always stated.
 | H-FAST-STANDALONE | 5-20 session trend sleeves as standalone strategies | SB-005 | ARCHIVED (negative net of costs throughout) | research/cta/SB-005 |
 | H-SLEEVES-001 | independent horizon sleeves beat the netted blend | SB-005 | ARCHIVED as such (identical in risk units); allocation-across-horizons kept as Stream C idea | research/cta/SB-005 |
 | H-LONGSHORT-001 | longs and shorts differ systematically | SB-005 | RETHINK: asymmetry follows class drift; study by class and environment | research/cta/SB-005 |
+| H-FILLS-001 | QC fills of the CTA harness are valid and costs are as reported | SB-007 | SUPPORTED with DD-007 (bad quote opens in thin contracts) | research/cta/SB-007-fill-audit |
+| H-EXEC-LAG | the next-session-open fill (decision 19:00, fill at the next daily bar's quote open) changes returns materially | SB-007 | OPEN (execution study) | research/cta/SB-007-fill-audit |
