@@ -59,8 +59,8 @@ for key in ("A2D", "M1"):
         ROLLS.append(dict(key=key, tk=own, d=o.fd, so=o.sid, si=i.sid, eo=pd.Timestamp(str(o.sym.id.date)[:10])))
 ROLLS = pd.DataFrame(ROLLS)
 COLS_ = ("close", "volume", "openinterest", "askclose", "bidclose")
-PAN = {}
-for tk in MKTS:
+PAN = {} if not globals().get("PAN_KEEP") else PAN_KEEP
+for tk in [t for t in MKTS if t not in PAN]:
     syms = list(CS[tk].values()); frames = {c: {} for c in COLS_}
     for i in range(0, len(syms), 40):
         try:
@@ -73,6 +73,21 @@ for tk in MKTS:
             for c in COLS_:
                 if c in gg: frames[c][str(key_)] = gg[c]
     PAN[tk] = {c: pd.DataFrame(v) for c, v in frames.items()}
+# open interest is a separate QC data type: request it explicitly
+for tk in MKTS:
+    if not PAN[tk]["openinterest"].empty: continue
+    syms = list(CS[tk].values()); oi = {}
+    for i in range(0, len(syms), 40):
+        try:
+            h = qb.history(OpenInterest, syms[i:i + 40], datetime(2009, 10, 1), datetime(2026, 11, 2), Resolution.DAILY).reset_index()
+        except Exception:
+            continue
+        if "openinterest" not in h.columns and "value" in h.columns: h["openinterest"] = h["value"]
+        if "openinterest" not in h.columns: continue
+        h["d"] = pd.to_datetime(h["time"]).dt.normalize()
+        for key_, g in h.groupby("symbol"): oi[str(key_)] = g.groupby("d").openinterest.last()
+    PAN[tk]["openinterest"] = pd.DataFrame(oi)
+PAN_KEEP = PAN
 EXPS = {tk: {sid: pd.Timestamp(str(x.id.date)[:10]) for sid, x in CS[tk].items()} for tk in MKTS}
 def fn_panel(tk):
     C = PAN[tk]["close"]
@@ -122,12 +137,13 @@ for key in ("A2D", "M1"):
         sh, dd_, so_, sn_ = [], [], [], []
         OI = PAN[tk]["openinterest"]; AS = PAN[tk]["askclose"]; BI = PAN[tk]["bidclose"]
         for _, r in g.iterrows():
+            if OI.empty or r.so not in OI or r.si not in OI: continue
             prev = OI.index[OI.index < r.d]
-            if len(prev) == 0 or r.so not in OI or r.si not in OI: continue
+            if len(prev) == 0: continue
             p = prev[-1]; oo, oi_ = OI.at[p, r.so], OI.at[p, r.si]
             if oo == oo and oi_ == oi_ and oo + oi_ > 0: sh.append(oi_ / (oo + oi_))
             dd_.append((r.eo - r.d).days)
-            if r.so in AS and r.si in AS:
+            if r.so in AS and r.si in AS and p in AS.index:
                 so_.append((AS.at[p, r.so] - BI.at[p, r.so]) / TICK[tk]); sn_.append((AS.at[p, r.si] - BI.at[p, r.si]) / TICK[tk])
         parts.append(f"{tk} n{len(g)} oi_new {np.nanmedian(sh) if sh else np.nan:.2f} days {np.median(dd_) if dd_ else np.nan:.0f} spr {np.nanmedian(so_) if so_ else np.nan:.1f}/{np.nanmedian(sn_) if sn_ else np.nan:.1f}")
     out.append(f"{key}: " + "; ".join(parts))

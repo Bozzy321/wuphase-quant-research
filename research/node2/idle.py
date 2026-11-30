@@ -15,9 +15,9 @@ ST120 = pd.DataFrame({t: (SIG[t][0].fillna(0.0).rolling(120).sum().abs() / math.
 def mkt_desc(w):
     r = Rm.loc[w]; mv = (r.sum() / math.sqrt(63)).abs()
     c = r.corr().values; iu = np.triu_indices(c.shape[0], 1); cc = np.nanmean(c[iu])
-    return dict(strong=ST120.loc[w[-1]].sum(), absmv=mv.mean(), big=(mv > 1).mean(), corr=cc)
+    return dict(strong=ST120.loc[w[-1]].sum(), absmv=mv.mean(), big=(mv > 1).mean(), rho=cc)
 MD = pd.DataFrame([mkt_desc(w) for w in WIN], index=[w[0] for w in WIN])
-out = [f"windows {len(WIN)} of 63 sessions; market description of all windows: strong {MD.strong.mean():.1f}, |move| {MD.absmv.mean():.2f}, share > 1 vol unit {MD.big.mean():.0%}, mean corr {MD.corr.mean():+.3f}"]
+out = [f"windows {len(WIN)} of 63 sessions; market description of all windows: strong {MD.strong.mean():.1f}, |move| {MD.absmv.mean():.2f}, share > 1 vol unit {MD.big.mean():.0%}, mean corr {MD.rho.mean():+.3f}"]
 for key in [k for k in ("A2D", "M1", "BASE", "M1R1", "M3R1") if k in LED]:
     L = LED[key]; cap = L["cap"]
     DP = pd.DataFrame({t: L["DPNL"][t] for t in P2}).reindex(cal).fillna(0.0)
@@ -36,7 +36,7 @@ for key in [k for k in ("A2D", "M1", "BASE", "M1R1", "M3R1") if k in LED]:
         x = W[W.cls == c]
         if len(x) == 0: out.append(f"{c},0"); continue
         out.append(f"{c},{len(x)},{int((x.index >= '2023-01-01').sum())},{x.pnl.mean() / cap:+.2%},{x.held.mean():.1f},{x.turn.mean():.2f},{x.pos.mean() / cap:+.2%},{x.neg.mean() / cap:+.2%},"
-                   f"{x.strong.mean():.1f},{x.absmv.mean():.2f},{x.big.mean():.0%},{x.corr.mean():+.3f}")
+                   f"{x.strong.mean():.1f},{x.absmv.mean():.2f},{x.big.mean():.0%},{x.rho.mean():+.3f}")
     idl = W[W.cls == "idle"]
     out.append(f"idle share of all windows {len(idl) / len(W):.0%} (2010-22 {(idl.index < '2023-01-01').sum() / (W.index < '2023-01-01').sum():.0%}, 2023-26 {(idl.index >= '2023-01-01').sum() / max((W.index >= '2023-01-01').sum(), 1):.0%});"
                f" idle windows: " + " ".join(f"{str(i.date())[:7]}" for i in idl.index))
