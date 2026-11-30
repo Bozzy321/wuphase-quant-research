@@ -29,18 +29,28 @@ def root_of(v):
         if v.startswith(r): return r
     return None
 END = pd.Timestamp("2026-10-30")
-O = load_orders("a2d", 40112505, "76eab85bc8554c0d0298fba1cfc7f102", 42447)
-O["tk"] = O.v.map(root_of); O["m"] = O.tk.map(MULT)
-out = [f"orders filled {len(O)}, missing pages {O.attrs.get('missing_pages')}, fees {O.fee.sum():,.2f} (QC Total Fees 714,396.79), contracts {O.sid.nunique()}"]
+# Run configuration (default A2-D; the order cache key matches mvm.py). Micro contracts (CE runs) are mapped to their
+# parent market: own multiplier for cash and contract marks, parent-equivalent quantity for the continuous marks.
+RRCFG = globals().get("RRCFG", ("A2D", 40112505, "76eab85bc8554c0d0298fba1cfc7f102", 42447))
+PAR_ = {"MES": "ES", "MNQ": "NQ", "M2K": "RTY", "M6E": "6E", "MJY": "6J", "M6B": "6B", "M6A": "6A", "MGC": "GC", "SIL": "SI", "MCL": "CL"}
+MM_ = {"MES": 5, "MNQ": 2, "M2K": 5, "M6E": 12500, "MJY": 1250000, "M6B": 6250, "M6A": 10000, "MGC": 10, "SIL": 1000, "MCL": 100}
+def own_(v):
+    for r in list(PAR_) + ROOTS:
+        if v.startswith(r): return r
+    return None
+O = load_orders(*RRCFG)
+O["own"] = O.v.map(own_); O["tk"] = O.own.map(lambda r: PAR_.get(r, r)); O["m"] = O.own.map(lambda r: MM_.get(r, MULT.get(r)))
+O["micro"] = O.own.isin(list(PAR_))
+out = [f"run {RRCFG[0]} ({RRCFG[2]}): orders filled {len(O)}, missing pages {O.attrs.get('missing_pages')}, fees {O.fee.sum():,.2f} (fee schedule), contracts {O.sid.nunique()}, micro fills {int(O.micro.sum())}"]
 # ---- grouped fills per contract, fill date, side, roll flag
 O["side"] = np.sign(O.qty); O["cash"] = O.qty * O.px
 F = O.groupby(["sid", "fd", "side", "roll"]).agg(tk=("tk", "first"), m=("m", "first"), dq=("qty", "sum"), cash=("cash", "sum"), fee=("fee", "sum"),
                                                 dd=("dd", "first"), sym=("sym", "first")).reset_index()
-F["px"] = F.cash / F.dq
+F["px"] = F.cash / F.dq; F["dqe"] = F.dq * F.m / F.tk.map(MULT)
 SYM = O.groupby("sid").sym.first().to_dict()
 EXP = {s: pd.Timestamp(str(SYM[s].id.date)[:10]) for s in SYM}
 # ---- contract histories (trade and quote bars), batched per market (kept across reruns)
-HB = globals().get("HB_A2D", {})
+HB = globals().get("HB_" + RRCFG[0], {})
 def _norm(h):
     h = h.reset_index(); h["d"] = pd.to_datetime(h["time"]).dt.normalize()
     return h
@@ -66,7 +76,7 @@ for s in miss_h:   # per contract retry
         HB[s] = h.groupby("d")[cols].last()
     except Exception:
         pass
-HB_A2D = HB
+globals()["HB_" + RRCFG[0]] = HB
 out.append(f"contract histories {sum(s in HB for s in SYM)} of {len(SYM)} (batched miss {len(miss_h)})")
 # ---- which contract the continuous series maps to each day: the RAW continuous close equals the mapped contract's own
 # close, so a held contract is "on the map" on day t when its close equals the raw continuous close on t and on t-1
@@ -141,7 +151,7 @@ fill_pnl = fill_total + endval - fees
 CONT, rows = {}, []
 for tk in ROOTS:
     p = P2[tk]; f = F[F.tk == tk]
-    Q = f.groupby("fd").dq.sum().cumsum()
+    Q = f.groupby("fd").dqe.sum().cumsum()
     Q = Q.groupby(level=0).last()
     pos = Q.reindex(p.index.union(Q.index)).ffill().reindex(p.index).fillna(0.0)
     CONT[tk] = (pos.shift(1) * p.diff() * MULT[tk]).fillna(0.0)
