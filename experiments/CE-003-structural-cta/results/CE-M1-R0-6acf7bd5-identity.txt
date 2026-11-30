@@ -1,0 +1,8 @@
+## CE-M1-R0 6acf7bd5c4aeeabc6726b119bfc68349 (project 40226658; main 183590917 wplib 173141160 wpra 46671746 wpce 34987195 wpc3 39384672 wpcfg 4336234 = CE-002 CAP M1 cfg)
+Reproduction of CE-002 CAP M1 1M (project 40220870, backtest 522d33a0e8bfdc14297edefce91b834a):
+RA perf identical in both: CAGR +5.63% vol 10.10% Sharpe 0.593 maxDD -25.2% final 2,503,317; Net Profit 150.332% in both.
+Orders read with backtests/orders/read: 3,936 in each; every order identical in time, contract, quantity, fill price and tag
+(first: 2010-07-01T23:00:00Z ES17U10 +2 at 1022 "B ES"). Every runtime statistic common to both runs is identical except
+"A run" (run time); "CE mode" and "CE sets" were dropped in the new run by QC's 50 custom statistic cap.
+C3 lines of this run were dropped by the same cap; the rerun 313b96f6c84c5dfc844298eec72cd7d5 (log output) was started
+but could not be read (browser connection lost).

@@ -158,3 +158,7 @@ project_id	backtest_id	name	status_note
 40220870	a79edb5835b5bc34995fed36f763f009	CE-002 CAP_M1_100000	CE-002 secondary: M1 100k
 40220870	790971aebe098df35a2f6e2929ed94e4	CE-002 CAP_M1_250000	CE-002 secondary: M1 250k
 40220870	1441ea3d9c4dad725f9fb6956f3065d1	CE-002 CAP_M1_500000	CE-002 secondary: M1 500k
+40226658	6acf7bd5c4aeeabc6726b119bfc68349	CE-003 CE-M1-R0	CE-003: reproduces CE-002 CAP M1 order for order (3,936 orders); C3 lines lost to QC 50-statistic cap
+40226658	71ba983d119089f209f74994c69e3d16	CE-003 CE-M1-R1	CE-003: R1 sizing, monthly hold; C3 lines lost to statistic cap; RA lines read
+40226658	6c822e19e4226466cada5cfaa68792a5	CE-003 CE-M3-R1	CE-003: monthly sign, daily R1 resizing; full C3 log read
+40226658	313b96f6c84c5dfc844298eec72cd7d5	CE-003 CE-M1-R0 (log)	CE-003: rerun with log output; not read (browser connection lost)

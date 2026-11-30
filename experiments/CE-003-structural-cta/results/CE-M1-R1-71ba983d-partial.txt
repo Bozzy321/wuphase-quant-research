@@ -1,0 +1,13 @@
+## CE-M1-R1 71ba983d119089f209f74994c69e3d16 (project 40226658; main 183590917 wplib 173141160 wpra 46671746 wpce 34987195 wpc3 39384672 wpcfg 4336254)
+# This run used the first wpc3 (runtime statistics); QC's cap of 50 custom runtime statistics dropped the C3 lines.
+# Runtime statistics read before the browser connection was lost (the rerun with log output could not be read):
+RA arm: R1; capital 1,000,000; from 2010-07-01 to 2026-10-30; sessions 4219; sizing days 4220; errors 0; invalid orders 0
+RA perf: CAGR +6.62% vol 10.98% Sharpe 0.638 maxDD -24.9% final 2,922,929
+RA tails: worst day -3.96%; worst 21 sessions -10.89%; CVaR1 -2.31%
+RA band: 63-session realised vol outside 7-13%: 11.8% (below 0.4% above 11.4%); rolling vol median 10.71% p5 8.21% p95 13.98%
+RA exante: held mean 9.84% p95 10.72% max 12.37%; intended mean 9.99%; corr(intended, held) +0.166; held/intended mean 0.985 p5 0.911 p95 1.072
+RA attrib: share of var(dlog held risk): forecast -0.001 correlation +0.171 scale -0.161 vol/caps +0.040 rounding +0.049 drift/buffer +0.903; sd dlogH 0.0190; days 4219
+RA conc: largest market risk share mean 0.266 p95 0.405 max 0.616; largest class share mean 0.286 p95 0.417; effective markets mean 6.00
+RA margin: margin/equity mean 6.7% p95 9.7% max 15.7%
+RA costs: contracts 77,114 (4,606/yr); fees 75,413; modelled slippage (1 tick) 244,978; costs per yr 1.08% of mean equity; mean equity 1,775,990; decision-to-fill price move (not a cost) 930,995
+Total Orders: 4124
