@@ -34,3 +34,9 @@ prospective record (from its first operational record) and any genuinely untouch
 No CTA research run has used these dates (all runs started 2009-06-01). After a 260-session warm-up, about 2008-01 to
 2009-05 is evaluable, including the 2008 crisis. Reserved for validating NEW candidates (not A2D-v1, whose evaluation is
 complete) under a protocol committed before use. Data checks (no strategy results) are allowed; strategy runs are not.
+
+## 6. Update 2026-11-30: 2007-01 to 2009-05 consumed
+H-SLOWFREQ-001 window W1 (registered) ran on 2007-01-03 to 2009-05-31 for its five arms, including A2D-v1 as an
+information arm. From now on this window is INSPECTED for all purposes. No untouched historical futures data remain on
+QC for the 20 discovery markets; the prospective record is the only untouched validation. Longer histories would have
+to come from a genuinely new source (not QC futures), which has not been found.

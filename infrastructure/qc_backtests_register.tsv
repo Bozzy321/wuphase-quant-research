@@ -122,3 +122,5 @@ project_id	backtest_id	name	status_note
 40214496	98c5091afac391cdde7392c6309a293b	RB2	R2 Stage B reporting fix base OUT2 (trade-identical to BB2)
 40214496	bab34606f06c93381b07ad51d05a72f7	RD4	R2 Stage B reporting fix A2-D OUT4 (trade-identical to BD4)
 40214496	9a80bd42757baf042326580affb299a0	RB4	R2 Stage B reporting fix base OUT4 (trade-identical to BB4)
+40215805	8baf8e079a7363d091db25a98fdb356b	SF-FAITH	SF1 faithfulness (Stage B A2-D, equals BD2)
+40215805	f8e6263e94b6be3ee096fbbbcc134b77	SF-CAL	SF1 M2 scalar calibration 2009-06..2022-12
