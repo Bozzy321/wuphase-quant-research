@@ -90,8 +90,19 @@ window.__SH = (() => {
       const rec = { strategy: cur.s, harness: { "main.py": cur.exp["main.py"], "wplib.py": cur.exp["wplib.py"] }, verify: cur.verify,
         cfg_ck: cur.cfg_ck, cfg: cur.cfg, qc_project: cur.pid, backtest_id: cur.bt, status: b.status, error: b.error || null,
         started_utc: cur.started_utc, recorded_utc: new Date().toISOString(), SH };
+      // completeness warning (reporting only, never a failure): every market line needs its SH o line, and the order
+      // entries in the SH o lines must add up to the "orders N" of SH orders (QC keeps at most 50 custom statistics)
+      const mkt = Object.keys(SH).filter(k => /^SH [A-Z0-9]+$/.test(k) && !["SH eq6", "SH idle", "SH portfolio", "SH orders", "SH error", "SH none"].includes(k));
+      const nO = Object.keys(SH).filter(k => /^SH o [A-Z0-9]+$/.test(k)).length;
+      const nE = Object.keys(SH).filter(k => k.startsWith("SH o ")).reduce((a, k) => a + (SH[k].match(/ord [+-]\d+/g) || []).length, 0);
+      const nS = +(((SH["SH orders"] || "").match(/orders (\d+)/) || [0, -1])[1]);
+      const warn = [];
+      if (SH["SH error"]) warn.push("SH error present");
+      if (nO < mkt.length) warn.push("market lines " + mkt.length + " but SH o lines " + nO);
+      if (nE !== nS) warn.push("order entries " + nE + " but SH orders says " + nS);
+      if (warn.length) rec.warn = warn;
       window.__SHlast = JSON.stringify(rec);
-      return "complete " + cur.s + " chars " + window.__SHlast.length + " chunks " + Math.ceil(window.__SHlast.length / 850);
+      return "complete " + cur.s + " chars " + window.__SHlast.length + " chunks " + Math.ceil(window.__SHlast.length / 850) + (warn.length ? " WARNING " + warn.join("; ") : "");
     },
     // browser output filters block "=" and "&"; chunks are encoded ("=" -> "~", "&" -> "\u00a6") and decoded by the session
     chunk(i) { return (window.__SHlast || "").slice(i * 850, (i + 1) * 850).replace(/=/g, "~").replace(/&/g, "\u00a6"); } };

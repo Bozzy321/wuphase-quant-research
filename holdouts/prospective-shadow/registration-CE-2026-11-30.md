@@ -69,3 +69,21 @@ selected before 12 months of records, and the first checkpoint is a reading, not
   verify() with no argument now also checks project 40226788. Nothing about the five existing entries changed.
 * check_gaps.py ck 9633454 -> 10811202: STRATS gains the three CE arms with START 2026-12-01; before that date their
   cells read "n/a". The five existing columns and their rules are unchanged.
+
+## 2026-12-01 (about 10:30 Sydney, before any CE record): record format observed on QC
+The three runs with wplib ck 190549196 (project 40226788: c0f38ae733a3490d31550b4e35d1edd9 CE-M1-R0,
+508a6c40faff3c468b3c3da6e1bdcac5 CE-M1-R1, f71422b12cf0bdee7e5ecd689937d9c2 CE-M3-R1; decision 2026-11-27) each produced
+29 custom statistics (25 SH keys), no "SH error", 10 market lines each with its SH o line, an SH idle line naming the
+other 20 markets (10 + 20 = 30, no overlap), every market held or targeted in the earlier full run recorded, and eq6 and
+portfolio lines identical to the pre-fix runs (same equity 2,437,671; 2,828,438; 2,660,507). The CE-M1-R0 record,
+chunked as runner.js does, was saved by an unmodified copy of save_record.py into a scratch path (25 SH keys read back);
+the other two passed the same encode and decode round trip. No order was submitted on that decision, so an SH o line
+with orders has been observed in this format only in the v2.1/v3.1 runs (order-kinds-2026-11-30.md) and a local mock.
+No code or checksum changes. runner.js gained a completeness warning in poll() (below).
+
+## 2026-12-01: runner.js completeness warning (reporting only)
+runner.js ck 33760637 -> 37780948. poll() adds a "warn" list to the record JSON, and " WARNING ..." to its return text,
+when "SH error" is present, when there are fewer SH o lines than market lines, or when the order entries in the SH o
+lines do not add up to the "orders N" of SH orders. It never stops a run. cfg generation is unchanged for all eight
+strategies. Tested on real records: no warning on v2.1/v3.1 records with 8, 9 and 13 orders and on the three CE
+records; a warning on the truncated pre-fix CE record (23 market lines, 19 SH o lines).
