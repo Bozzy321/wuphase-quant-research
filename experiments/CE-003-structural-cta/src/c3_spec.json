@@ -1,0 +1,29 @@
+{
+ "main": {
+  "src_ck": 183454734,
+  "out_ck": 183590917,
+  "out_len": 55424,
+  "reps": [
+   [
+    "# WuPhase CE-002 harness (2026-11-30):",
+    "# WuPhase CE-003 harness (2026-11-30): CE-002 harness (main ck 183454734) plus reporting hooks (wpc3.py).\n# WuPhase CE-002 harness (2026-11-30):"
+   ],
+   [
+    "import wpce as _ce\n",
+    "import wpce as _ce\nimport wpc3 as _c3\n"
+   ],
+   [
+    "        _ce.post(self, keys, tgt)\n",
+    "        _ce.post(self, keys, tgt)\n        _c3.day(self, keys, tgt, tgt_sym, tpv, FP, a if keys else {}, C if keys else None)\n"
+   ],
+   [
+    "        _ce.ce_report(self)\n",
+    "        _ce.ce_report(self)\n        _c3.report(self)\n"
+   ]
+  ]
+ },
+ "wpc3": {
+  "ck": 39384672,
+  "len": 11635
+ }
+}
