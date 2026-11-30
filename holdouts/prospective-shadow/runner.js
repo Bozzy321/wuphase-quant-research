@@ -10,7 +10,7 @@
 window.__SH = (() => {
   const PROJ = { V2: { pid: 40220392, exp: { "main.py": 214378201, "wplib.py": 188404346 } },     // shadow harness v2.1 (order record; v2 was 40209177)
                   V3: { pid: 40220395, exp: { "main.py": 179019055, "wplib.py": 188404346 } },     // v3.1 (order record; v3 was 40216607)
-                  V3CE: { pid: 40226788, exp: { "main.py": 180663161, "wplib.py": 188307232, "wpra.py": 46671746, "wpce.py": 34987195 } } };   // v3.1-CE (CE-003 arms, from 2026-11-30)
+                  V3CE: { pid: 40226788, exp: { "main.py": 180663161, "wplib.py": 190549196, "wpra.py": 46671746, "wpce.py": 34987195 } } };   // v3.1-CE (CE-003 arms, from 2026-11-30)
   const B = (u, b) => fetch("/api/v2/" + u, { method: "POST", credentials: "include",
     headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).then(r => r.json());
   const ck = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h + s.charCodeAt(i) * ((i % 97) + 1)) % 1000000007; return h; };
