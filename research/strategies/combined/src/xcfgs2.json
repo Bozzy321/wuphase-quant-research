@@ -1,0 +1,9 @@
+{
+ "CHK-T12": "# XS-002/003 cfg CHK-T12\nARM = \"CHK-T12\"\nSLEEVES = [\"T12\"]\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\nSTATS_FROM = (2010, 7, 1)\nUNIV = \"BASE20\"\nYLAG = 0\n",
+ "PROBE": "# XS-002/003 cfg PROBE\nARM = \"PROBE\"\nSLEEVES = []\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\nSTATS_FROM = (2010, 7, 1)\nUNIV = \"BROAD\"\nYLAG = 0\n",
+ "X2-S-CXS": "# XS-002/003 cfg X2-S-CXS\nARM = \"X2-S-CXS\"\nSLEEVES = [\"CXS\"]\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\nSTATS_FROM = (2010, 7, 1)\nUNIV = \"BROAD\"\nYLAG = 0\n",
+ "X2-S-CTS": "# XS-002/003 cfg X2-S-CTS\nARM = \"X2-S-CTS\"\nSLEEVES = [\"CTS\"]\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\nSTATS_FROM = (2010, 7, 1)\nUNIV = \"BROAD\"\nYLAG = 0\n",
+ "X2-B-TC": "# XS-002/003 cfg X2-B-TC\nARM = \"X2-B-TC\"\nSLEEVES = [\"T12\", \"CXS\"]\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\nSTATS_FROM = (2010, 7, 1)\nUNIV = \"BROAD\"\nYLAG = 0\n",
+ "X2-B-TCT": "# XS-002/003 cfg X2-B-TCT\nARM = \"X2-B-TCT\"\nSLEEVES = [\"T12\", \"CTS\"]\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\nSTATS_FROM = (2010, 7, 1)\nUNIV = \"BROAD\"\nYLAG = 0\n",
+ "X3-RVD": "# XS-002/003 cfg X3-RVD\nARM = \"X3-RVD\"\nSLEEVES = [\"RVD\"]\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\nSTATS_FROM = (2010, 7, 1)\nUNIV = \"BASE20\"\nYLAG = 0\n"
+}
