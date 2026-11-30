@@ -22,6 +22,7 @@ Results quoted are discovery period (2010-2022) unless stated.
 | CTA-WEEKLY-RISK-001 | weekly at comparable ex-ante risk; weekday robustness | RUN: weekday-robust (+1.0 to +1.8 pp/yr) but at matched ex-ante risk +0.29 pp/yr, t 1.06; challenger does not meet the selection rule | experiments/CTA-WEEKLY-RISK-001 | W0-W6 |
 | CTA-COST-STRESS-001 | 2x, 3x slippage, roll legs 3x | RUN: A2-D minus base +1.5 to +1.7 pp/yr, t >= 3.4 in all scenarios; base near zero at 3x; weekly has the smallest cost drag | experiments/CTA-COST-STRESS-001 | CB*, CD*, CW* |
 | CTA-ENTRY-FORM-001 stage 1 | E1-E4 entry representations vs E0 and same-year null (EXPLORATORY) | NEGATIVE: no timing value for any representation; E4 timing worse than random (t -4.2 to -5.3); stage 2 not run | experiments/CTA-ENTRY-FORM-001 | EF1 |
+| A2D-v1 EVAL Stage A | reserved markets 2009-2022, A2-D vs corrected base | PASS under registered criteria, labelled FRAGILE and COST-DOMINATED: +0.52 pp/yr (t 0.56), A2-D CAGR 1.03%, -0.00% at 2x; no-known-exposure group sign disagrees | validation/A2D-v1-EVAL | AD*, AB* |
 
 ## Equity / WuPhase programme (to migrate from the Claude project and QC projects)
 STATE-001 (closed failed), RD-001, ENGINE v1-v3, Strategy v1 and controls, REC15 findings, OBS-001, TEST-001,
