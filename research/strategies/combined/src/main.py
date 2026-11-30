@@ -83,7 +83,7 @@ class WuPhaseXS001(QCAlgorithm):
         self.sig_t, self.sig_c = {}, {}
         self.rv = {p: dict(S=0.0, hist=deque(maxlen=RV_N), pos=0, age=0, opens=0) for p in PAIRS}
         self.eq, self.mr, self.res = [], [], []
-        self.fees, self.slip, self.ctr = 0.0, 0.0, Counter()
+        self.fees, self.slip, self.tick, self.ctr = 0.0, 0.0, 0.0, Counter()
         self.order_ref = {}
         self.rnd, self.rz0 = [], [0, 0]
         self.schedule.on(self.date_rules.every_day(), self.time_rules.at(19, 0), self._decide)
@@ -156,6 +156,7 @@ class WuPhaseXS001(QCAlgorithm):
             sym, q, px = oe.symbol, float(oe.fill_quantity), float(oe.fill_price)
             self.fees += float(oe.order_fee.value.amount) if oe.order_fee is not None else 0.0
             self.ctr[self.tk_of.get(sym.canonical, "?")] += abs(q)
+            self.tick += float(self.securities[sym].symbol_properties.minimum_price_variation) * self._m(sym) * abs(q)
             ref = self.order_ref.pop(oe.order_id, None)
             if ref is not None:
                 self.slip += (px - ref) * q * self._m(sym)
@@ -497,7 +498,7 @@ class WuPhaseXS001(QCAlgorithm):
             tot = sum(self.ctr.values())
             mr = np.array(self.mr) if self.mr else np.zeros(1)
             rs = np.array(self.res) if self.res else np.zeros(1)
-            self.log(f"SUM|{ARM}|final {E[-1][1]:,.0f}|fees {self.fees:,.0f}|slip {self.slip:,.0f}|contracts {tot:,.0f}"
+            self.log(f"SUM|{ARM}|final {E[-1][1]:,.0f}|fees {self.fees:,.0f}|tick1 {self.tick:,.0f}|decision_to_fill {self.slip:,.0f}|contracts {tot:,.0f}"
                      f"|margin mean {mr.mean():.4f} max {mr.max():.4f}|reserve mean {rs.mean():.4f} min {rs.min():.4f}"
                      f"|round median {float(np.median(self.rnd)) if self.rnd else 0:.4f}|zero share "
                      f"{self.rz0[1] / max(self.rz0[0], 1):.4f}|yrs {yrs:.2f}")
