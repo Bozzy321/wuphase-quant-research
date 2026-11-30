@@ -1,0 +1,40 @@
+{
+ "method": "ck as in infrastructure/checksum.md; sha256 of UTF-8 bytes",
+ "files": {
+  "main_sh21.py": {
+   "ck": 214378201,
+   "chars": 62706,
+   "sha256": "e1a85c10f56c3dfa1601732022eb4f9757f68e5c4d0005aaca8deeeec9ebce78"
+  },
+  "main_sh31.py": {
+   "ck": 179019055,
+   "chars": 54224,
+   "sha256": "28f00060fa306d612e4a1defc8e359d8294202cb6eba8e97aacd0e9b1c00f1b3"
+  },
+  "wplib_sh21.py": {
+   "ck": 188404346,
+   "chars": 53650,
+   "sha256": "2803b7d6e3987a83965254773ad93c8bc3d4724268b3c268833f3d5ca5e773d5"
+  },
+  "mk_v21.py": {
+   "ck": 18850469,
+   "chars": 5219,
+   "sha256": "a833d8bfdec95e3607256c43e9e50154bad6bfa6aee7d80cf598886dd59191c0"
+  },
+  "runner.js": {
+   "ck": 24720719,
+   "chars": 7116,
+   "sha256": "70ef8fdb1a12c8d10808438946df10a30d2ee36996a98bf70160d1f3a1b47862"
+  }
+ },
+ "qc": {
+  "40220392": {
+   "main.py": "main_sh21.py",
+   "wplib.py": "wplib_sh21.py"
+  },
+  "40220395": {
+   "main.py": "main_sh31.py",
+   "wplib.py": "wplib_sh21.py"
+  }
+ }
+}

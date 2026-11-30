@@ -1,0 +1,33 @@
+{
+ "method": "ck as in infrastructure/checksum.md; sha256 of UTF-8 bytes",
+ "files": {
+  "main_ce.py": {
+   "ck": 183454734,
+   "chars": 55183,
+   "sha256": "d7fddfc712ae10cec6ce175d9b3c4812c3ec248d165038a25fd9646714a71c8f"
+  },
+  "wpce.py": {
+   "ck": 34987195,
+   "chars": 9939,
+   "sha256": "528b58fcef69911cd9505e5e78b617619309b63b6866c7e55b53026e51c88d0f"
+  },
+  "mk_ce.py": {
+   "ck": 8877925,
+   "chars": 2434,
+   "sha256": "5582c5b79ca82105438c94ca56775de49fea5d49b0b113190cdd74d4dd9ad795"
+  },
+  "mkcfg_ce.py": {
+   "ck": 7791105,
+   "chars": 2237,
+   "sha256": "bbff5b8546ae31f21986da5ed2335f1aa246f180aea8f88ffa8c0ca4cdb94632"
+  }
+ },
+ "qc": {
+  "40220870": {
+   "main.py": "main_ce.py",
+   "wplib.py": "../../RA-001-risk-architecture/src/wplib_ra.py",
+   "wpra.py": "../../RA-001-risk-architecture/src/wpra.py",
+   "wpce.py": "wpce.py"
+  }
+ }
+}

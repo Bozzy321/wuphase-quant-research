@@ -1,0 +1,37 @@
+{
+ "method": "ck as in infrastructure/checksum.md; sha256 of UTF-8 bytes",
+ "files": {
+  "main_ra.py": {
+   "ck": 181763020,
+   "chars": 54894,
+   "sha256": "a95ed4c4f3ed623116dd1d9f3ce10b8b6f1c9a03aa826d5df2cc7de4032c63b2"
+  },
+  "wplib_ra.py": {
+   "ck": 173141160,
+   "chars": 49814,
+   "sha256": "df57f9e7d09f53e675625bf03da2ba7c2f58d54d0f7402605693cd23986c362e"
+  },
+  "wpra.py": {
+   "ck": 46671746,
+   "chars": 13480,
+   "sha256": "380e739b7965cf200bd2c5931be9894112321d447c2d19e7b3965bf0d8cd7b56"
+  },
+  "mk_ra.py": {
+   "ck": 12158484,
+   "chars": 3308,
+   "sha256": "f61e0f12e95b987121064cfe4765ffd2f4e975de29f328d3b67c6e34ab80543e"
+  },
+  "mkcfg_ra.py": {
+   "ck": 6316335,
+   "chars": 2104,
+   "sha256": "717ffe9caa980bfe280da4f8af719b8dd955d672da8ee85eacf90f8bdfc50c3e"
+  }
+ },
+ "qc": {
+  "40220706": {
+   "main.py": "main_ra.py",
+   "wplib.py": "wplib_ra.py",
+   "wpra.py": "wpra.py"
+  }
+ }
+}

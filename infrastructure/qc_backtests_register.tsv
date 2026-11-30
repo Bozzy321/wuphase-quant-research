@@ -146,4 +146,15 @@ project_id	backtest_id	name	status_note
 40220706	35ebf3f95f0e2096710dfbac884617b3	RA-001 R2 1M 2009-06 to 2026-10	RA-001 R2 class ERC
 40220706	6bc91c04fd642addbf0ad54a4e6191f4	RA-001 R3 1M 2009-06 to 2026-10	RA-001 R3 R0 plus 15% ex-ante cap
 40220706	759f6f158994cb411a1f8ddc4c8a2fab	RA-001 R0 1M 2009-06 to 2026-10 (final report version)	RA-001 R0 final (R0b)
-40220870	1f43b568077e90d1ae2fc54a001e8ae4	CE-002 CAP_BASE_1000000	CE-002 primary: eligibility rule, BASE forecast, 1M
+40220870	1f43b568077e90d1ae2fc54a001e8ae4	CE-002 CAP_BASE_1000000	CE-002 superseded (eligibility sized at current equity; wpce ck 34887455)
+40220870	f8b66b0c260d9d2d9d74b2dd75fb6aee	CE-002 REF_BASE_1000000	CE-002 reference: 20 markets, finest candidate, no filter, BASE, 1M
+40220870	782e3a5a31aebe34d18f2be7bf439851	CE-002 CAP_M1_1000000	CE-002 superseded (eligibility sized at current equity; wpce ck 34887455)
+40220870	f8a2992baf2718f5a41dcdd7f540e157	CE-002 REF_M1_1000000	CE-002 reference: M1 forecast, 1M
+40220870	97c1268539613ba54c747b34418e5672	CE-002 CAP_BASE_1000000 (fixed-capital eligibility)	CE-002 primary: eligibility rule, BASE, 1M
+40220870	522d33a0e8bfdc14297edefce91b834a	CE-002 CAP_M1_1000000 (fixed-capital eligibility)	CE-002 primary: eligibility rule, M1, 1M
+40220870	9a0f37627221275dcca78672d926107c	CE-002 CAP_BASE_100000	CE-002 secondary: BASE 100k
+40220870	c4696e7e3abdc2cfa73b4f0ccd76894e	CE-002 CAP_BASE_250000	CE-002 secondary: BASE 250k
+40220870	9347ee68f12ac064043b0d352e48d9b4	CE-002 CAP_BASE_500000	CE-002 secondary: BASE 500k
+40220870	a79edb5835b5bc34995fed36f763f009	CE-002 CAP_M1_100000	CE-002 secondary: M1 100k
+40220870	790971aebe098df35a2f6e2929ed94e4	CE-002 CAP_M1_250000	CE-002 secondary: M1 250k
+40220870	1441ea3d9c4dad725f9fb6956f3065d1	CE-002 CAP_M1_500000	CE-002 secondary: M1 500k
