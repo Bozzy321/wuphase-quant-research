@@ -78,5 +78,10 @@ for k, m in {"inside a same-direction opportunity (>= 20 sessions overlap)": W.i
     out.append(f"  {k:58s} n {len(x):4d} {x.pnl.sum() / 1e3:+8,.0f}k | mean P&L/R {x.pR.mean():+.1f} | capture {x.pnl.sum() / x.MFE.sum():.2f} | 10-22 {x[x.per == '10-22'].pnl.sum() / 1e3:+,.0f}k | 23-26 {x[x.per == '23-26'].pnl.sum() / 1e3:+,.0f}k")
 lo_in = L[L.inopp]
 out.append(f"losing episodes inside a same-direction opportunity: n {len(lo_in)} {lo_in.pnl.sum() / 1e3:+,.0f}k (right market and direction, still lost)")
+out.append("== capture on the mark basis (before execution costs): sum of last marks / sum of MFE, and execution drag = fills - last marks ==")
+for per in ("10-22", "23-26"):
+    for sd_ in ("long", "short"):
+        x = EP[(EP.per == per) & (EP.side == sd_)]
+        out.append(f"{per} {sd_:5s} mark capture {x.pathlast.sum() / x.MFE.sum():+.2f} | fill capture {x.pnl.sum() / x.MFE.sum():+.2f} | fills minus marks {(x.pnl.sum() - x.pathlast.sum()) / 1e3:+,.0f}k over n {len(x)}")
 A2DOPP_OUT = "\n".join(out)
 print(A2DOPP_OUT)
