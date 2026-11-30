@@ -21,15 +21,15 @@ decision day, after which the run ended. No other unfilled, partial or rejected 
 The harness trades daily bars and decides at 19:00 New York. On all 380 sampled fills (all 232 fills more than 2% away
 from the submission mid, plus 148 ordinary fills taken at a fixed stride), the fill price is within 0.1% of the quote
 open of the NEXT daily bar (median distance 0.013%, which is the 1 tick slippage model), with the fill stamped at that
-bar's close. So every order executes at the next session open (Sunday evening open for Friday decisions), plus 1 tick
+bar's close. So every order executes at the next regular-session open (Monday for Friday decisions), plus 1 tick
 model slippage on top of the quoted side. Median deviation from the submission mid is 2.0 ticks.
 * This is a timing lag, not a cost: the harness already books it as "timing drift" inside its signed slippage. In the
   Stage B window the fill-vs-submission-mid total is 803k (harness signed slippage vs its own reference: 987k).
 * Large deviations (232 fills beyond 2%) are real overnight and weekend gaps, concentrated in 2025-2026 energy and
   metals (CL 58, NG 72, HG 20, SI 19, GC 14) when those markets gapped most. They are not fill errors.
-* Realism note: the next daily bar opens at 18:00 New York (grains 20:00), one hour before the 19:00 decision for most
-  markets. The decision never sees that open, so there is no look-ahead in the signal; the fill price is a proxy for
-  trading at the first liquid price after the decision. Thin overnight spreads may be wider than the 1 tick modelled.
+* CORRECTED by EX-001: the next daily bar is a regular-session bar that opens about 14.5 hours after the decision
+  (09:30 New York, 08:30 Chicago), not at 18:00. No fill uses a pre-submission price; the execution is valid but delayed.
+  (Original note, withdrawn: "the next daily bar opens at 18:00 New York, one hour before the 19:00 decision".)
 
 ## 3. Data defect found: bad quote opens in thin contracts (DD-007)
 20 of the 380 sampled fills sit more than 1% outside the same bar's traded high-low range, 7 by more than 3%. These are

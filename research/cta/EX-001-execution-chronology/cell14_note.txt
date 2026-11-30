@@ -1,0 +1,6 @@
+Cell 14 as committed failed twice in the notebook and was rerun by exec of its own source with two exact replacements
+(cells 14b/14c): qb.history(QuoteBar, sym, ...) -> qb.history[QuoteBar](sym, ...) (returns QuoteBar objects in this QC
+version), and the column "sub" renamed "subm" (it clashed with DataFrame.sub). cell14.py in this folder already
+contains both replacements, so it is the code that produced the results. EX (the 64 sampled orders) is built in the
+browser from the BD2 order list (stratified: 10 roll, 10 extreme > 2% from submission mid, 10 Friday, 8 holiday
+gaps, 26 ordinary; fixed stride within each group) and not committed (contains prices).
