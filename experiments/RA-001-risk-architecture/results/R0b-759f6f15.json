@@ -1,0 +1,20 @@
+{
+"A perf": "CAGR +1.14% vol 11.77% Sharpe 0.15 maxDD -36.6% fees 80,499 final 1,218,356",
+"RA arm": "R0; capital 1,000,000; from 2010-06-03 to 2026-10-30; sessions 4239; sizing days 4240; errors 0; invalid orders 0",
+"RA attrib": "share of var(dlog held risk): forecast +0.291 correlation +0.263 scale +0.019 vol/caps -0.001 rounding +0.428 drift/buffer -0.000; sd dlogH 0.1296; days 4239",
+"RA attrib sd": "sd of daily log change: forecast 0.0618 correlation 0.0612 scale 0.0273 vol/caps 0.0041 rounding 0.0881 drift/buffer 0.0019",
+"RA band": "63-session realised vol outside 7-13%: 40.9% (below 8.2% above 32.7%); rolling vol median 10.95% p5 6.63% p95 18.16%",
+"RA cnt": "{'L_trades': 21993, 'L_zero_zone': 7985, 'rolls': 1148, 'signal_no_priced_contract': 7}",
+"RA conc": "largest market risk share mean 0.220 p95 0.371 max 0.873; largest class share mean 0.448 p95 0.681; effective markets mean 7.89",
+"RA corrfactor": "sqrt(d'Cd)/|d| mean 1.513 p5 1.123 p95 1.995",
+"RA costs": "contracts 32,857 (1,953/yr); fees 80,499; modelled slippage (1 tick) 354,565; costs per yr 2.06% of mean equity; mean equity 1,253,821; decision-to-fill price move (not a cost) 714,974",
+"RA erc": "; R3 binding days 0 of 4240",
+"RA exante": "held mean 9.55% p95 14.37% max 20.96%; intended mean 9.41%; corr(intended, held) +0.802; held/intended mean 1.012 p5 0.731 p95 1.330",
+"RA margin": "margin/equity mean 5.6% p95 8.5% max 13.6%",
+"RA perf": "CAGR +1.18% vol 12.12% Sharpe 0.158 maxDD -36.6% final 1,218,356",
+"RA tails": "worst day -6.06%; worst 21 sessions -10.46%; CVaR1 -3.03%",
+"RA target": "unclipped target mean 9.64%; target after caps mean 9.61% p95 14.29%; rounded target mean 9.55%",
+"RA years": "2010:+13.6 2011:-0.8 2012:-6.7 2013:+9.0 2014:+9.4 2015:-5.4 2016:-1.8 2017:-4.6 2018:-3.7 2019:-2.5 2020:+28.8 2021:-0.5 2022:+25.7 2023:-6.9 2024:-6.5 2025:-12.7 2026:-4.7",
+"Z err": "none",
+"note": "R0b (backtest 759f6f158994cb411a1f8ddc4c8a2fab, wpra ck 46671746): every statistic identical to R0a except the costs line, which is shown here as reported by R0b"
+}
