@@ -83,3 +83,21 @@ A1 by class, fast disagreeing (d*F < 0) vs all established, R63: equity +0.388 v
    rounding and the 0.5-contract buffer floor materially shape exposure (consistent with the RESIZE-001 rounding residual
    being the largest single cost). Next: repeat with micro contracts where they exist (MES, MNQ, M2K, MYM, MGC, SIL,
    MHG, MCL, M6E, M6A, M6B; micro treasury yield futures differ in design) and a fractional-contract diagnostic.
+
+## A3b granularity with smaller contracts (cell 3; 2022 volatility, |F| = 1, IDM 2; size factors from exchange specs:
+micros 1/10 for ES NQ RTY 6E 6B 6A GC HG CL, 1/5 SI; minis 1/4 NG, 1/5 ZW ZC ZS; none for NKD ZT ZF ZN ZB 6J)
+| Capital | standard: median, <1, rounding error | micros: median, <1, rounding error | micros + minis: median, <1, rounding error |
+|---|---|---|---|
+| $100,000 | 0.04, 100%, 100% | 0.15, 100%, 89% | 0.19, 100%, 86% |
+| $250,000 | 0.11, 100%, 98% | 0.38, 75%, 71% | 0.48, 70%, 62% |
+| $500,000 | 0.22, 100%, 87% | 0.76, 65%, 52% | 0.97, 50%, 40% |
+| $1,000,000 | 0.44, 85%, 66% | 1.51, 35%, 33% | 1.93, 20%, 24% |
+| $2,000,000 | 0.88, 55%, 39% | 3.02, 20%, 17% | 3.87, 10%, 12% |
+| $5,000,000 | 2.21, 10%, 16% | 7.55, 0%, 7% | 9.67, 0%, 5% |
+
+5. Micro contracts lower the practical floor of the frozen design to roughly $2 million (rounding error near 15%), not
+   to $100,000-$500,000. The binding markets are the four Treasury futures, NKD and 6J, which have no smaller contract.
+   A small-capital WuPhase portfolio is therefore a different design question (universe, allocation and granularity),
+   not a scaled-down A2-D. Candidate Stream C topics: contract-aware allocation; universe choice by tradable
+   granularity decided before seeing returns; and a fractional-contract diagnostic benchmark that measures how much
+   of A2-D's discovery result depends on scale.
