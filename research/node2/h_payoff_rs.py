@@ -37,16 +37,16 @@ def scaled(X, R):
     vol = g0.rolling(L63).std() * math.sqrt(252)               # known at the close of t
     k = (TGT / vol).replace([np.inf, -np.inf], np.nan)
     Xs = X.mul(k, axis=0).fillna(0.0)
-    G = Xs.shift(1) * R; T = Xs.diff().abs().fillna(0.0)
-    NET = G - C * T                                            # per market, per day
-    return Xs, G, T, NET, k
+    GG = Xs.shift(1) * R; T = Xs.diff().abs().fillna(0.0)
+    NET = GG - C * T                                            # per market, per day
+    return Xs, GG, T, NET, k
 def sr(x): return x.mean() / x.std() * math.sqrt(252) if x.std() > 0 else float("nan")
 res, out = {}, []
 for rule in ("FULL", "FIX13", "FIX23", "PROBE"):
     X, R, E = arm_positions(rule)
-    for lab, (Xa, G, T, NET, k) in (("raw", (X, X.shift(1) * R, X.diff().abs().fillna(0.0), X.shift(1) * R - C * X.diff().abs().fillna(0.0), None)),
+    for lab, (Xa, GG, T, NET, k) in (("raw", (X, X.shift(1) * R, X.diff().abs().fillna(0.0), X.shift(1) * R - C * X.diff().abs().fillna(0.0), None)),
                                      ("pit", scaled(X, R))):
-        Xa, G, T, NET = Xa.loc[S0:], G.loc[S0:], T.loc[S0:], NET.loc[S0:]
+        Xa, GG, T, NET = Xa.loc[S0:], GG.loc[S0:], T.loc[S0:], NET.loc[S0:]
         n = NET.sum(axis=1) / N
         # episodes: P&L of day t+1 and cost at t belong to episode live at t
         Ep = E.loc[S0:]

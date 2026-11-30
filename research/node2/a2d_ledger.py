@@ -11,6 +11,7 @@
 #  Open episodes valued independently: fill cash flows minus fees plus held contracts at the last QC daily close of each
 #  held contract on or before 2026-10-31 (contract-level history), compared with the residual method.
 import json, math
+G = {t: g for g, L_ in GROUPS.items() for t in L_}   # restore market-to-class map (an earlier study reused the name)
 T_ALL = ""
 for k in range(12):
     exec(open(f"a2d_x{k}.py").read()); T_ALL += T
