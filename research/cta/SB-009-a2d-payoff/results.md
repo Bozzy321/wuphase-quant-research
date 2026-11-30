@@ -56,7 +56,7 @@ fresh, modular notebook (data-loading cell, then one cell per study, no pasted d
 ## Addendum 2026-11-30 (mandate): reconciliation and equity normalisation
 * Reconciliation: total run P&L = final equity 15,628,780 - 10,000,000 = +5.63M. Closed episodes (2,037) = +3.43M.
   The 19 episodes open at the end therefore carry about +2.20M (residual method: the open positions' mark-to-market is
-  not separately rebuilt from fills; most are long-running winners such as 6J, ZT and CL). Interest is not credited in
+  not separately rebuilt from fills). Interest is not credited in
   the harness. Any attribution that ignores open episodes understates the winner tail, most of all in 2023-26.
 * Equity-normalised (each episode's P&L divided by account equity on its entry date, from QC's equity chart; summed):
   | | early | middle | long | total |
