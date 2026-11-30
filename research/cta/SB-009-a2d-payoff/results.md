@@ -46,3 +46,9 @@ neither tuned:
   within a short window (repeated whipsaw cost), without touching the first entry.
 Both are tested first as lightweight simulations on the research node, with fixed fractions chosen from simple
 round numbers (1/3 and 2/3 of full size), then natively if worthwhile.
+
+## Status of the H-PAYOFF-001 simulation
+cell22.py (probe and scale vs full-size entry on the same BLEND20-260 direction, sizes 1/3, 2/3, 1 fixed in advance,
+compared at equal volatility) is written and committed but NOT yet run: the research notebook session closed when the
+notebook exceeded QuantConnect's 128,000-character save limit, and the kernel state (SIG) was lost. Next session starts a
+fresh, modular notebook (data-loading cell, then one cell per study, no pasted data blocks) and runs it first.
