@@ -48,3 +48,11 @@ H-FASTSLOW-001 (disagreement states carry distinct slow-direction value): NOT SU
 H-DRIFT-001 (slow-trend asymmetry between up and down is mostly prior structural drift): SUPPORTED, exploratory.
 H-BEARREV-001 (2023-26 downtrend reversals explain much of the recent CTA damage; downtrend exhaustion is identifiable
 point in time): OPEN, next.
+
+## Disclosures added 2026-11-30 (mandate)
+* Common endpoint: samples stop 121 sessions before the end of the data for every horizon (so the 5- and 20-session
+  outcomes exclude the last 121 sessions too). Future measurements use horizon-specific endpoints.
+* Dependence: samples every 5 sessions overlap within a market for horizons above 5, and markets co-move; clustering by
+  market handles the second only partly. t values are indicative.
+* Drift removal is for attribution only. Structural premia (equity and commodity risk premia, carry) may still be
+  legitimate sources of return to hold deliberately; they are a separate design question, not noise.
