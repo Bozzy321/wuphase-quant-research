@@ -1,0 +1,9 @@
+{
+ "S-T12": "# XS-001 cfg S-T12\nARM = \"S-T12\"\nSLEEVES = [\"T12\"]\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\nSTATS_FROM = (2010, 7, 1)\n",
+ "S-CXS": "# XS-001 cfg S-CXS\nARM = \"S-CXS\"\nSLEEVES = [\"CXS\"]\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\nSTATS_FROM = (2010, 7, 1)\n",
+ "S-CTS": "# XS-001 cfg S-CTS\nARM = \"S-CTS\"\nSLEEVES = [\"CTS\"]\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\nSTATS_FROM = (2010, 7, 1)\n",
+ "S-RV": "# XS-001 cfg S-RV\nARM = \"S-RV\"\nSLEEVES = [\"RV\"]\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\nSTATS_FROM = (2010, 7, 1)\n",
+ "B-TC": "# XS-001 cfg B-TC\nARM = \"B-TC\"\nSLEEVES = [\"T12\", \"CXS\"]\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\nSTATS_FROM = (2010, 7, 1)\n",
+ "B-TCR": "# XS-001 cfg B-TCR\nARM = \"B-TCR\"\nSLEEVES = [\"T12\", \"CXS\", \"RV\"]\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\nSTATS_FROM = (2010, 7, 1)\n",
+ "SMOKE": "# XS-001 cfg SMOKE\nARM = \"SMOKE\"\nSLEEVES = [\"T12\", \"CXS\", \"CTS\", \"RV\"]\nSTART = (2009, 6, 1)\nEND = (2011, 6, 30)\nSTATS_FROM = (2010, 7, 1)\n"
+}
