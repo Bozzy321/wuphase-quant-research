@@ -2,12 +2,15 @@
 // no credentials stored). Defines window.__SH. One call per step, because each browser call is time limited.
 //   await window.__SH.verify()            -> checks the frozen shadow harness files (project 40220392: A2D BASE WEEKLY,
 //                                            harness v2.1; project 40220395: M1 D1 of H-SLOWFREQ-001 W2, harness v3.1)
-//   await window.__SH.start("A2D")        -> uploads the day's cfg, compiles, starts the backtest (A2D | BASE | WEEKLY | M1 | D1)
+//   await window.__SH.start("A2D")        -> uploads the day's cfg, compiles, starts the backtest (A2D | BASE | WEEKLY | M1 | D1
+//                                            | CE-M1-R0 | CE-M1-R1 | CE-M3-R1; the CE arms use project 40226788, harness v3.1-CE)
+//   window.__SH.order                     -> the daily order of strategies
 //   await window.__SH.poll()              -> status; when complete returns the record JSON string
 // No orders reach any broker: these are QC backtests (simulation only). No live capital.
 window.__SH = (() => {
   const PROJ = { V2: { pid: 40220392, exp: { "main.py": 214378201, "wplib.py": 188404346 } },     // shadow harness v2.1 (order record; v2 was 40209177)
-                  V3: { pid: 40220395, exp: { "main.py": 179019055, "wplib.py": 188404346 } } };   // v3.1 (order record; v3 was 40216607)
+                  V3: { pid: 40220395, exp: { "main.py": 179019055, "wplib.py": 188404346 } },     // v3.1 (order record; v3 was 40216607)
+                  V3CE: { pid: 40226788, exp: { "main.py": 180663161, "wplib.py": 190549196, "wpra.py": 46671746, "wpce.py": 34987195 } } };   // v3.1-CE (CE-003 arms, from 2026-11-30)
   const B = (u, b) => fetch("/api/v2/" + u, { method: "POST", credentials: "include",
     headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).then(r => r.json());
   const ck = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h + s.charCodeAt(i) * ((i % 97) + 1)) % 1000000007; return h; };
@@ -23,17 +26,25 @@ window.__SH = (() => {
   const STRAT = { A2D: { POLICY: "A2D", REBAL: "DAILY", P: "V2" }, BASE: { POLICY: "BASE", REBAL: "DAILY", P: "V2" },
     WEEKLY: { POLICY: "A2D", REBAL: "WEEKLY", P: "V2" },
     M1: { POLICY: "BASE", REBAL: "DAILY", P: "V3", SF: ["TS12M", "MONTHLY", "MONTHLY", "CLASS", "1.0", "1.5"] },
-    D1: { POLICY: "BASE", REBAL: "DAILY", P: "V3", SF: ["TS12M", "DAILY", "DAILY", "CLASS", "1.0", "1.5"] } };
+    D1: { POLICY: "BASE", REBAL: "DAILY", P: "V3", SF: ["TS12M", "DAILY", "DAILY", "CLASS", "1.0", "1.5"] },
+    "CE-M1-R0": { P: "V3CE", CE: ["R0", "MONTHLY"] }, "CE-M1-R1": { P: "V3CE", CE: ["R1", "MONTHLY"] },
+    "CE-M3-R1": { P: "V3CE", CE: ["R1", "DAILY"] } };
+  // CE-003 arms (registration-CE-2026-11-30.md): the research cfg of experiments/CE-003-structural-cta with OUT = 8 and the day's end
+  const CET = "POLICY = \"BASE\"\nLVL = 1.0\nFLOOR = 0.5\nOUT = 8\nBASE_COHORT = []\nENTRY = \"F0\"\nQTH = 0.5\nREBAL = \"DAILY\"\nREBAL_DOW = None\nGUARD = False\nCOST_MULT = 1.0\nROLL_MULT = 1.0\nSTART, END = (2009, 6, 1), (@END@)\nYR0, YR1, HALF_SPLIT = 2010, @YR1@, 2016\nREPORT_FROM = None\nMARKETS = {\"equity\": [\"ES\", \"NQ\", \"RTY\", \"NKD\", \"MES\", \"MNQ\", \"M2K\"], \"rates\": [\"ZT\", \"ZF\", \"ZN\", \"ZB\"], \"fx\": [\"6E\", \"6J\", \"6B\", \"6A\", \"M6E\", \"MJY\", \"M6B\", \"M6A\"], \"metals\": [\"GC\", \"SI\", \"HG\", \"MGC\", \"SIL\"], \"energy\": [\"CL\", \"NG\", \"MCL\"], \"ags\": [\"ZW\", \"ZC\", \"ZS\"]}\nPHYSICAL = set([\"ags\", \"metals\", \"rates\"])\nCYCLE = {\"ES\": [3, 6, 9, 12], \"NQ\": [3, 6, 9, 12], \"RTY\": [3, 6, 9, 12], \"NKD\": [3, 6, 9, 12], \"ZT\": [3, 6, 9, 12], \"ZF\": [3, 6, 9, 12], \"ZN\": [3, 6, 9, 12], \"ZB\": [3, 6, 9, 12], \"6E\": [3, 6, 9, 12], \"6J\": [3, 6, 9, 12], \"6B\": [3, 6, 9, 12], \"6A\": [3, 6, 9, 12], \"GC\": [2, 4, 6, 8, 10, 12], \"SI\": [3, 5, 7, 9, 12], \"HG\": [3, 5, 7, 9, 12], \"CL\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], \"NG\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], \"ZW\": [3, 5, 7, 9, 12], \"ZC\": [3, 5, 7, 9, 12], \"ZS\": [1, 3, 5, 7, 11], \"MES\": [3, 6, 9, 12], \"MNQ\": [3, 6, 9, 12], \"M2K\": [3, 6, 9, 12], \"M6E\": [3, 6, 9, 12], \"MJY\": [3, 6, 9, 12], \"M6B\": [3, 6, 9, 12], \"M6A\": [3, 6, 9, 12], \"MGC\": [2, 4, 6, 8, 10, 12], \"SIL\": [3, 5, 7, 9, 12], \"MCL\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}\nNEXT_MONTH_CONTRACT = set([\"CL\", \"NG\", \"MCL\"])\nSF_SIGNAL = \"TS12M\"\nSF_FREQ = \"MONTHLY\"\nSF_HOLD = \"MONTHLY\"\nSF_CONSTRUCT = \"CLASS\"\nSF_SCALAR = 1.0\nSF_RISKX = 1.5\nRA_ARM = \"R0\"\nRA_CAPITAL = 1000000\nCE_MODE = \"CAP\"\n";
+  const cecfg = (s, end) => "# WuPhase SHADOW cfg (strategy " + s + ", end " + end.join("-") + ")\n" + CET.replace("@END@", end.join(", "))
+    .replace("@YR1@", String(end[0])).replace('RA_ARM = "R0"', 'RA_ARM = "' + STRAT[s].CE[0] + '"').replace('SF_HOLD = "MONTHLY"', 'SF_HOLD = "' + STRAT[s].CE[1] + '"');
   const sfl = s => STRAT[s].SF ? ['SF_SIGNAL = "' + STRAT[s].SF[0] + '"', 'SF_FREQ = "' + STRAT[s].SF[1] + '"', 'SF_HOLD = "' + STRAT[s].SF[2] + '"',
     'SF_CONSTRUCT = "' + STRAT[s].SF[3] + '"', "SF_SCALAR = " + STRAT[s].SF[4], "SF_RISKX = " + STRAT[s].SF[5]] : [];
   let cur = null;
-  const cfg = (s, end) => ["# WuPhase SHADOW cfg (strategy " + s + ", end " + end.join("-") + ")",
+  const cfg = (s, end) => STRAT[s].CE ? cecfg(s, end) : cfg0(s, end);
+  const cfg0 = (s, end) => ["# WuPhase SHADOW cfg (strategy " + s + ", end " + end.join("-") + ")",
     'POLICY = "' + STRAT[s].POLICY + '"', "LVL = 1.0", "FLOOR = 0.5", "OUT = 8", "BASE_COHORT = []", 'ENTRY = "F0"', "QTH = 0.5",
     'REBAL = "' + STRAT[s].REBAL + '"', "REBAL_DOW = None", "GUARD = False", "COST_MULT = 1.0", "ROLL_MULT = 1.0",
     "START, END = (2009, 6, 1), (" + end.join(", ") + ")", "YR0, YR1, HALF_SPLIT = 2010, " + end[0] + ", 2016", "REPORT_FROM = None",
     "MARKETS = " + JSON.stringify(U.MARKETS), "PHYSICAL = set(" + JSON.stringify(U.PHYSICAL) + ")", "CYCLE = " + JSON.stringify(U.CYCLE),
     "NEXT_MONTH_CONTRACT = set(" + JSON.stringify(U.NEXT) + ")"].concat(sfl(s), [""]).join("\n");
   return {
+    order: ["A2D", "BASE", "WEEKLY", "M1", "D1", "CE-M1-R0", "CE-M1-R1", "CE-M3-R1"],
     async verify(s) {
       const out = [];
       for (const pk of (s ? [STRAT[s].P] : Object.keys(PROJ))) {

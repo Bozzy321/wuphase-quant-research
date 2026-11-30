@@ -61,3 +61,12 @@ no earlier state is reconstructed.
 * Projects 40209177 and 40216607 stay frozen and untouched. runner.js now verifies and runs the v2.1/v3.1 projects.
   Records up to and including 2026-11-30 were taken with v1/v2/v3; from the switch, amendment 2 item 3 (orders read
   as changes in held quantity) no longer applies to new records.
+
+## CE-003 arms (registered 2026-12-01 Sydney, registration-CE-2026-11-30.md)
+* CE-M1-R0, CE-M1-R1 and CE-M3-R1 run after D1 each day (runner.js __SH.order), in QC project 40226788 with shadow
+  harness v3.1-CE (main ck 180663161, wplib ck 190549196, wpra ck 46671746, wpce ck 34987195). Same procedure: start,
+  poll, read every chunk, save_record.py, check_gaps.py. Diagnostic records; not alternatives to A2-D.
+* Their records list only markets that are eligible, held, targeted or ordered; all other markets are named in the
+  "SH idle" line (QC keeps at most 50 custom runtime statistics). A record with "SH error" is saved as FAILED.
+* Scoring note for every strategy (verification/order-kinds-2026-11-30.md): on a decision that closes a position the
+  SH market line shows q 0; the position before execution is minus the SH o quantity, or the previous record's q.

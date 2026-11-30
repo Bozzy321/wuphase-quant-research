@@ -6,6 +6,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REC = os.path.join(HERE, "rec
 FIRST = dt.date(2026, 11, 30)                      # first record (manual, Monday); schedule runs Tue-Sat Sydney
 today = dt.datetime.now(dt.timezone(dt.timedelta(hours=11))).date() if len(sys.argv) < 2 else dt.date.fromisoformat(sys.argv[1])
 STRATS = ("A2D", "BASE", "WEEKLY", "M1", "D1")   # M1 and D1 (H-SLOWFREQ-001 W2) from 2026-11-30
+STRATS += ("CE-M1-R0", "CE-M1-R1", "CE-M3-R1")   # CE-003 arms (registration-CE-2026-11-30.md), recorded from 2026-12-01
+START = {"CE-M1-R0": dt.date(2026, 12, 1), "CE-M1-R1": dt.date(2026, 12, 1), "CE-M3-R1": dt.date(2026, 12, 1)}   # before: n/a
 def eq6(path):
     try:
         d = json.load(open(path)); s = d.get("SH", {}).get("SH eq6", "")
@@ -21,7 +23,9 @@ while d <= today:
         folder = os.path.join(REC, d.isoformat()); cells, notes = [], []
         for s in STRATS:
             f = os.path.join(folder, s + ".json")
-            if os.path.exists(f):
+            if d < START.get(s, FIRST):
+                cells.append("n/a")
+            elif os.path.exists(f):
                 cells.append("recorded")
                 e = eq6(f); p = prev.get(s, {})
                 common = sorted(set(e) & set(p))
