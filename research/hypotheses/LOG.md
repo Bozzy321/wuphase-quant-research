@@ -20,3 +20,7 @@ Origin: discovered (exploratory) vs independently tested is always stated.
 | H-VOLLAG-001 | the weekly gain is a volatility-scaling lag (held contracts not cut as volatility falls in established trends) | discovered from SB-002 vs WEEKLY | ARCHIVED: SB-003 single-market sim shows no effect (DW vs DD +0.13, t 0.5) | research/cta/SB-002-exposure-persistence |
 | H-BUFFER-001 | a simple symmetric trading buffer captures most cost benefit of persistence rules | SB-002 | OPEN | research/cta/SB-002-exposure-persistence |
 | H-PORTLAYER-001 | the weekly gain comes from not re-scaling established positions for daily portfolio-level (IDM, correlation) changes | SB-003 | OPEN | research/cta/SB-003-vol-lag |
+| H-SLOWFREQ-001 | slow trend signals with infrequent decisions (12-month momentum, monthly) dominate net of costs and held up in 2023-26 | SB-005 (1 of 13 variants: selection risk) | OPEN: register LEAN comparison; validate on 2008-09 untouched window and prospectively | research/cta/SB-005 |
+| H-FAST-STANDALONE | 5-20 session trend sleeves as standalone strategies | SB-005 | ARCHIVED (negative net of costs throughout) | research/cta/SB-005 |
+| H-SLEEVES-001 | independent horizon sleeves beat the netted blend | SB-005 | ARCHIVED as such (identical in risk units); allocation-across-horizons kept as Stream C idea | research/cta/SB-005 |
+| H-LONGSHORT-001 | longs and shorts differ systematically | SB-005 | RETHINK: asymmetry follows class drift; study by class and environment | research/cta/SB-005 |

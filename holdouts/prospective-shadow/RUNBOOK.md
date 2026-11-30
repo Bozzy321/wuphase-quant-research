@@ -7,7 +7,7 @@ Strategies: A2D (frozen primary, the evaluated record), BASE (corrected base, di
 challenger, diagnostic only). Diagnostic records are never selection alternatives.
 
 Code: QC project 40209177 "WuPhase Shadow A2D-v1 (prospective record)" holds the shadow harness
-(src/main_sh.py ck 212662339, src/wplib_sh.py ck 181627307). The shadow harness is the evaluation harness plus a
+(v2 from 2026-11-30: src/main_sh.py ck 212992778, src/wplib_sh.py ck 181956176; v1 kept as src/*_v1.py). The shadow harness is the evaluation harness plus a
 reporting-only state record (OUT = 8) and is trade-identical to it. runner.js verifies both checksums before every run
 and stops on a mismatch. Only wpcfg.py changes daily (strategy and end date).
 
@@ -27,3 +27,14 @@ consecutive records (a mismatch means a data revision and is reported, not repai
 
 First operational record: the first date a record is saved by this procedure. Nothing before it is prospective, and
 no earlier state is reconstructed.
+
+## Harness versions
+* v1 (main ck 212662339, wplib ck 181627307): used for the first record only (2026-11-30 A2D). Lifecycle fields empty
+  because the end-of-run report ran after trade records were closed.
+* v2 (main ck 212992778, wplib ck 181956176): lifecycle captured at decision time (established or young, age, progress in
+  entry volatility units, side, A2-D stage). Verified trade-identical to v1 on 2026-11-30: same equity path for the last
+  six decisions and the same positions and targets (QC backtest e175202785da5d95345f41939ef0b1ff vs 2331c3318eb9cc4b42fa27ff6a45ead5).
+* Chunk size 850 characters (the 1,400 in the first draft exceeded what a browser call returns in one piece).
+* Timestamps: "data through" is the time of the last QC bar used; "decision" is the strategy decision it reflects; recorded_utc
+  is when the record was taken. A record always reflects the last completed US session before the run.
+* Missed runs are not back-filled: a day without a record stays a gap (the next record shows the then-current state).
