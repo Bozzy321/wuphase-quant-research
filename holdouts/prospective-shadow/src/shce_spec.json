@@ -60,8 +60,8 @@
  },
  "wplib": {
   "src_ck": 188404346,
-  "out_ck": 188307232,
-  "out_len": 53821,
+  "out_ck": 190549196,
+  "out_len": 54423,
   "reps": [
    [
     "# shadow wplib v2.1 (2026-11-30):",
@@ -70,6 +70,22 @@
    [
     "CAPITAL = 10_000_000\n",
     "CAPITAL = 10_000_000\ntry:\n    from wpcfg import RA_CAPITAL as CAPITAL   # RA/CE capital switch\nexcept Exception:\n    pass\n"
+   ],
+   [
+    "        st(\"SH eq6\", E5)\n",
+    "        st(\"SH eq6\", E5)\n        _rec = _shm(self, tgt)\n        st(\"SH idle\", \"not recorded (not eligible, flat, no target, no order): \" + \" \".join(k for k in self.F if k not in _rec))\n"
+   ],
+   [
+    "        for tk in self.F:\n            lc = LC.get(tk)\n",
+    "        for tk in _rec:\n            lc = LC.get(tk)\n"
+   ],
+   [
+    "        for tk in self.F:\n            L = O.get(tk, [])\n",
+    "        for tk in _rec:\n            L = O.get(tk, [])\n"
+   ],
+   [
+    "def sho(self, tk, q, sym, k):",
+    "def _shm(self, tgt):   # v3.1-CE: markets with a record line (eligible, held, targeted or ordered)\n    A = getattr(self, \"ce\", {}).get(\"active\") or set()\n    O = getattr(self, \"sho\", {})\n    out = []\n    for tk in self.F:\n        hs = self.held.get(tk)\n        q = float(self.portfolio[hs].quantity) if hs is not None else 0.0\n        if tk in A or q != 0 or O.get(tk) or abs(tgt.get(tk, 0) or 0) > 0:\n            out.append(tk)\n    return out\n\n\ndef sho(self, tk, q, sym, k):"
    ]
   ]
  }

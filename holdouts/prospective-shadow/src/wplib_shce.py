@@ -916,10 +916,12 @@ def sh_report(self, st):
         lastbar = max((v for v in self.last_bar.values() if v is not None), default=None)
         E5 = " ".join(f"{d}:{v:,.0f}" for d, v in self.eq[-6:])
         st("SH eq6", E5)
+        _rec = _shm(self, tgt)
+        st("SH idle", "not recorded (not eligible, flat, no target, no order): " + " ".join(k for k in self.F if k not in _rec))
         st("SH portfolio", f"decision {t:%Y-%m-%d %H:%M}; data through {lastbar}; POLICY {POLICY} REBAL {REBAL}; equity {tpv:,.0f}; "
            f"cash {float(self.portfolio.cash):,.0f}; margin {float(self.portfolio.total_margin_used):,.0f}; gross {gross:,.0f}; "
            f"exante {100 * xa:.2f}%; fees cum {self.fees:,.0f}; contracts cum {sum(self.ctr.values()):,.0f}")
-        for tk in self.F:
+        for tk in _rec:
             lc = LC.get(tk)
             life = "-" if lc is None else ("E" if lc[0] else "Y")
             age = lc[1] if lc is not None else 0
@@ -933,7 +935,7 @@ def sh_report(self, st):
                f"q {q:+.0f} {sym} px {px:.6g} bar {self.last_bar.get(tk)} pnl {self.pnl_mkt.get(tk, 0):,.0f}")
         O = getattr(self, "sho", {})
         nm = 0
-        for tk in self.F:
+        for tk in _rec:
             L = O.get(tk, [])
             hs = self.held.get(tk)
             v = "; ".join(f"ord {q:+.0f} {s} {'D' if k == 'D' else 'M'} {k}" for q, s, k in L) if L else f"ord 0 {hs.value if hs is not None else '-'} - -"
@@ -944,6 +946,18 @@ def sh_report(self, st):
            f"kind R roll, X forced flat unpriced, F policy exit, C notional cap, O overshoot, D discretionary")
     except Exception:
         st("SH error", traceback.format_exc()[-400:])
+
+
+def _shm(self, tgt):   # v3.1-CE: markets with a record line (eligible, held, targeted or ordered)
+    A = getattr(self, "ce", {}).get("active") or set()
+    O = getattr(self, "sho", {})
+    out = []
+    for tk in self.F:
+        hs = self.held.get(tk)
+        q = float(self.portfolio[hs].quantity) if hs is not None else 0.0
+        if tk in A or q != 0 or O.get(tk) or abs(tgt.get(tk, 0) or 0) > 0:
+            out.append(tk)
+    return out
 
 
 def sho(self, tk, q, sym, k):   # SHADOW v2.1 order record: quantity submitted, contract, kind (reporting only)

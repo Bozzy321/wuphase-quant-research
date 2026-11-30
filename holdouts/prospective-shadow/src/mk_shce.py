@@ -29,7 +29,28 @@ HDR = ("# WuPhase shadow harness v3.1 (2026-11-30):",
 MAIN = [HDR] + [r for r in RA.MAIN[1:] if "ra_report" not in r[1]] + [r for r in CE.MAIN[2:] if "ce_report" not in r[1]]
 MAIN.insert(3, ("import wplib as _lib\nimport wpra as _ra\n", "import wplib as _lib\nimport wpra as _ra\nimport wpce as _ce\n"))
 LIB = [("# shadow wplib v2.1 (2026-11-30):", "# shadow wplib v2.1-CE: v2.1 (ck 188404346) plus the RA capital switch. shadow wplib v2.1 (2026-11-30):"),
-       RA.CAPSW]
+       RA.CAPSW,
+       # v3.1-CE record size: QC keeps at most 50 custom runtime statistics, and 30 markets (micros included) need 63
+       # SH keys, so the per market SH and SH o lines are written only for markets that are in the frozen eligible
+       # set, held, targeted or ordered at the decision; the others (flat, ineligible, no order) are listed by name in
+       # one "SH idle" line. Reporting only.
+       ('        st("SH eq6", E5)\n',
+        '        st("SH eq6", E5)\n        _rec = _shm(self, tgt)\n'
+        '        st("SH idle", "not recorded (not eligible, flat, no target, no order): " + " ".join(k for k in self.F if k not in _rec))\n'),
+       ("        for tk in self.F:\n            lc = LC.get(tk)\n", "        for tk in _rec:\n            lc = LC.get(tk)\n"),
+       ("        for tk in self.F:\n            L = O.get(tk, [])\n", "        for tk in _rec:\n            L = O.get(tk, [])\n"),
+       ("def sho(self, tk, q, sym, k):",
+        "def _shm(self, tgt):   # v3.1-CE: markets with a record line (eligible, held, targeted or ordered)\n"
+        "    A = getattr(self, \"ce\", {}).get(\"active\") or set()\n"
+        "    O = getattr(self, \"sho\", {})\n"
+        "    out = []\n"
+        "    for tk in self.F:\n"
+        "        hs = self.held.get(tk)\n"
+        "        q = float(self.portfolio[hs].quantity) if hs is not None else 0.0\n"
+        "        if tk in A or q != 0 or O.get(tk) or abs(tgt.get(tk, 0) or 0) > 0:\n"
+        "            out.append(tk)\n"
+        "    return out\n\n\n"
+        "def sho(self, tk, q, sym, k):")]
 
 def apply(src, reps):
     for old, new in reps:
