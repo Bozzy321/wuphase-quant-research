@@ -909,6 +909,8 @@ def sh_report(self, st):
                 q = float(self.portfolio[hs].quantity)
                 gross += abs(q) * abs(float(self.securities[hs].price)) * self.mult.get(tk, 0.0)
         lastbar = max((v for v in self.last_bar.values() if v is not None), default=None)
+        E5 = " ".join(f"{d}:{v:,.0f}" for d, v in self.eq[-6:])
+        st("SH eq6", E5)
         st("SH portfolio", f"decision {t:%Y-%m-%d %H:%M}; data through {lastbar}; POLICY {POLICY} REBAL {REBAL}; equity {tpv:,.0f}; "
            f"cash {float(self.portfolio.cash):,.0f}; margin {float(self.portfolio.total_margin_used):,.0f}; gross {gross:,.0f}; "
            f"exante {100 * xa:.2f}%; fees cum {self.fees:,.0f}; contracts cum {sum(self.ctr.values()):,.0f}")
