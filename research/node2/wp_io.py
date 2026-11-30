@@ -8,3 +8,9 @@ def save(name, text):
     if not r.success:
         r = api.update_project_file_content(PID_OUT, name + ".py", body)
     print(name, "saved", r.success, len(text))
+def run(fn, var, name):
+    import traceback
+    try:
+        exec(open(fn).read(), globals()); save(name, globals()[var])
+    except Exception:
+        save(name, "ERROR\n" + traceback.format_exc()[-3000:])
