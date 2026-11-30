@@ -898,7 +898,7 @@ def sh_report(self, st):
         if S is None:
             st("SH none", "no decision state")
             return
-        t, tgt, FP = S
+        t, tgt, FP, LC = S
         tpv = float(self.portfolio.total_portfolio_value)
         W = getattr(self, "wr", {})
         xa = W["exante"][-1] if W and W.get("exante") else float("nan")
@@ -915,16 +915,16 @@ def sh_report(self, st):
            f"cash {float(self.portfolio.cash):,.0f}; margin {float(self.portfolio.total_margin_used):,.0f}; gross {gross:,.0f}; "
            f"exante {100 * xa:.2f}%; fees cum {self.fees:,.0f}; contracts cum {sum(self.ctr.values()):,.0f}")
         for tk in self.F:
-            x = self.ep_x.get(tk)
-            life = "-" if x is None else ("E" if x.get("grad") else "Y")
-            age = (self.nsess[tk] - x.get("n0", 0)) if x is not None else 0
+            lc = LC.get(tk)
+            life = "-" if lc is None else ("E" if lc[0] else "Y")
+            age = lc[1] if lc is not None else 0
             hs = self.held.get(tk)
             q = float(self.portfolio[hs].quantity) if hs is not None else 0.0
             sd = math.sqrt(self.risk[tk].vb) if self.risk[tk].vb else float("nan")
             sym = hs.value if hs is not None else "-"
             px = float(self.securities[hs].price) if hs is not None else float("nan")
             st(f"SH {tk}", f"F {self.sig.get(tk) or 0:+.3f} Fs {self.sigs.get(tk) or 0:+.3f} FP {FP.get(tk, 0) or 0:+.3f} sd {sd:.5g} "
-               f"life {life} age {age} stage {self.stc.get(tk, ('-',))[0]} blk {(self.block.get(tk) or {}).get('s', 0)} tgt {tgt.get(tk, 0):+.3f} "
+               f"life {life} age {age} prog {lc[2] if lc is not None else 0:+.2f} side {lc[3] if lc is not None else 0:+d} stage {lc[4] if lc is not None else '-'} blk {(self.block.get(tk) or {}).get('s', 0)} tgt {tgt.get(tk, 0):+.3f} "
                f"q {q:+.0f} {sym} px {px:.6g} bar {self.last_bar.get(tk)} pnl {self.pnl_mkt.get(tk, 0):,.0f}")
     except Exception:
         st("SH error", traceback.format_exc()[-400:])

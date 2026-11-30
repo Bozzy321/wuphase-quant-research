@@ -29,3 +29,8 @@ Reserved datasets stay closed during discovery. Opening either needs the frozen 
 Stage A (reserved markets 2009-2022) and Stage B (20 markets 2023-01-01 to 2026-10-31) were run on 2026-11-30. Both are
 inspected data for all later research and cannot be presented as holdouts. Untouched validation remaining: the
 prospective record (from its first operational record) and any genuinely untouched historical source identified later.
+
+## 5. UNTOUCHED HISTORY FOUND: QC futures 2007-01-03 to 2009-05-31 (recorded 2026-11-30, before any strategy result in it)
+No CTA research run has used these dates (all runs started 2009-06-01). After a 260-session warm-up, about 2008-01 to
+2009-05 is evaluable, including the 2008 crisis. Reserved for validating NEW candidates (not A2D-v1, whose evaluation is
+complete) under a protocol committed before use. Data checks (no strategy results) are allowed; strategy runs are not.

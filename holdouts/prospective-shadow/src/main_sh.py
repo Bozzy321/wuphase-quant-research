@@ -682,7 +682,7 @@ class CtaBase002V1(QCAlgorithm):
                 iu = np.triu_indices(len(keys), 1)
                 self.shock.append((len(self.eq) - 1, float(Cs[iu].mean() - Cl[iu].mean())))
         _lib.rz_guard(self, tgt)
-        self.sh_state = (self.time, dict(tgt), dict(FP))   # SHADOW record hook (reporting only)
+        self.sh_state = (self.time, dict(tgt), dict(FP), {k_: (bool(x_.get("grad")), self.nsess[k_] - x_.get("n0", 0), x_.get("prog", 0.0), x_.get("s", 0), self.stc.get(k_, ("-",))[0] if x_.get("grad") else "-") for k_, x_ in self.ep_x.items()})   # SHADOW record hook v2: lifecycle captured at decision time (reporting only)
         # 3. orders in the target contract
         for tk in self.F:
             sym = tgt_sym.get(tk)

@@ -6,7 +6,7 @@
 // No orders reach any broker: these are QC backtests (simulation only). No live capital.
 window.__SH = (() => {
   const PID = 40209177;
-  const EXP = { "main.py": 212662339, "wplib.py": 181627307 };
+  const EXP = { "main.py": 212992778, "wplib.py": 181956176 };   // shadow harness v2 (2026-11-30)
   const B = (u, b) => fetch("/api/v2/" + u, { method: "POST", credentials: "include",
     headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).then(r => r.json());
   const ck = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h + s.charCodeAt(i) * ((i % 97) + 1)) % 1000000007; return h; };
@@ -69,9 +69,9 @@ window.__SH = (() => {
         cfg_ck: cur.cfg_ck, cfg: cur.cfg, qc_project: PID, backtest_id: cur.bt, status: b.status, error: b.error || null,
         started_utc: cur.started_utc, recorded_utc: new Date().toISOString(), SH };
       window.__SHlast = JSON.stringify(rec);
-      return "complete " + cur.s + " chars " + window.__SHlast.length + " chunks " + Math.ceil(window.__SHlast.length / 1400);
+      return "complete " + cur.s + " chars " + window.__SHlast.length + " chunks " + Math.ceil(window.__SHlast.length / 850);
     },
     // browser output filters block "=" and "&"; chunks are encoded ("=" -> "~", "&" -> "\u00a6") and decoded by the session
-    chunk(i) { return (window.__SHlast || "").slice(i * 1400, (i + 1) * 1400).replace(/=/g, "~").replace(/&/g, "\u00a6"); } };
+    chunk(i) { return (window.__SHlast || "").slice(i * 850, (i + 1) * 850).replace(/=/g, "~").replace(/&/g, "\u00a6"); } };
 })();
 "shadow runner loaded";
