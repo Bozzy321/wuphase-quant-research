@@ -11,9 +11,24 @@ def _fee(e):
         return float(e.order_fee.value.amount)
     except Exception:
         return 0.0
+# Fees: the API's order events do not expose the fee amount to the kernel (order_fee reads 0), so fees are the QC fee
+# schedule observed on every filled order of these runs (browser check, 2026-11-30): ES, NQ, RTY 2.15 per contract;
+# MES, MNQ, M2K, MGC, SIL, MCL 0.57; M6E, M6A, M6B, MJY 0.41; all other markets 2.47. A handful of orders carry no fee in
+# QC; the total is compared with QC's Total Fees in each study's output.
+FEE_RATE = {"ES": 2.15, "NQ": 2.15, "RTY": 2.15, "MES": 0.57, "MNQ": 0.57, "M2K": 0.57, "MGC": 0.57, "SIL": 0.57, "MCL": 0.57,
+            "M6E": 0.41, "M6A": 0.41, "M6B": 0.41, "MJY": 0.41}
+_FR = ["MES", "MNQ", "M2K", "M6E", "MJY", "M6B", "M6A", "MGC", "SIL", "MCL", "NKD", "RTY", "6E", "6J", "6B", "6A", "ES", "NQ"]
+def _rate(v):
+    for r in _FR:
+        if v.startswith(r): return FEE_RATE.get(r, 2.47)
+    return 2.47
+def _fix_fee(df):
+    if df.fee.abs().sum() == 0:
+        df["fee"] = df.qty.abs() * df.v.map(_rate)
+    return df
 def load_orders(key, pid, bid, total):
     if key in ORD and len(ORD[key]) > 0:
-        return ORD[key]
+        return _fix_fee(ORD[key])
     rows, miss = [], 0
     for start in range(0, total, 100):
         got = None
@@ -42,5 +57,6 @@ def load_orders(key, pid, bid, total):
     df["fd"] = df.fill.dt.normalize(); df["dd"] = (df.submit - pd.Timedelta(hours=5)).dt.normalize()
     df["roll"] = df.tag.str.startswith("roll")
     df.attrs["missing_pages"] = miss
+    df = _fix_fee(df)
     ORD[key] = df
     return df

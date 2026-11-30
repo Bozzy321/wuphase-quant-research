@@ -107,7 +107,7 @@ def ledger(key):
     return dict(EP=EP, POSD=POSD, DPNL=DPNL, risk=risk, cap=cap, fees=fin, n_orders=len(O), miss=O.attrs.get("missing_pages"))
 LED = globals().get("LED", {})
 for k in STRATS:
-    if k not in LED: LED[k] = ledger(k)
+    if k not in LED or not LED[k].get("fee_ok"): LED[k] = ledger(k); LED[k]["fee_ok"] = LED[k]["fees"] > 0
 # ---- opportunity windows (fixed rule, merged, no day counted twice)
 BEG, FIN = pd.Timestamp("2010-06-01"), pd.Timestamp("2026-10-30")
 OPW = []
