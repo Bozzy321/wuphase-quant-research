@@ -139,6 +139,8 @@ for tk in ROOTS:
                            hs=abs(r.dq) * (ao - bo) / 2 * m if ok and np.isfinite(ao) and np.isfinite(bo) else np.nan,
                            pxq=abs(r.px - Qs) if ok else np.nan))
     MK[tk] = pd.concat(mk_tk, axis=1).sum(axis=1).groupby(level=0).sum() if mk_tk else pd.Series(dtype=float)
+    if not held_rows:
+        HELDX[tk] = pd.Series(dtype=bool); continue
     hr = pd.concat(held_rows); hr = hr[hr.q != 0]
     rc = RAWC[tk]; rcu = rc.reindex(rc.index.union(hr.index.unique()))
     r0 = rcu.reindex(hr.index).values; r1 = rcu.shift(1).reindex(hr.index).values
