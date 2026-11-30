@@ -52,3 +52,23 @@ cell22.py (probe and scale vs full-size entry on the same BLEND20-260 direction,
 compared at equal volatility) is written and committed but NOT yet run: the research notebook session closed when the
 notebook exceeded QuantConnect's 128,000-character save limit, and the kernel state (SIG) was lost. Next session starts a
 fresh, modular notebook (data-loading cell, then one cell per study, no pasted data blocks) and runs it first.
+
+## Addendum 2026-11-30 (mandate): reconciliation and equity normalisation
+* Reconciliation: total run P&L = final equity 15,628,780 - 10,000,000 = +5.63M. Closed episodes (2,037) = +3.43M.
+  The 19 episodes open at the end therefore carry about +2.20M (residual method: the open positions' mark-to-market is
+  not separately rebuilt from fills; most are long-running winners such as 6J, ZT and CL). Interest is not credited in
+  the harness. Any attribution that ignores open episodes understates the winner tail, most of all in 2023-26.
+* Equity-normalised (each episode's P&L divided by account equity on its entry date, from QC's equity chart; summed):
+  | | early | middle | long | total |
+  |---|---|---|---|---|
+  | 2010-22 long | -29.8% | -18.9% | +104.1% | +55.4% |
+  | 2010-22 short | -32.1% | -22.5% | +69.2% | +14.6% |
+  | 2023-26 long | -13.9% | -11.1% | +14.6% | -10.4% |
+  | 2023-26 short | -12.2% | -8.1% | -1.3% | -21.6% |
+  Per year: the cost of early and middle attempts rose from 8.2% to 11.8% of equity a year (1.45 times); closed long-held
+  winners fell from 13.8% to 3.5% of equity a year; long-held shorts from 5.5% to -0.3% a year. The dollar picture holds
+  after normalisation.
+* Still to do (needs the research node, fresh modular notebook): risk normalisation (dollar volatility at entry), and
+  for each episode maximum favourable and adverse excursion, peak-to-exit giveback and profit capture, plus tagging each
+  short with its SB-008 state at entry. Until then "winner" means a profitable closed episode, not a measured
+  favourable excursion.
