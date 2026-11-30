@@ -39,13 +39,13 @@ F = O.groupby(["sid", "fd", "side", "roll"]).agg(tk=("tk", "first"), m=("m", "fi
 F["px"] = F.cash / F.dq
 SYM = O.groupby("sid").sym.first().to_dict()
 EXP = {s: pd.Timestamp(str(SYM[s].id.date)[:10]) for s in SYM}
-# ---- contract histories (trade and quote bars), batched per market
-HB = {}
+# ---- contract histories (trade and quote bars), batched per market (kept across reruns)
+HB = globals().get("HB_A2D", {})
 def _norm(h):
     h = h.reset_index(); h["d"] = pd.to_datetime(h["time"]).dt.normalize()
     return h
 for tk in ROOTS:
-    sids = sorted(F[F.tk == tk].sid.unique())
+    sids = sorted(s for s in F[F.tk == tk].sid.unique() if s not in HB)
     if not sids: continue
     syms = [SYM[s] for s in sids]
     for i in range(0, len(syms), 40):
@@ -66,6 +66,7 @@ for s in miss_h:   # per contract retry
         HB[s] = h.groupby("d")[cols].last()
     except Exception:
         pass
+HB_A2D = HB
 out.append(f"contract histories {sum(s in HB for s in SYM)} of {len(SYM)} (batched miss {len(miss_h)})")
 # ---- mapped contract of the continuous series per day
 MAPX = {}
@@ -123,7 +124,7 @@ for tk in ROOTS:
     MK[tk] = pd.concat(mk_tk, axis=1).sum(axis=1).groupby(level=0).sum() if mk_tk else pd.Series(dtype=float)
     hr = pd.concat(held_rows); hr = hr[hr.q != 0]
     mp = MAPX[tk]
-    hr["mx"] = mp.reindex(mp.index.union(hr.index)).ffill().reindex(hr.index).values
+    hr["mx"] = mp.reindex(mp.index.union(hr.index.unique())).ffill().reindex(hr.index).values
     hr["onmap"] = hr.ex == hr.mx
     HELDX[tk] = hr.groupby(level=0).onmap.all()
 FT = pd.DataFrame(FT)
