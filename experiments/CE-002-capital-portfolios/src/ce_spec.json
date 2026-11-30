@@ -1,0 +1,45 @@
+{
+ "main": {
+  "src_ck": 181763020,
+  "out_ck": 183454734,
+  "out_len": 55183,
+  "reps": [
+   [
+    "# WuPhase RA research harness (2026-11-30):",
+    "# WuPhase CE-002 harness (2026-11-30): RA harness (main ck 181763020) plus CE hooks (wpce.py).\n# WuPhase RA research harness (2026-11-30):"
+   ],
+   [
+    "import wpra as _ra\n",
+    "import wpra as _ra\nimport wpce as _ce\n"
+   ],
+   [
+    "    def _dcheck(self, tk, f, data, c):\n",
+    "    def _dcheck(self, tk, f, data, c):\n        _ce.vol(self, tk, data)\n"
+   ],
+   [
+    "        # 2. targets\n",
+    "        # 2. targets\n        _ce.pre(self, tgt_sym, tpv)\n"
+   ],
+   [
+    "        tgt = {tk: 0.0 for tk in self.F}\n",
+    "        keys = _ce.filt(self, keys)\n        tgt = {tk: 0.0 for tk in self.F}\n"
+   ],
+   [
+    "Z = np.array([[r.get(k, 0.0) for k in keys] for r in rows])",
+    "Z = np.array([[r.get(_ce.par(k), 0.0) for k in keys] for r in rows])"
+   ],
+   [
+    "        _lib.rz_guard(self, tgt)\n",
+    "        _ce.post(self, keys, tgt)\n        _lib.rz_guard(self, tgt)\n"
+   ],
+   [
+    "        _ra.ra_report(self)\n",
+    "        _ra.ra_report(self)\n        _ce.ce_report(self)\n"
+   ]
+  ]
+ },
+ "wpce": {
+  "ck": 34887455,
+  "len": 9802
+ }
+}
