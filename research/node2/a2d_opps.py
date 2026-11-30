@@ -31,7 +31,7 @@ for tk in P2:
         al = (h == dsg); fl = (h == 0); op = (h == -dsg)
         first = np.argmax(al) if al.any() else None
         OPP.append(dict(tk=tk, cls=G[tk], d0=idx[a], d1=idx[b - 1], dir=dsg, n=b - a, move=mv, cap=(dsg * rr * al).sum(),
-                        miss=(dsg * rr * fl).sum(), surr=(dsg * rr * op).sum(), pal=al.mean(), pfl=fl.mean(), pop=op.mean(),
+                        miss=(dsg * rr * fl).sum(), surr=(dsg * rr * op).sum(), p_al=al.mean(), p_fl=fl.mean(), p_op=op.mean(),
                         lag=first, usd=dp[a:b].sum()))
 OP = pd.DataFrame(OPP); OP["per"] = np.where(OP.d0 >= "2023-01-01", "23-26", "10-22"); OP["side"] = np.where(OP.dir > 0, "up", "down")
 out = [f"== opportunities (|120-session move| >= 2 vol units, merged): {len(OP)}; sessions inside {OP.n.sum()} ==",
@@ -39,7 +39,7 @@ out = [f"== opportunities (|120-session move| >= 2 vol units, merged): {len(OP)}
 def oline(x):
     m = x.move.sum()
     return (f"n {len(x):3d} | move {m:7.0f} | cap {x.cap.sum() / m:+.2f} miss {x.miss.sum() / m:+.2f} surr {x.surr.sum() / m:+.2f} | "
-            f"days {x.pal.mean():.0%}/{x.pfl.mean():.0%}/{x.pop.mean():.0%} | lag {x.lag.dropna().median():.0f} | {x.usd.sum() / 1e3:+,.0f}k")
+            f"days {x.p_al.mean():.0%}/{x.p_fl.mean():.0%}/{x.p_op.mean():.0%} | lag {x.lag.dropna().median():.0f} | {x.usd.sum() / 1e3:+,.0f}k")
 for per in ("10-22", "23-26"):
     for sd_ in ("up", "down"):
         out.append(f"{per} {sd_:4s} " + oline(OP[(OP.per == per) & (OP.side == sd_)]))
