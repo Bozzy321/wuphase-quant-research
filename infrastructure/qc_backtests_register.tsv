@@ -162,3 +162,10 @@ project_id	backtest_id	name	status_note
 40226658	71ba983d119089f209f74994c69e3d16	CE-003 CE-M1-R1	CE-003: R1 sizing, monthly hold; C3 lines lost to statistic cap; RA lines read
 40226658	6c822e19e4226466cada5cfaa68792a5	CE-003 CE-M3-R1	CE-003: monthly sign, daily R1 resizing; full C3 log read
 40226658	313b96f6c84c5dfc844298eec72cd7d5	CE-003 CE-M1-R0 (log)	CE-003: rerun with log output; not read (browser connection lost)
+40237867	9b3045f60822a89fe1fc64519af75599	XS SMOKE 2009-2011	XS-001 code check only (all sleeves, 2009-06 to 2011-06); not a result
+40237867	38a5720b5bb2c339a9910e8782c80bec	XS-001 S-T12	XS-001 trend sleeve (12-month sign, monthly, all 20 markets) at 1M; CAGR +4.32 Sharpe 0.43; corr CE-M1-R0 monthly 0.85
+40237867	b5cb54de448e7a2ed9d45777cd081741	XS-001 S-CXS	XS-001 carry cross-sectional (Koijen) at 1M; CAGR -3.03 Sharpe -0.20 maxDD -64.6
+40237867	703a1800cff8825b540a58cd1b69cfa1	XS-001 S-CTS	XS-001 carry time-series sign at 1M; CAGR -0.24 Sharpe 0.03
+40237867	f43039761ce8c17077eb24ddba21b902	XS-001 S-RV	XS-001 relative value pairs (GGR 2 sd) at 1M; CAGR -5.87 Sharpe -0.60; ZT leg capped by notional cap
+40237867	2629c940eadc81ce0b27a19d7d498006	XS-001 B-TC	XS-001 combined trend + carry XS, equal risk; CAGR +1.77 Sharpe 0.20 maxDD -35.6
+40237867	2592d200c52076a94a5e05e17ec3f9b3	XS-001 B-TCR	XS-001 combined trend + carry XS + RV, equal risk; CAGR +0.69 Sharpe 0.12 maxDD -39.0

@@ -46,5 +46,10 @@
     const sl = (window.LOGS[arm] || []).map(String).filter(s => /SUM\||CNT\||CTR\||RV\||ERR\|/.test(s)).map(s => s.slice(s.search(/[A-Z]+\|/)));
     res.lines = sl; window.RES = window.RES || {}; window.RES[arm] = res; return res;
   };
+  // CE chart preparation used for every number in results.md: keep weekdays only (the chart also carries weekend
+  // points), then shift back one weekday, because the chart dates each value one weekday later than XS-001's decision
+  // date (checked on B-TC: daily correlation 0.566 at this alignment, 0.047 unshifted, 0.032 and 0.003 at other lags).
+  window.prepCE = raw => { const k = Object.keys(raw).filter(d => ![0, 6].includes(new Date(d).getUTCDay())).sort(); const o = {};
+    for (let i = 0; i + 1 < k.length; i++) o[k[i]] = raw[k[i + 1]]; return o; };
   window.ceStats = () => ({full: stats(window.CED, FROM, TO), per: PER.map(([n, a, b]) => [n, stats(window.CED, a, b)])});
 })();
