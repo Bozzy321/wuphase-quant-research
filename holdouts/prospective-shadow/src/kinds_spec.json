@@ -1,0 +1,14 @@
+{
+ "src_ck": 188404346,
+ "out_ck": 189736318,
+ "reps": [
+  [
+   "        self.sho.setdefault(tk, []).append((float(q), sym.value, k))\n",
+   "        self.sho.setdefault(tk, []).append((float(q), sym.value, k))\n        if k not in (\"D\", \"R\"):\n            if not hasattr(self, \"shk_log\"):\n                self.shk_log = []\n            self.shk_log.append(f\"{self.time:%Y-%m-%d} {tk} {k} {q:+.0f}\")\n"
+  ],
+  [
+   "    except Exception:\n        st(\"SH error\", traceback.format_exc()[-400:])\n",
+   "        KL = getattr(self, \"shk_log\", [])\n        for kd in \"XFCO\":\n            L = [x for x in KL if x.split()[2] == kd]\n            v = f\"n {len(L)}: \" + \", \".join(L[:12])\n            st(f\"SH kinds {kd}\", v[:190])\n    except Exception:\n        st(\"SH error\", traceback.format_exc()[-400:])\n"
+  ]
+ ]
+}

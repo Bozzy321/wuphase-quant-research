@@ -1,0 +1,76 @@
+{
+ "main": {
+  "src_ck": 179019055,
+  "out_ck": 180663161,
+  "out_len": 54995,
+  "reps": [
+   [
+    "# WuPhase shadow harness v3.1 (2026-11-30):",
+    "# WuPhase shadow harness v3.1-CE (2026-11-30): v3.1 (main ck 179019055) plus the RA-001 capital switch and sizing hook\n# (wpra.py) and the CE-002 eligibility hooks (wpce.py), for the CE-003 shadow arms. Reporting unchanged (SH lines).\n# WuPhase shadow harness v3.1 (2026-11-30):"
+   ],
+   [
+    "CAPITAL = 10_000_000\n",
+    "CAPITAL = 10_000_000\ntry:\n    from wpcfg import RA_CAPITAL as CAPITAL   # RA/CE capital switch\nexcept Exception:\n    pass\n"
+   ],
+   [
+    "import wplib as _lib\n",
+    "import wplib as _lib\nimport wpra as _ra\n"
+   ],
+   [
+    "import wplib as _lib\nimport wpra as _ra\n",
+    "import wplib as _lib\nimport wpra as _ra\nimport wpce as _ce\n"
+   ],
+   [
+    "        _lib.rz_guard(self, tgt)\n",
+    "        _ra.ra_size(self, keys, tgt, tgt_sym, tpv, FP, a if keys else {}, C if keys else None)\n        _lib.rz_guard(self, tgt)\n"
+   ],
+   [
+    "            if go:\n",
+    "            if go or (tk in self.rcap and tk not in self.force):\n"
+   ],
+   [
+    "    def _episode(self, tk, q):\n",
+    "    def _episode(self, tk, q):\n        self.hq[tk] = q\n"
+   ],
+   [
+    "        if oe.status != OrderStatus.FILLED and oe.status != OrderStatus.PARTIALLY_FILLED:\n",
+    "        if oe.status == OrderStatus.INVALID:\n            self.cnt[\"RA_invalid\"] += 1\n        if oe.status != OrderStatus.FILLED and oe.status != OrderStatus.PARTIALLY_FILLED:\n"
+   ],
+   [
+    "    def _dcheck(self, tk, f, data, c):\n",
+    "    def _dcheck(self, tk, f, data, c):\n        _ce.vol(self, tk, data)\n"
+   ],
+   [
+    "        # 2. targets\n",
+    "        # 2. targets\n        _ce.pre(self, tgt_sym, tpv)\n"
+   ],
+   [
+    "        tgt = {tk: 0.0 for tk in self.F}\n",
+    "        keys = _ce.filt(self, keys)\n        tgt = {tk: 0.0 for tk in self.F}\n"
+   ],
+   [
+    "Z = np.array([[r.get(k, 0.0) for k in keys] for r in rows])",
+    "Z = np.array([[r.get(_ce.par(k), 0.0) for k in keys] for r in rows])"
+   ],
+   [
+    "        _lib.rz_guard(self, tgt)\n",
+    "        _ce.post(self, keys, tgt)\n        _lib.rz_guard(self, tgt)\n"
+   ]
+  ]
+ },
+ "wplib": {
+  "src_ck": 188404346,
+  "out_ck": 188307232,
+  "out_len": 53821,
+  "reps": [
+   [
+    "# shadow wplib v2.1 (2026-11-30):",
+    "# shadow wplib v2.1-CE: v2.1 (ck 188404346) plus the RA capital switch. shadow wplib v2.1 (2026-11-30):"
+   ],
+   [
+    "CAPITAL = 10_000_000\n",
+    "CAPITAL = 10_000_000\ntry:\n    from wpcfg import RA_CAPITAL as CAPITAL   # RA/CE capital switch\nexcept Exception:\n    pass\n"
+   ]
+  ]
+ }
+}
