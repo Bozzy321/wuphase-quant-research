@@ -86,3 +86,7 @@ project_id	backtest_id	name	status_note
 40112505	ed2216fef58198329841a5cf953449c1	CW3	CTA-COST-STRESS-001 weekly 3x
 40112505	dc6a229521986f428d8a8dee22042e3b	CWR	CTA-COST-STRESS-001 weekly roll legs 3x
 40112505	e7c114a01b4c612c3cabc2866b508eb5	EF1	CTA-ENTRY-FORM-001 stage 1 measurement (R2, OUT 7); trading = base, 15,853,016
+40112505	8c19b3e7a5b15c4da96929e57907afed	PFA	EVAL preflight A: reserved markets data integrity only (no orders)
+40112505	79a4a15a61ecb99cb7af4ac859ec7ffb	PFB	EVAL preflight B: discovery markets 2022-06..2026-11 data integrity only
+40112505	69b7913a64dc7e57fc9674eb254e4177	HV1	EVAL harness verification A2-D discovery: 19,291,357 (identical)
+40112505	8145934e9d8f9a3434fc2a604efb20e0	HV2	EVAL harness verification base discovery: 15,853,016 (identical)
