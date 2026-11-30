@@ -38,3 +38,5 @@ no earlier state is reconstructed.
 * Timestamps: "data through" is the time of the last QC bar used; "decision" is the strategy decision it reflects; recorded_utc
   is when the record was taken. A record always reflects the last completed US session before the run.
 * Missed runs are not back-filled: a day without a record stays a gap (the next record shows the then-current state).
+* From 2026-12-01: after saving, run `python3 holdouts/prospective-shadow/check_gaps.py` and commit records/LOG.md with
+  the day's records. Integrity and scoring rules: INTEGRITY.md.
