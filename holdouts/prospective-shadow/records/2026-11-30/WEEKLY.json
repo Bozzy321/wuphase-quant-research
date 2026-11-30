@@ -1,0 +1,42 @@
+{
+ "SH": {
+  "SH 6A": "F -2.000 Fs -0.744 FP -2.000 sd 318.98 life Y age 14 prog +1.86 side -1 stage - blk 0 tgt -69.307 q -65 6A14Z26 px 0.6645 bar 2026-11-27 13:45:00 pnl -341,600",
+  "SH 6B": "F -1.329 Fs -0.570 FP -1.329 sd 296.51 life Y age 13 prog +1.13 side -1 stage - blk 0 tgt -49.548 q -44 6B14Z26 px 1.30955 bar 2026-11-27 13:45:00 pnl -646,493",
+  "SH 6E": "F -2.000 Fs -2.000 FP -2.000 sd 472.34 life E age 143 prog +4.24 side -1 stage 1 blk 0 tgt -46.804 q -46 6E14Z26 px 1.09432 bar 2026-11-27 13:45:00 pnl 223,582",
+  "SH 6J": "F -1.023 Fs -0.713 FP -1.023 sd 347.87 life E age 359 prog +4.03 side -1 stage 1 blk 0 tgt -32.500 q -18 6J14Z26 px 0.006275 bar 2026-11-27 13:45:00 pnl 1,295,441",
+  "SH CL": "F -0.125 Fs +0.787 FP +0.500 sd 2821.3 life E age 219 prog +8.46 side +1 stage 3 blk 0 tgt +3.918 q +4 CL21F27 px 83.33 bar 2026-11-27 14:45:00 pnl 812,161",
+  "SH ES": "F -0.666 Fs -0.161 FP -0.666 sd 4409.9 life Y age 5 prog -0.92 side -1 stage - blk 0 tgt -1.669 q -2 ES18Z26 px 7309.88 bar 2026-11-27 13:15:00 pnl 1,150,300",
+  "SH GC": "F -1.604 Fs -1.237 FP -1.604 sd 7015.1 life E age 44 prog +1.48 side -1 stage 1 blk 0 tgt -3.371 q -8 GC24G27 px 3681.2 bar 2026-11-27 14:45:00 pnl 916,729",
+  "SH HG": "F -1.626 Fs -0.516 FP -1.626 sd 2697.4 life Y age 10 prog +1.19 side -1 stage - blk 0 tgt -8.886 q -11 HG29H27 px 5.6125 bar 2026-11-27 14:45:00 pnl 448,195",
+  "SH NG": "F -0.390 Fs -0.631 FP -0.390 sd 994.15 life Y age 4 prog +0.11 side -1 stage - blk 0 tgt -8.676 q -3 NG29F27 px 3.486 bar 2026-11-27 14:45:00 pnl 1,236,158",
+  "SH NKD": "F -0.508 Fs -0.056 FP -0.508 sd 6917.2 life Y age 9 prog +0.01 side -1 stage - blk 0 tgt -0.812 q -1 NKD10Z26 px 58910 bar 2026-11-27 13:15:00 pnl -290,149",
+  "SH NQ": "F -0.873 Fs -0.457 FP -0.873 sd 10241 life Y age 15 prog +0.17 side -1 stage - blk 0 tgt -0.942 q -1 NQ18Z26 px 26753.5 bar 2026-11-27 13:15:00 pnl 1,653,134",
+  "SH RTY": "F -0.618 Fs -0.150 FP -0.618 sd 1809.4 life Y age 11 prog +0.39 side -1 stage - blk 0 tgt -3.776 q -5 RTY18Z26 px 2746.55 bar 2026-11-27 13:15:00 pnl -381,727",
+  "SH SI": "F -1.550 Fs -1.223 FP -1.550 sd 9943.7 life E age 33 prog +1.59 side -1 stage 1 blk 0 tgt -2.298 q -6 SI29H27 px 43.9825 bar 2026-11-27 14:45:00 pnl 642,984",
+  "SH ZB": "F -0.673 Fs -0.952 FP -0.673 sd 670.86 life E age 108 prog +1.75 side -1 stage 1 blk 0 tgt -11.091 q -23 ZB19H27 px 106.859 bar 2026-11-27 12:15:00 pnl 558,015",
+  "SH ZC": "F -1.347 Fs -0.873 FP -1.347 sd 310.96 life E age 33 prog +1.13 side -1 stage 1 blk 0 tgt -63.826 q -147 ZC12H27 px 4.62375 bar 2026-11-27 12:05:00 pnl 712,558",
+  "SH ZF": "F -0.972 Fs -1.396 FP -0.972 sd 242.39 life E age 188 prog +4.72 side -1 stage 1 blk 0 tgt -44.333 q -102 ZF31H27 px 104.715 bar 2026-11-27 12:15:00 pnl 481,223",
+  "SH ZN": "F -0.854 Fs -1.254 FP -0.854 sd 353.96 life E age 154 prog +2.87 side -1 stage 1 blk 0 tgt -26.660 q -61 ZN19H27 px 106.492 bar 2026-11-27 12:15:00 pnl 756,709",
+  "SH ZS": "F +0.107 Fs +0.224 FP +0.107 sd 645.5 life Y age 14 prog -1.21 side -1 stage - blk 0 tgt +2.452 q -0 ZS14F27 px 12.6412 bar 2026-11-27 12:05:00 pnl 935,023",
+  "SH ZT": "F -1.276 Fs -1.544 FP -1.276 sd 210.69 life E age 193 prog +6.17 side -1 stage 1 blk 0 tgt -66.958 q -135 ZT31H27 px 101.998 bar 2026-11-27 12:15:00 pnl 1,425,127",
+  "SH ZW": "F -1.519 Fs -0.621 FP -1.519 sd 555.83 life Y age 20 prog +0.56 side -1 stage - blk 0 tgt -40.272 q -43 ZW12H27 px 5.91125 bar 2026-11-27 12:05:00 pnl -1,663,386",
+  "SH eq6": "2026-11-20:20,126,048 2026-11-23:20,030,410 2026-11-24:20,164,928 2026-11-25:20,034,318 2026-11-26:20,057,948 2026-11-27:19,919,886",
+  "SH portfolio": "decision 2026-11-27 19:00; data through 2026-11-27 14:45:00; POLICY A2D REBAL WEEKLY; equity 19,919,886; cash 19,925,935; margin 1,706,946; gross 75,961,325; exante 18.76%; fees cum 666,940; contracts",
+  "SH portfolio .1": " cum 271,933"
+ },
+ "backtest_id": "7b3e2db5ca9571dd399c409b75f0a527",
+ "cfg": "# WuPhase SHADOW cfg (strategy WEEKLY, end 2026-11-30)\nPOLICY = \"A2D\"\nLVL = 1.0\nFLOOR = 0.5\nOUT = 8\nBASE_COHORT = []\nENTRY = \"F0\"\nQTH = 0.5\nREBAL = \"WEEKLY\"\nREBAL_DOW = None\nGUARD = False\nCOST_MULT = 1.0\nROLL_MULT = 1.0\nSTART, END = (2009, 6, 1), (2026, 11, 30)\nYR0, YR1, HALF_SPLIT = 2010, 2026, 2016\nREPORT_FROM = None\nMARKETS = {\"equity\":[\"ES\",\"NQ\",\"RTY\",\"NKD\"],\"rates\":[\"ZT\",\"ZF\",\"ZN\",\"ZB\"],\"fx\":[\"6E\",\"6J\",\"6B\",\"6A\"],\"metals\":[\"GC\",\"SI\",\"HG\"],\"energy\":[\"CL\",\"NG\"],\"ags\":[\"ZW\",\"ZC\",\"ZS\"]}\nPHYSICAL = set([\"ags\",\"metals\",\"rates\"])\nCYCLE = {\"ES\":[3,6,9,12],\"NQ\":[3,6,9,12],\"RTY\":[3,6,9,12],\"NKD\":[3,6,9,12],\"ZT\":[3,6,9,12],\"ZF\":[3,6,9,12],\"ZN\":[3,6,9,12],\"ZB\":[3,6,9,12],\"6E\":[3,6,9,12],\"6J\":[3,6,9,12],\"6B\":[3,6,9,12],\"6A\":[3,6,9,12],\"GC\":[2,4,6,8,10,12],\"SI\":[3,5,7,9,12],\"HG\":[3,5,7,9,12],\"CL\":[1,2,3,4,5,6,7,8,9,10,11,12],\"NG\":[1,2,3,4,5,6,7,8,9,10,11,12],\"ZW\":[3,5,7,9,12],\"ZC\":[3,5,7,9,12],\"ZS\":[1,3,5,7,11]}\nNEXT_MONTH_CONTRACT = set([\"CL\",\"NG\"])\n",
+ "cfg_ck": 2796082,
+ "error": null,
+ "harness": {
+  "main.py": 212992778,
+  "wplib.py": 181956176
+ },
+ "qc_project": 40209177,
+ "record_date_sydney": "2026-11-30",
+ "recorded_utc": "2026-11-30T03:20:08.552Z",
+ "started_utc": "2026-11-30T03:17:29.706Z",
+ "status": "Completed.",
+ "strategy": "WEEKLY",
+ "verify": "main.py ck 212992778 OK; wplib.py ck 181956176 OK"
+}

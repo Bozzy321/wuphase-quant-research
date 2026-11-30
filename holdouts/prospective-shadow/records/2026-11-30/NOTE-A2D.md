@@ -6,3 +6,9 @@
   Positions, targets, forecasts, volatility, prices, equity, margin, ex-ante risk and costs are correct. Trading is not
   affected. Fixed in shadow harness v2 (state captured at decision time), verified trade-identical before use.
 * Base and weekly diagnostic records are not taken today (v2 harness first); diagnostics start with the next run.
+* BASE and WEEKLY diagnostic records were taken the same day with shadow harness v2 (after the A2D record), so the
+  first diagnostic records exist from 2026-11-30.
+* Diagnostic observation (weekly, not a selection input): held positions sit far above daily targets in several
+  established positions (ZT -135 vs -67, ZF -102 vs -44, ZC -147 vs -64, ZB -23 vs -11), and held ex-ante risk is 18.76%
+  against the 10% target. This shows directly the uncontrolled exposure drift behind the weekly challenger's historical
+  gain (CTA-WEEKLY-RISK-001), and supports keeping it archived.
