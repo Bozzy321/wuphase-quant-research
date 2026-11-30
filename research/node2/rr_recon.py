@@ -167,28 +167,33 @@ out.append(f"fill-based P&L (cash flows + held contracts at their last close - f
            f"fill terms {FT.tot.sum():,.0f}; fees {fees:,.0f}; identity remainder {ident:,.0f}")
 out.append(f"continuous marks {T.ct.sum():,.0f} (a2d_ledger: +15.59M); gap fills - continuous {fill_pnl - T.ct.sum():,.0f}")
 out.append(f"fills checked {len(FT)} groups; usable bars {FT.ok.mean():.1%}; |fill - quote side open| median {FT.pxq.median():.6g}; outliers (rule) {int(FT.outl.sum())}")
-def line(lab, g, scale=1e3):
-    tot = g.fills.sum() - g.ct.sum()
-    return (f"{lab:9s} gap {tot / scale:+8,.0f}k | a mapping {g.a.sum() / scale:+7,.0f}k | b roll {(g.b1.sum() + g.b2.sum()) / scale:+7,.0f}k "
-            f"(b1 calendar {g.b1.sum() / scale:+,.0f}k, b2 legs {g.b2.sum() / scale:+,.0f}k) | c spread {g.c.sum() / scale:+7,.0f}k | d slip {g.d.sum() / scale:+7,.0f}k | "
-            f"e1 fill-bar leg {g.e1.sum() / scale:+7,.0f}k | f outliers {g.f.sum() / scale:+6,.0f}k | g no bar {g.gnobar.sum() / scale:+5,.0f}k | fees {-g.fee.sum() / scale:+6,.0f}k"
-            f" | memo e2 {g.e2.sum() / scale:+7,.0f}k half-spread {-g.hs.sum() / scale:+,.0f}k | n {int(g.nfill.sum())} out {int(g.nout.sum())}")
-out.append("== decomposition of fills minus continuous marks (USD k) ==")
-out.append(line("ALL", T)); out.append(line("2010-22", T[T.y <= 2022])); out.append(line("2023-26", T[T.y >= 2023]))
-out.append("== roll legs detail: e1 / c / d / f ==")
-out.append(f"roll legs all: e1 {T.b2_e1.sum() / 1e3:+,.0f}k c {T.b2_c.sum() / 1e3:+,.0f}k d {T.b2_d.sum() / 1e3:+,.0f}k of which outliers {T.b2_f.sum() / 1e3:+,.0f}k; no-bar roll fills {FT[FT.roll & ~FT.ok].tot.sum() / 1e3:+,.0f}k")
-out.append("== by market (all years) ==")
-for tk in ROOTS: out.append(line(tk, T[T.tk == tk]))
-out.append("== by market, 2010-22 | 2023-26 gap ==")
-for tk in ROOTS:
-    a, b = T[(T.tk == tk) & (T.y <= 2022)], T[(T.tk == tk) & (T.y >= 2023)]
-    out.append(f"{tk:3s} 10-22 gap {(a.fills.sum() - a.ct.sum()) / 1e3:+,.0f}k (a {a.a.sum() / 1e3:+,.0f} b {(a.b1.sum() + a.b2.sum()) / 1e3:+,.0f} c {a.c.sum() / 1e3:+,.0f} f {a.f.sum() / 1e3:+,.0f})"
-               f" | 23-26 gap {(b.fills.sum() - b.ct.sum()) / 1e3:+,.0f}k (a {b.a.sum() / 1e3:+,.0f} b {(b.b1.sum() + b.b2.sum()) / 1e3:+,.0f} c {b.c.sum() / 1e3:+,.0f} f {b.f.sum() / 1e3:+,.0f})")
+COLS = ["gap", "a", "b1", "b2", "c", "d", "e1", "f", "g", "fee", "e2", "hs"]
+def row(lab, g):
+    v = dict(gap=g.fills.sum() - g.ct.sum(), a=g.a.sum(), b1=g.b1.sum(), b2=g.b2.sum(), c=g.c.sum(), d=g.d.sum(), e1=g.e1.sum(), f=g.f.sum(),
+             g=g.gnobar.sum(), fee=-g.fee.sum(), e2=g.e2.sum(), hs=-g.hs.sum())
+    rem = v["gap"] - sum(v[k] for k in ("a", "b1", "b2", "c", "d", "e1", "f", "g", "fee"))
+    return lab + "," + ",".join(f"{v[k] / 1e3:.0f}" for k in COLS) + f",{rem / 1e3:.0f},{int(g.nfill.sum())},{int(g.nout.sum())}"
+out.append("== decomposition of fills minus continuous marks, USD k. gap = a + b1 + b2 + c + d + e1 + f + g + fee + rem; e2 and hs are memo ==")
+out.append("group," + ",".join(COLS) + ",rem,fills,outliers")
+out.append(row("ALL", T)); out.append(row("2010-22", T[T.y <= 2022])); out.append(row("2023-26", T[T.y >= 2023]))
+out.append(f"roll legs (inside b2): e1 {T.b2_e1.sum() / 1e3:+,.0f}k c {T.b2_c.sum() / 1e3:+,.0f}k d {T.b2_d.sum() / 1e3:+,.0f}k, of which outlier fills {T.b2_f.sum() / 1e3:+,.0f}k")
+out.append("== by market, all years | 2010-22 | 2023-26 ==")
+for tk in ROOTS: out.append(row(tk, T[T.tk == tk]))
+for tk in ROOTS: out.append(row(tk + " 10-22", T[(T.tk == tk) & (T.y <= 2022)]))
+for tk in ROOTS: out.append(row(tk + " 23-26", T[(T.tk == tk) & (T.y >= 2023)]))
 out.append("== by year ==")
-for y in sorted(T.y.unique()): out.append(line(str(int(y)), T[T.y == y]))
+for y in sorted(T.y.unique()): out.append(row(str(int(y)), T[T.y == y]))
+# off-map days: how many, and whether the held contract was later (rolled before the series) or earlier (after it)
+om = []
+for tk in ROOTS:
+    hx = HELDX[tk]; n_off = int((~hx).sum())
+    om.append(f"{tk} {n_off}")
+out.append("off-map held days per market (b1 days): " + ", ".join(om))
 o_ = FT[FT.outl].copy(); o_["eff"] = o_.c
-out.append(f"== outlier fills: {len(o_)}; by market: " + ", ".join(f"{k} {len(g)} {g.eff.sum() / 1e3:+,.0f}k" for k, g in o_.groupby("tk")))
-for _, r in o_.reindex(o_.eff.abs().sort_values(ascending=False).index).head(12).iterrows():
+out.append(f"== outlier fills (rule: order-side quote open more than 1% outside the bar's traded range): {len(o_)} of {len(FT)}; c on them {o_.eff.sum() / 1e3:+,.0f}k; by market: "
+           + ", ".join(f"{k} {len(g)} {g.eff.sum() / 1e3:+,.0f}k" for k, g in o_.groupby("tk")))
+out.append("outliers 10-22 " + f"{int((o_.y <= 2022).sum())} {o_[o_.y <= 2022].eff.sum() / 1e3:+,.0f}k | 23-26 {int((o_.y >= 2023).sum())} {o_[o_.y >= 2023].eff.sum() / 1e3:+,.0f}k")
+for _, r in o_.reindex(o_.eff.abs().sort_values(ascending=False).index).head(10).iterrows():
     out.append(f"   {r.tk} {str(r.d.date())} {'roll' if r.roll else 'trade'} dq {r.dq:+.0f} effect {r.eff / 1e3:+,.1f}k")
 RR_OUT = "\n".join(out)
 print(RR_OUT)
