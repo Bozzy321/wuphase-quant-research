@@ -192,3 +192,4 @@ project_id	backtest_id	name	status_note
 40237867	f43039761ce8c17077eb24ddba21b902	XS-001 S-RV	XS-001 relative value pairs (GGR 2 sd) at 1M; CAGR -5.87 Sharpe -0.60; ZT leg capped by notional cap
 40237867	2629c940eadc81ce0b27a19d7d498006	XS-001 B-TC	XS-001 combined trend + carry XS, equal risk; CAGR +1.77 Sharpe 0.20 maxDD -35.6
 40237867	2592d200c52076a94a5e05e17ec3f9b3	XS-001 B-TCR	XS-001 combined trend + carry XS + RV, equal risk; CAGR +0.69 Sharpe 0.12 maxDD -39.0
+40226788	c0f38ae733a3490d31550b4e35d1edd9	LIVE shadow2 CE-M1-R0 to 2026-11-30	shadow v3.1-CE with record-size fix (wplib 190549196); not read (browser lost); two more (CE-M1-R1, CE-M3-R1) queued in the page, IDs not read
