@@ -7,7 +7,7 @@ exposure to our research (whether its observations already influenced us).
 | Source | What it is | Span | Exposure to our research | Status |
 |---|---|---|---|---|
 | QuantConnect futures (20 markets) | tradable contract history | 2007-01 to now (ES, NQ from 1998; RTY from 2017) | fully inspected | in use |
-| AQR "Time Series Momentum: Factors, Monthly" | published long/short 12-month TSMOM factor returns by asset class, monthly, updated to 2026 | 1985 onward | not used by us; it is someone else's strategy return, not market data | to obtain (public download) |
+| AQR "Time Series Momentum: Factors, Monthly" | published long/short 12-month TSMOM factor returns by asset class, monthly, updated to 2026 | 1985 onward | first used 2026-11-30 (research/history/AQR-TSMOM); third-party strategy returns, context only | downloaded 2026-11-30 (page dated 2026-05-29) |
 | AQR "Time Series Momentum: Original Paper Data" | factor returns from Moskowitz, Ooi and Pedersen (2012) | 1985 to 2009 | not used | to obtain |
 | AQR "A Century of Evidence on Trend-Following Investing" | reconstructed trend strategy from multiple historical sources (spot, cash and futures proxies) | 1880 onward | not used | literature context only; reconstruction, not tradable |
 | SG CTA / SG Trend indices, BarclayHedge CTA index | realised manager returns, net of fees | 2000 / 1980s onward | SG Trend used for 2023-26 context only | external benchmark only |
