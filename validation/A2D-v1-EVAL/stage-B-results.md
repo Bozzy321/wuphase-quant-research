@@ -68,3 +68,10 @@ BD3 32dae112a34b0a8b8728b5cd2564c332, BB4 a2aeb8ab92a84e7b3bddbdfc7239888b, BB6 
 BB2 118b92fd4a0c98dd3800fc84d57d9b85, BB3 dfd2256eea18a361b209d1fb575b697b, BDC2 5f94765ca53aa6478aad6d2b232ca7be,
 BDC3 f54118bb288b079f3aa771315649d000, BDCR 581491949da4db198bcd6c98349bb87b, BBC2 366ad45b399a05175953ec1d6bed259f,
 BBC3 907eb3f42e0caa8732c4f4a8d9d899bf, BBCR 59be0462e932c89bf0855abe4f9161aa.
+
+## Correction 2026-11-30 (RD-001)
+The lifecycle, continuation and per-trade cost figures in "Where the loss came from" excluded the 20 trades still open
+on 30 Oct 2026 (harness reporting defect, "errors 20"). Corrected figures from trade-identical reruns are in
+stage-B-results-R2-reporting-fix.md: continuation value beyond session 60 is +328k for A2-D (not -196k), the 21-60
+band is +183k (not -862k), and the episode cost split is withdrawn. Classification, returns and asset-class figures
+are unchanged.

@@ -118,3 +118,7 @@ project_id	backtest_id	name	status_note
 40112505	366ad45b399a05175953ec1d6bed259f	BBC2	EVAL Stage B 2023-2026 previously inspected (A2D-v1 evaluation, run once)
 40112505	907eb3f42e0caa8732c4f4a8d9d899bf	BBC3	EVAL Stage B 2023-2026 previously inspected (A2D-v1 evaluation, run once)
 40112505	59be0462e932c89bf0855abe4f9161aa	BBCR	EVAL Stage B 2023-2026 previously inspected (A2D-v1 evaluation, run once)
+40214496	f120a645d6ed58e7249b3e37986287d9	RD2	R2 Stage B reporting fix A2-D OUT2 (trade-identical to BD2)
+40214496	98c5091afac391cdde7392c6309a293b	RB2	R2 Stage B reporting fix base OUT2 (trade-identical to BB2)
+40214496	bab34606f06c93381b07ad51d05a72f7	RD4	R2 Stage B reporting fix A2-D OUT4 (trade-identical to BD4)
+40214496	9a80bd42757baf042326580affb299a0	RB4	R2 Stage B reporting fix base OUT4 (trade-identical to BB4)
