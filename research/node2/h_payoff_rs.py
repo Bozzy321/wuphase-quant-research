@@ -28,7 +28,8 @@ def arm_positions(rule):
             else: lvl = max(lvl, 1 / 3 if prog < 1 else (2 / 3 if prog < 2 else 1.0))
             x[i] = d[i] * lvl; e[i] = eid
         X[tk] = pd.Series(x, index=r.index); R[tk] = r.fillna(0.0); E[tk] = pd.Series(e, index=r.index)
-    X = pd.DataFrame(X).fillna(0.0); R = pd.DataFrame(R).reindex(X.index).fillna(0.0); E = pd.DataFrame(E).reindex(X.index)
+    # union calendar: a market's position is carried (not zeroed) over dates on which it has no bar; r is 0 there
+    X = pd.DataFrame(X).ffill().fillna(0.0); R = pd.DataFrame(R).reindex(X.index).fillna(0.0); E = pd.DataFrame(E).reindex(X.index).ffill()
     return X, R, E
 N = len(SIG)
 def scaled(X, R):
