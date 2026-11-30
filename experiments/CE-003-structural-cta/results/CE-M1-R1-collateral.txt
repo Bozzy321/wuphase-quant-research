@@ -1,0 +1,1 @@
+months 196; trading only: CAGR +6.79% vol 11.45% Sharpe(monthly, no rf) 0.63; collateral yield mean 1.54%/yr; trading plus illustrative collateral: CAGR +8.45% vol 11.43% Sharpe(monthly, no rf) 0.77; Sharpe of combined in excess of bills equals trading-only Sharpe

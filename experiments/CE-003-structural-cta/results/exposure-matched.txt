@@ -1,0 +1,5 @@
+CE-M1-R0: as run CAGR +5.78% vol 10.56% Sharpe 0.59 maxDD(monthly) -24.5% worst month -9.10% worst 3 months -12.74% | scaled x0.947 to 10% vol: CAGR +5.49% vol 10.00% Sharpe 0.59 maxDD(monthly) -23.3% worst month -8.62% worst 3 months -12.08%
+CE-M1-R1: as run CAGR +6.79% vol 11.45% Sharpe 0.63 maxDD(monthly) -24.7% worst month -8.86% worst 3 months -12.52% | scaled x0.873 to 10% vol: CAGR +5.98% vol 10.00% Sharpe 0.63 maxDD(monthly) -21.8% worst month -7.73% worst 3 months -10.96%
+CE-M3-R1: as run CAGR +6.38% vol 11.35% Sharpe 0.60 maxDD(monthly) -24.8% worst month -9.13% worst 3 months -12.51% | scaled x0.881 to 10% vol: CAGR +5.67% vol 10.00% Sharpe 0.60 maxDD(monthly) -22.0% worst month -8.04% worst 3 months -11.05%
+CE-M1-R1 on CE-M1-R0 monthly: beta 1.078, intercept +0.57%/yr (t 1.81), correlation 0.994, tracking vol 1.27%
+CE-M3-R1 on CE-M1-R0 monthly: beta 1.068, intercept +0.24%/yr (t 0.74), correlation 0.994, tracking vol 1.29%
