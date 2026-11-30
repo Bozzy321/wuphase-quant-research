@@ -1,13 +1,13 @@
 // WuPhase prospective shadow runner (paste into a quantconnect.com tab that is signed in; uses the session cookie,
 // no credentials stored). Defines window.__SH. One call per step, because each browser call is time limited.
-//   await window.__SH.verify()            -> checks the frozen shadow harness files (project 40209177: A2D BASE WEEKLY,
-//                                            harness v2; project 40216607: M1 D1 of H-SLOWFREQ-001 W2, harness v3)
+//   await window.__SH.verify()            -> checks the frozen shadow harness files (project 40220392: A2D BASE WEEKLY,
+//                                            harness v2.1; project 40220395: M1 D1 of H-SLOWFREQ-001 W2, harness v3.1)
 //   await window.__SH.start("A2D")        -> uploads the day's cfg, compiles, starts the backtest (A2D | BASE | WEEKLY | M1 | D1)
 //   await window.__SH.poll()              -> status; when complete returns the record JSON string
 // No orders reach any broker: these are QC backtests (simulation only). No live capital.
 window.__SH = (() => {
-  const PROJ = { V2: { pid: 40209177, exp: { "main.py": 212992778, "wplib.py": 181956176 } },     // shadow harness v2
-                  V3: { pid: 40216607, exp: { "main.py": 176875752, "wplib.py": 181956176 } } };   // v3 (SF switches)
+  const PROJ = { V2: { pid: 40220392, exp: { "main.py": 214378201, "wplib.py": 188404346 } },     // shadow harness v2.1 (order record; v2 was 40209177)
+                  V3: { pid: 40220395, exp: { "main.py": 179019055, "wplib.py": 188404346 } } };   // v3.1 (order record; v3 was 40216607)
   const B = (u, b) => fetch("/api/v2/" + u, { method: "POST", credentials: "include",
     headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).then(r => r.json());
   const ck = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h + s.charCodeAt(i) * ((i % 97) + 1)) % 1000000007; return h; };

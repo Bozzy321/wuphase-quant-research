@@ -134,3 +134,9 @@ project_id	backtest_id	name	status_note
 40215805	296ca71d5a3f7bb6c1a3c9c10b28d97e	SF-W1-D1_6	H-SLOWFREQ-001 W1 arm D1 OUT6
 40215805	a0cd5322b88b9bacb85a73ead13c9053	SF-W1-A_4	H-SLOWFREQ-001 W1 arm A OUT4
 40215805	f1af3d69f8e113fddab7b484fe23df27	SF-W1-A_6	H-SLOWFREQ-001 W1 arm A OUT6
+40220392	2b9944389473f567b913cad0652f8bf5	SHADOW A2D 2026-11-30	shadow v2.1 trade-identity verification (identical to record 2331c331)
+40220392	bdeb4c242ee2127db3b5f88349626b35	SHADOW BASE 2026-11-30	shadow v2.1 trade-identity verification (identical to record bbd78288)
+40220392	f39f968fef720e6d6bf9d1f978505b3f	SHADOW WEEKLY 2026-11-30	shadow v2.1 trade-identity verification (identical to record 7b3e2db5)
+40220395	f9e32431c0cade05e845a54a977a8dd9	SHADOW M1 2026-11-30	shadow v3.1 trade-identity verification (identical to record 43a28e13)
+40220395	8661544bc9b22f7df5d83c373da2d008	SHADOW D1 2026-11-30	shadow v3.1 trade-identity verification (identical to record 88e40e6c)
+40220392	36b5a12d41641c1caac9a901fdc4c054	SHADOW v2.1 roll-day reporting check A2D end 2026-9-12	order record roll-leg check (not a record)

@@ -48,3 +48,16 @@ no earlier state is reconstructed.
 * They run in a separate QC project 40216607 with shadow harness v3 (src/main_sh3.py ck 176875752, wplib unchanged
   ck 181956176). A2D, BASE and WEEKLY stay on project 40209177 with harness v2, untouched.
 * Order each day: A2D, BASE, WEEKLY, M1, D1. runner.js verifies the files of the project each strategy uses.
+
+## Harness v2.1 and v3.1: recorded orders (switch 2026-11-30, first scheduled record 2026-12-01)
+* SCORING-amendment-2 item 2. v2.1 (QC project 40220392: main ck 214378201, wplib ck 188404346) replaces v2 for A2D,
+  BASE and WEEKLY; v3.1 (QC project 40220395: main ck 179019055, wplib ck 188404346) replaces v3 for M1 and D1.
+  Sources: src/main_sh21.py, src/main_sh31.py, src/wplib_sh21.py, built by src/mk_v21.py (exact replacements on v2/v3).
+  Reporting only: "SH o <market>" lists every order submitted at the decision (quantity, contract, M or D, kind R roll,
+  X forced flat unpriced, F policy exit, C notional cap, O overshoot, D discretionary; "ord 0" when nothing was
+  submitted) and "SH orders" summarises the decision. The SH q field remains the position before that decision's fills.
+* Verified trade-identical on 2026-11-30 against the five 2026-11-30 records (same cfg checksums, identical eq6,
+  portfolio line, targets, holdings, contracts and prices): verification/v21-v31-trade-identity-2026-11-30.md.
+* Projects 40209177 and 40216607 stay frozen and untouched. runner.js now verifies and runs the v2.1/v3.1 projects.
+  Records up to and including 2026-11-30 were taken with v1/v2/v3; from the switch, amendment 2 item 3 (orders read
+  as changes in held quantity) no longer applies to new records.
