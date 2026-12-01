@@ -130,3 +130,15 @@ Conjecture (needs an independent test):
 * A next-morning recovery after a pullback or liquidation in an uptrend (PB long and LR long, first 4 regular hours),
   2017-26. Small, candidate only: candidates.md.
 * A small next-session continuation after downside breakouts (BO short 1d), not consistent across periods.
+
+## Addendum (2026-12-01, after the coordinator's request): hourly null calibration of the JP225 measurement
+calib/e1_null_calib_hourly.py runs the unchanged e1_core, e1_rep and e1_hour code on 10 martingale surrogates with
+GARCH-type volatility, an overnight gap and 8 regular-hours bars per day (calib/null-calibration-hourly.txt). On data
+where no recovery can exist, the intraday R1Ah measure shows +8.6 points (sd across seeds 3.7) for LR long, +12.2 for LR
+short and +2.5 for PB long; N05h is near zero; the 1h and 4h forward-return entry values are near zero (PB long F4h
++0.005, sd 0.016). Consequences:
+* The LR long "recovery after touching -0.5" (+9 points, NKD +18) is fully explained by volatility clustering after a
+  shock (wider ranges make both touches likelier). It is NOT evidence for the JP225-style recovery. Withdrawn.
+* PB long R1Ah (+4 real vs +2.5 null) is within noise.
+* The PB long 4-hour forward-return result (+0.067) is not an artefact of this kind (null bias about zero); it remains
+  the weak candidate tested natively in research/tactical/C1-morning-recovery.
