@@ -119,6 +119,7 @@ class C1MorningRecovery(QCAlgorithm):
         self.rng = np.random.default_rng(20261201)
         self.trd, self.done = {}, []
         self.bysym = {}
+        self.dbg = []
         self.cnt = defaultdict(int)
         self.err = []
         self.maxmar = 0.0
@@ -277,6 +278,8 @@ class C1MorningRecovery(QCAlgorithm):
             if oe.status not in (OrderStatus.FILLED, OrderStatus.PARTIALLY_FILLED) or oe.fill_quantity == 0:
                 return
             tk = self.bysym.get(oe.symbol)
+            if len(self.dbg) < 40:
+                self.dbg.append(f"{self.time:%m%d%H%M} {oe.symbol.value} {tk} q{oe.fill_quantity:+.0f} p{oe.fill_price} id{oe.order_id} x{'Y' if (tk and tk in self.trd) else 'N'}")
             x = self.trd.get(tk) if tk else None
             if x is None:
                 return
@@ -382,6 +385,9 @@ class C1MorningRecovery(QCAlgorithm):
             ms = " ".join(f"{k}:{v / 1e3:+.1f}" for k, v in sorted(self.monthly.items()))
             for i in range(0, len(ms), 190):
                 st(f"C1 M{i // 190:02d}", ms[i:i + 190])
+            dd = " | ".join(self.dbg)
+            for i in range(0, min(len(dd), 1900), 190):
+                st(f"C1 dbg{i // 190:02d}", dd[i:i + 190])
             st("C1 errors", (str(len(self.err)) + " " + (self.err[0] if self.err else ""))[:200])
         except Exception:
             st("C1 report error", traceback.format_exc()[-200:])
