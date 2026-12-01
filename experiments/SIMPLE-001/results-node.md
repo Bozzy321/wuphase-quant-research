@@ -48,3 +48,31 @@ Reading (estimate only; the native runs decide):
   trades carry 1.8 to 5.8 times the net total (the rest lose in aggregate).
 * Breadth: B beats A on Sharpe at all four levels (0.42 to 0.43 versus 0.25 to 0.34) and on the bootstrap at 1%, but B
   is a different mix (more commodities, no NKD ZB 6J 6B 6A), not simply more markets.
+
+## Native confirmation: cancelled (2026-12-01)
+Native LEAN confirmation was not run. The single backtest node was busy all session; every backtests/create from project
+40276828 was refused ("no spare nodes"), so no SIMPLE-001 backtest exists. On the coordinator's instruction the native
+SMOKE, S-B-100 and COMBO runs are cancelled. Two reasons: Bowen's QC account was suspended, and the research-node verdict
+is already clear (no arm compounds materially better than CE-M1-R0). This estimate is therefore the SIMPLE-001 result. The
+combined book (COMBO), CE-P and CE-VS were never run.
+
+## QC account suspension facts (reported to the coordinator)
+* QC suspended Bowen's account at 19:03 Sydney until 20:02 Sydney. Its message cited a notebook that "execs
+  s1n_stats.py, which is missing from the project", saying that file's compute()/lines() code still ran.
+* I created s1n_stats.py in project 40208954 with files/create at about 07:37 UTC. It is a plain, readable copy of
+  src/s1stats.py at commit 63802cd (7,602 characters, checksum 27169388) and was read back and matched. Nothing was
+  encoded, compressed or minified. The browser fetched every file text from raw.githubusercontent.com (this public repo,
+  fixed commits) and uploaded it as a project file; the kernel loaded nothing from outside the project.
+* simple001.ipynb was created through the files API with one cell, exec(open('s1_node.py').read()), run with the
+  Foundation-Py-Default kernel. s1_node.py (11,792 characters, checksum 38507549, commit 688082b) exec'd s1_wp_data.py
+  and s1n_stats.py from the project. A second, typed cell ran exec(open('s1_save.py').read()), a 7-line plain script
+  that saved the output in parts with api.add_project_file.
+* Files created in 40208954: s1_node.py, s1n_stats.py, s1_wp_data.py (a plain copy of research/data-layer/wp_data.py,
+  checksum 39365168; the project's own wp_data.py was left untouched), s1_save.py and simple001.ipynb. The kernel wrote
+  s1n_out.py, s1n_part00.py to s1n_part08.py, and s1n_parts.py. No other file was edited or deleted.
+* Files in 40276828 (new project): main.py (harness, checksum 106693656), s1stats.py, s1cfg.py. There was one SMOKE
+  compile, and repeated backtests/create attempts that were all refused. All loops were stopped when the stop order
+  arrived (tab closed).
+* A possible cause, not verified: the IDE's workspace had not yet synced the API-created files when it scanned (its
+  terminal had flagged s1n_stats.py for missing imports), while the kernel could read them.
+* From now on, work follows infrastructure/QC-USAGE-RULES.md.
