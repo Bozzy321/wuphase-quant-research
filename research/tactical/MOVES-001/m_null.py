@@ -49,6 +49,15 @@ for s in range(seeds):
     c2 = pd.DataFrame([dict(per="all", typ=t, n=int((E.typ == t).sum()), seed=s) for t in ("abrupt", "mixed", "gradual")]); EPC.append(c2)
     EPC.append(pd.DataFrame([dict(per="all", typ="J3_median", n=float(E.J3.median()), seed=s), dict(per="all", typ="f5_mean", n=float(E.f5.mean()), seed=s),
                              dict(per="all", typ="jump10", n=float(E.jump10.mean()), seed=s), dict(per="all", typ="M_mean", n=float(E.M.mean()), seed=s)]))
+    CT, Bk, Bo, SC = G["cta_by_type"](PRE)
+    rows = [dict(per="cta", typ="book_usd_yr", n=Bk.sum() / 16.83 * SC), dict(per="cta", typ="ordinary_usd_yr", n=Bo.sum() / 16.83 * SC),
+            dict(per="cta", typ="spans_usd_yr", n=(Bk.sum() - Bo.sum()) / 16.83 * SC)]
+    for t_ in ("abrupt", "mixed", "gradual"):
+        x = CT[CT.typ == t_]
+        rows += [dict(per="cta_" + t_, typ="aligned", n=x.al.mean()), dict(per="cta_" + t_, typ="Fdir", n=x.fb.mean()), dict(per="cta_" + t_, typ="pre20", n=x.pre.mean()),
+                 dict(per="cta_" + t_, typ="first5", n=x.first5.mean()), dict(per="cta_" + t_, typ="dev60", n=x.dev.mean()), dict(per="cta_" + t_, typ="span", n=x.span.mean()),
+                 dict(per="cta_" + t_, typ="capture", n=x.dev.sum() / x.M.sum())]
+    c3 = pd.DataFrame(rows); c3["seed"] = s; EPC.append(c3)
     print("seed", s, "episodes", len(E), flush=True)
 R = pd.concat(R); A = R.groupby(["state", "cell", "out"]).agg(ev_m=("ev", "mean"), ev_s=("ev", "std"), n_m=("n", "mean"), ctl_m=("ctl", "mean")).reset_index()
 C = pd.concat(EPC).groupby(["per", "typ"]).n.agg(["mean", "std"]).reset_index()
