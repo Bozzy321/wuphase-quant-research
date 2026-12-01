@@ -216,3 +216,5 @@ project_id	backtest_id	name	status_note
 40276281	8b5aaa11905d29078056eafb26cf64a6	FR M1-IDMX@0.0919	FRONTIER-001 IDM cap off, ex-ante risk re-matched
 40276281	50ec8842bd259c6b51c17006ccb10601	FR M1-OVX@0.0800	FRONTIER-001 overshoot rule off, ex-ante risk re-matched
 40276281	3abb7d2e92be10308bcd411974ce0455	FR M1-R1	FRONTIER-001 control: R1 sizing instead of R0 (M1, 10%)
+40276281	101d2b959ce83169836d7d01efa5764b	FR M1-R1-TV15	FRONTIER-001 recommended-architecture confirmation: M1, R1 sizing, 15%
+40276281	c7628423ec389b6facf9e7a4b5508a04	FR B-TV30	FRONTIER-001 BASE frontier 30%
