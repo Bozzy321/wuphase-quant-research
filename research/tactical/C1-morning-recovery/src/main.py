@@ -314,7 +314,7 @@ class C1MorningRecovery(QCAlgorithm):
         gross = pnl + x["fees"] + x["exec"]
         sdv = x["sd"]
         rec = dict(d0=x["d0"], s=x["s"], kind=x["kind"], tk=x["tk"], pnl=pnl, gross=gross, fees=x["fees"], exec=x["exec"],
-                   mfe=x["mfe"] / sdv, mae=x["mae"] / sdv, why=x.get("why", "?"), micro=x["micro"], q=x["q"], mult=x["mult"],
+                   mfe=x["mfe"] / sdv, mae=x["mae"] / sdv, sd=sdv, why=x.get("why", "?"), micro=x["micro"], q=x["q"], mult=x["mult"],
                    notional=abs(x["q"]) * x["mult"] * (x["ep"] or 0.0) * 2,
                    up4=(x["pxx"] - x["ep"]) * x["s"] if x["pxx"] is not None and x["ep"] is not None else np.nan,
                    upc=(x["last"] - x["ep"]) * x["s"] if x["last"] is not None and x["ep"] is not None else np.nan)
@@ -358,7 +358,7 @@ class C1MorningRecovery(QCAlgorithm):
                 st(f"C1 {p}", f"n {len(X)} net {net:,.0f} gross {gr:,.0f} fees {fe:,.0f} exec {ex:,.0f} win {win:.0%} meanR {net / len(X) / RISK:+.3f}")
                 up = [r for r in X if r["up4"] == r["up4"]]
                 rec = np.mean([r["up4"] > 0 for r in up]) if up else np.nan
-                cap = sum(r["pnl"] for r in X) / max(sum(max(r["mfe"], 0) * r["q"] * r["mult"] * 1.0 for r in X), 1e-9)
+                cap = sum(r["pnl"] for r in X) / max(sum(max(r["mfe"], 0) * r["sd"] * r["q"] * r["mult"] for r in X), 1e-9)
                 st(f"C1 {p} path", f"recovered@4h {rec:.0%} MFE {np.mean([r['mfe'] for r in X]):.2f}sd MAE {np.mean([r['mae'] for r in X]):.2f}sd stops {np.mean([r['why'] == 'stop' for r in X]):.0%} capture {cap:+.2f} micro {np.mean([r['micro'] for r in X]):.0%}")
                 L_ = [r for r in X if r["pnl"] < 0]
                 cats = defaultdict(lambda: [0, 0.0])
