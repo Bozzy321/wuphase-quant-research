@@ -1,0 +1,20 @@
+C1 FINAL arm C random-day placebo (backtest 976b77a1032c6dc6aa2146f84a401977, code dbbf9ae, cfg ARM C COSTK 1, 2010-01-01..2026-10-31), runtime statistics
+C1 10-16: n 227 net -22,469 gross 64,891 fees 7,258 exec 80,103 win 47% meanR -0.020
+C1 10-16 losers: n 120 direction 62/-148k execution 23/-6k management 5/-18k timing 30/-48k
+C1 10-16 path: recovered@4h 51% MFE 0.41sd MAE -0.38sd stops 7% capture -0.05 micro 0%
+C1 17-22: n 176 net -94,131 gross -30,267 fees 4,590 exec 59,274 win 43% meanR -0.107
+C1 17-22 losers: n 100 direction 54/-137k execution 16/-21k management 5/-18k timing 25/-27k
+C1 17-22 path: recovered@4h 45% MFE 0.32sd MAE -0.42sd stops 11% capture -0.38 micro 12%
+C1 23-26: n 119 net -29,831 gross -8,444 fees 2,449 exec 18,938 win 43% meanR -0.050
+C1 23-26 losers: n 68 direction 43/-93k execution 3/-1k management 4/-8k timing 18/-21k
+C1 23-26 path: recovered@4h 44% MFE 0.37sd MAE -0.39sd stops 9% capture -0.15 micro 42%
+C1 all: n 522 net -146,431 gross 26,180 fees 14,296 exec 158,315 win 45% meanR -0.056
+C1 all losers: n 288 direction 159/-378k execution 42/-28k management 14/-44k timing 73/-96k
+C1 all path: recovered@4h 47% MFE 0.37sd MAE -0.39sd stops 9% capture -0.17 micro 14%
+C1 arm: C costk 1 trades 522 counts {'refetch': 1165, 'sig_RD': 565, 'entries': 522, 'no_price': 21, 'stale': 11, 'skip_size': 1}
+C1 by market: 6E:36/-19k 6J:24/+0k CL:54/-12k ES:69/-20k GC:40/-33k NKD:71/-16k NQ:96/-6k ZB:53/+4k ZC:30/-33k ZN:49/-11k
+C1 cells: 6E|10:13/-17.3/60 6E|17:8/+3.2/37 6E|23:15/-5.3/68 6J|10:18/+2.8/83 6J|17:6/-2.7/28 CL|10:14/-7.3/59 CL|17:25/-13.7/111 CL|23:15/+8.9/65 ES|10:34/-3.0/156 ES|17:24/-18.5/104 ES|23:11/+1.9/49 GC|10:7/-15.0/30 GC|17:14/-12.3/60 GC|23:19/-5.5/86 NKD|10:22/-8.3/99 NKD|17:31/+4.6/130 NKD|23:18/-12.8/70 NQ|10:38/+27.3/177 NQ|17:28/-18.4/124 NQ|23:30/-14.6/143 ZB|10:42/+5.0/191 ZB|17:11/-1.3/51 ZC|10:11/-4.1/52 ZC|17:14/-25.9/66 ZC|23:5/-2.7/24 ZN|10:28/-2.6/134 ZN|17:15/-9.1/73 ZN|23:6/+0.2/29
+C1 costs: fees 14,296 slip 80,195 spread 78,120 entry delay min mean 1.0 p90 1.0
+C1 risk: trades/yr 31.0 mean risk 4,519 total risk 2,359,147 net/risk -0.0621 gross/risk +0.0111
+C1 turnover: contracts/yr 435 notional/cap/yr 38.2 maxmargin 7.3%
+QC: Equity $853,568.82 Fees -$14,296.50 Net Profit -$146,431.18 Return -14.64 %

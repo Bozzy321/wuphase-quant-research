@@ -1,0 +1,15 @@
+C1 registered comparison (computed in the browser from the three runs' runtime statistics; monthly net P&L in USD k by
+entry month; month bootstrap 5,000 reps, seed 20261201; cells = market x period sums)
+2010-16: months 84 mean monthly A-C -1.36k [-3.32,0.59] A -136.8k C -22.8k
+2017-22: months 72 mean monthly A-C 3.25k [1.03,5.38] A 139.4k C -94.3k
+2023-26: months 46 mean monthly A-C 1.75k [-1.09,4.72] A 50.5k C -29.8k
+2017-26 CRITERION: months 118 mean monthly A-C 2.66k [0.82,4.43] A 189.9k C -124.1k
+all: months 202 mean monthly A-C 0.99k [-0.35,2.35] A 53.1k C -146.9k
+A vs B 2017-26: mean monthly A-B 3.73k [2.04,5.47] A 189.9k B -250.6k
+A vs B all: mean monthly A-B 2.29k [0.93,3.67] A 53.1k B -408.9k
+matched (cells market x period): A net 52.9k on risk 5066k; C scaled to A trade counts -343.1k; C scaled to A risk -343.8k; A trades in cells without C trades 31
+10-16: A -137.2k, C@A-count -88.9k, C@A-risk -89.7k (A risk 2164k, unmatched A trades 0)
+17-22: A 140.0k, C@A-count -207.4k, C@A-risk -208.6k (A risk 1792k, unmatched A trades 0)
+23-26: A 50.1k, C@A-count -46.8k, C@A-risk -45.4k (A risk 1110k, unmatched A trades 31)
+Cost stress (computed from arm A's own cost totals; spreads unchanged, fees and slippage x k):
+k=2: 427,480 - 2 x (33,843 + 184,763) - 156,119 = -165,851 ; k=3: -384,457
