@@ -202,3 +202,5 @@ project_id	backtest_id	name	status_note
 40239144	e9fe5bbbf830de79553fcff33482851c	XS X2-B-TC	XS-002 T12 + broad CXS equal risk; CAGR -1.18 Sharpe -0.04
 40239144	a5543df0cd5dab2cb93d6f2e01e4c313	XS X2-B-TCT	XS-002 T12 + broad CTS equal risk; CAGR +2.20 Sharpe 0.25
 40239144	11a9984c465e48e0120bdc33a2a41343	XS X3-RVD	XS-003 DV01-neutral curve RV; CAGR -5.58 Sharpe -0.63; gross notional mean 10.3x, max 20x; margin max 44%
+40276281	83f3cc7e2011e8648a0dd5e1489a6bd1	FR M1-TV10	FRONTIER-001 reproduction check (must equal CE-003 CE-M1-R0 313b96f6) and M1 frontier 10%
+40276281	f5ed23ededf3ae3235ca67c0ac15b097	FR M1-TV15	FRONTIER-001 M1 frontier 15%
