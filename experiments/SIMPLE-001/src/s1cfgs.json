@@ -1,0 +1,12 @@
+{
+ "S-A-025": "# SIMPLE-001 cfg S-A-025\nARM = \"S-A-025\"\nUNIV = \"A\"\nRISK = 0.0025\nCE_TV = 0.0\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\n",
+ "S-A-050": "# SIMPLE-001 cfg S-A-050\nARM = \"S-A-050\"\nUNIV = \"A\"\nRISK = 0.005\nCE_TV = 0.0\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\n",
+ "S-A-100": "# SIMPLE-001 cfg S-A-100\nARM = \"S-A-100\"\nUNIV = \"A\"\nRISK = 0.01\nCE_TV = 0.0\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\n",
+ "S-A-200": "# SIMPLE-001 cfg S-A-200\nARM = \"S-A-200\"\nUNIV = \"A\"\nRISK = 0.02\nCE_TV = 0.0\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\n",
+ "S-B-025": "# SIMPLE-001 cfg S-B-025\nARM = \"S-B-025\"\nUNIV = \"B\"\nRISK = 0.0025\nCE_TV = 0.0\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\n",
+ "S-B-050": "# SIMPLE-001 cfg S-B-050\nARM = \"S-B-050\"\nUNIV = \"B\"\nRISK = 0.005\nCE_TV = 0.0\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\n",
+ "S-B-100": "# SIMPLE-001 cfg S-B-100\nARM = \"S-B-100\"\nUNIV = \"B\"\nRISK = 0.01\nCE_TV = 0.0\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\n",
+ "S-B-200": "# SIMPLE-001 cfg S-B-200\nARM = \"S-B-200\"\nUNIV = \"B\"\nRISK = 0.02\nCE_TV = 0.0\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\n",
+ "CE-P": "# SIMPLE-001 cfg CE-P\nARM = \"CE-P\"\nUNIV = \"A\"\nRISK = 0.0\nCE_TV = 0.1\nSTART = (2009, 6, 1)\nEND = (2026, 10, 31)\n",
+ "SMOKE": "# SIMPLE-001 cfg SMOKE\nARM = \"SMOKE\"\nUNIV = \"B\"\nRISK = 0.01\nCE_TV = 0.1\nSTART = (2009, 6, 1)\nEND = (2011, 12, 31)\n"
+}
