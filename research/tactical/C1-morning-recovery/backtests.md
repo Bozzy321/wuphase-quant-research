@@ -12,3 +12,10 @@
 | c223fc9d2c4bb6b7f5b9809986540744 | dbbf9ae | A, 2010-2026 | FINAL arm A (results/armA-c223fc9d.txt) |
 | ce1748ad098c43efa1f631eaf0889014 | dbbf9ae | B, 2010-2026 | FINAL arm B |
 | 976b77a1032c6dc6aa2146f84a401977 | dbbf9ae | C, 2010-2026 | FINAL arm C |
+
+## Combined book (amendment 3), project 40273524 "WuPhase C1 Combined Book CE-M1-R0", code combo/ at 2cd115f
+| backtest | cfg | status |
+|---|---|---|
+| 3832266a275eec1de278c7827d9c6efd | CAP_M1_1000000 with START/END 2024-01..2024-02 | smoke test (C1 10 trades, routing checked) |
+| 23e4a37b0107f2acb9c530144e40a325 | CAP_M1_1000000 (ck 4336234), 2009-06-01..2026-10-31 | FINAL combined run |
+Reference: CE-M1-R0 alone = project 40220870 backtest 522d33a0e8bfdc14297edefce91b834a (read only).
