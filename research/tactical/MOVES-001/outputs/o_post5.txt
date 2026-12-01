@@ -1,0 +1,12 @@
+MOVES-001 PROPX breakdown on FX treatment v3 data (post-outcome, exploratory; transcribed from QC file o_mvpost5.py). EV vs pooled matched controls.
+all: n 1549 | PS +0.81 F20 +1.90 F60 +3.19 | F20 by period 10-16 +1.52 (n369) 17-22 +2.54 (n841) 23-26 +0.79 (n339)
+FX<-ZN (2018 on): n 641 | PS +1.35 F20 +1.44 F60 +1.93 | F20 17-22 +1.63 (n453) 23-26 +1.04 (n188)
+rates<-CL: n 908 | PS +0.48 F20 +2.22 F60 +3.98 | F20 10-16 +1.52 (n369) 17-22 +3.62 (n388) 23-26 +0.44 (n151)
+by market F20: 6A +2.05 (n170) 6B +0.84 (n171) 6E +1.30 (n191) 6J +1.10 (n109) ZB +1.92 (n296) ZF +2.21 (n311) ZT +2.36 (n301)
+by D F20: short +2.25 (n668) long +1.54 (n881)
+by year F20 (n): 2010 -1.09(5) 2011 -0.37(27) 2012 +1.94(70) 2013 +0.74(40) 2014 +1.66(98) 2015 +2.24(95) 2016 -0.66(34) 2017 +3.47(81) 2018 +3.76(207) 2019 +0.02(148) 2020 -2.17(116) 2021 +2.13(143) 2022 +5.11(146) 2023 +1.26(110) 2024 +0.70(71) 2025 -0.63(37) 2026 +0.50(121)
+distinct trigger episodes (ON dates more than 10 business days apart): FX<-ZN 35 (268 ON dates); rates<-CL 75 (398 ON dates)
+leave-one-year-out F20: min +1.57 (without 2018), max +2.13 (without 2020)
+sum of ON-day excess F20 by year, top 3: 2022 +693, 2018 +494, 2017 +219 of total +1,832 (77%)
+rates leg without 2022: n 863 F20 +2.05 F60 +3.82 | 10-16 +1.52 17-22 +3.44 23-26 +0.44
+rates leg without 2014-15 and 2022: n 670 F20 +2.06 F60 +3.88 | 10-16 +0.93 17-22 +3.44 23-26 +0.44
