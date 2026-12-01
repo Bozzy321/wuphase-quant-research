@@ -1,0 +1,44 @@
+MOVES-001 episodes and CTA proxy (transcribed from QC project file o_mvrun.py; "al" = aligned at start, "Fd" = mean blend forecast in the move direction at the start)
+MOVES-001 episodes (starts 2010-01 to 2026-07, full 60-session window). total 274; per market-year 0.82
+  10-16: n 110 (15.7/yr) abrupt 26 mixed 60 gradual 24; long 61 short 49; J3 median 0.343; first-5 share 0.036; jump start 10%
+  17-22: n 110 (18.3/yr) abrupt 10 mixed 79 gradual 21; long 60 short 50; J3 median 0.304; first-5 share 0.038; jump start 14%
+  23-26: n 54 (15.0/yr) abrupt 3 mixed 40 gradual 11; long 33 short 21; J3 median 0.305; first-5 share 0.088; jump start 17%
+  all: abrupt 39 mixed 179 gradual 56; J3 median 0.318; first-5 share 0.047; jump start 13%; mean move 16.61
+  equity: n 47 abrupt 8 mixed 26 gradual 13 long 30 short 17
+  rates: n 67 abrupt 3 mixed 53 gradual 11 long 35 short 32
+  fx: n 53 abrupt 22 mixed 26 gradual 5 long 22 short 31
+  metals: n 50 abrupt 4 mixed 35 gradual 11 long 34 short 16
+  energy: n 20 abrupt 0 mixed 13 gradual 7 long 9 short 11
+  ags: n 37 abrupt 2 mixed 26 gradual 9 long 24 short 13
+  abrupt long: n 13 by period 9/3/1
+  abrupt short: n 26 by period 17/7/2
+  mixed long: n 105 by period 35/46/24
+  mixed short: n 74 by period 25/33/16
+  gradual long: n 36 by period 17/11/8
+  gradual short: n 20 by period 7/10/3
+CTA proxy (mechanical A2-D blend, constant risk, costs 1.5 ticks + fee, rolls not charged); USD per vol unit 653 (book daily sd USD 6,325)
+  book P&L a year USD +29,448; ordinary days -150,249; inside episode spans +179,697; Sharpe 0.29
+  10-16: book +33,175/yr ordinary -128,459/yr spans +161,634/yr
+  17-22: book +76,107/yr ordinary -150,242/yr spans +226,349/yr
+  23-26: book -53,240/yr ordinary -173,747/yr spans +120,507/yr
+  abrupt  all   n  39 al 36% (Fd -0.58) | pre20 +1.25 first5 -0.33 dev60 +4.08 span +9.02 | span USD total +230k; capture dev60 / move +0.23
+  abrupt  10-16 n  26 al 35% (Fd -0.49) | pre20 +0.73 first5 +0.25 dev60 +4.55 span +12.24 | span USD total +208k; capture dev60 / move +0.26
+  abrupt  17-22 n  10 al 30% (Fd -0.82) | pre20 +3.97 first5 -1.58 dev60 +3.12 span +4.91 | span USD total +32k; capture dev60 / move +0.17
+  abrupt  23-26 n   3 al 67% (Fd -0.56) | pre20 -3.34 first5 -1.17 dev60 +3.16 span -5.14 | span USD total -10k; capture dev60 / move +0.20
+  mixed   all   n 179 al 38% (Fd -0.20) | pre20 +0.02 first5 -0.44 dev60 +11.60 span +16.53 | span USD total +1,932k; capture dev60 / move +0.70
+  mixed   10-16 n  60 al 30% (Fd -0.27) | pre20 -0.05 first5 -0.29 dev60 +11.40 span +15.55 | span USD total +609k; capture dev60 / move +0.69
+  mixed   17-22 n  79 al 44% (Fd -0.08) | pre20 +0.00 first5 -0.29 dev60 +12.61 span +19.04 | span USD total +982k; capture dev60 / move +0.77
+  mixed   23-26 n  40 al 38% (Fd -0.34) | pre20 +0.18 first5 -0.94 dev60 +9.91 span +13.04 | span USD total +341k; capture dev60 / move +0.60
+  gradual all   n  56 al 61% (Fd +0.11) | pre20 -2.30 first5 +0.02 dev60 +17.30 span +23.63 | span USD total +864k; capture dev60 / move +1.06
+  gradual 10-16 n  24 al 75% (Fd +0.21) | pre20 -2.85 first5 -0.05 dev60 +19.17 span +23.09 | span USD total +362k; capture dev60 / move +1.18
+  gradual 17-22 n  21 al 52% (Fd +0.09) | pre20 -1.58 first5 +0.23 dev60 +15.97 span +27.09 | span USD total +371k; capture dev60 / move +0.98
+  gradual 23-26 n  11 al 45% (Fd -0.05) | pre20 -2.47 first5 -0.24 dev60 +15.78 span +18.18 | span USD total +131k; capture dev60 / move +0.96
+start-type rates within 20 sessions, ON vs OFF valid days (position direction), descriptive:
+  VOLUP  abrupt ON 3.20% OFF 0.28% gradual ON 0.86% OFF 1.07%
+  VOLDN  abrupt ON 0.77% OFF 0.22% gradual ON 0.71% OFF 1.15%
+  PROPC  abrupt ON 0.76% OFF 0.33% gradual ON 0.71% OFF 1.06%
+  PROPX  abrupt ON 0.83% OFF 0.31% gradual ON 0.65% OFF 1.08%
+  CORRHI abrupt ON 0.10% OFF 0.42% gradual ON 1.10% OFF 1.05%
+  TSCHG  abrupt ON 0.45% OFF 0.32% gradual ON 0.20% OFF 1.09%
+  VOLEXP abrupt ON 0.09% OFF 0.35% gradual ON 1.31% OFF 1.03%
+  OIEXP  abrupt ON 0.65% OFF 0.20% gradual ON 1.01% OFF 1.08%
