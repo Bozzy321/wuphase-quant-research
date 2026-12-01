@@ -96,3 +96,30 @@ unit), both in the same bar counts 0.5; R1A = P(+1 vol unit reached in a bar str
 -0.5 vol unit), conditional on -0.5 being touched; and the unconditional joint share. Daily bars: within 60 bars of
 entry. Hourly subset (ES NQ NKD ZN ZB 6E 6J GC CL ZC): within 24 hourly bars of the hourly entry. Units and entry as in
 the registration (vol unit = event-date daily sigma).
+
+## Amendment 2 (2026-12-01, found on synthetic data BEFORE any real-market outcome was computed): control construction
+A null check of the registered control design on martingale surrogates (random walks, where no entry can have value)
+showed that it manufactures entry value of the same order as the effects we are looking for:
+* Same-calendar-year controls use future information. A control date earlier in the year than the event has a forward
+  window that runs into the event's own set-up (the rise into a breakout, the drop into a pullback); and years with many
+  events in one direction are years that moved that way. On random walks, same-year controls (even pooled) gave entry
+  values of about -2 vol units for BO and +1.7 for FB at 60 sessions.
+* Averaging each event's own K controls separately is a ratio estimator whose denominator depends on the future path:
+  if price falls after a control date, later dates lose their 12m sign match, so the falling dates get more weight. On
+  random walks this gave about +1.3 vol units at 60 sessions for PB.
+Correction (the minimum change that removes both, no parameter chosen from outcomes):
+* Controls for an event at t are ALL dates t' in t+6 .. t+252 (the year after the event) in the same market with the
+  same 12m sign and volatility tercile at t' as the event had at t, excluding event days of the same type and direction
+  and the 5 sessions after them (past-only exclusion; the "5 sessions either side" rule looked ahead).
+* Controls are pooled: entry value of a group = mean event outcome minus (sum of all control outcomes / number of control
+  outcomes) over the group's events. Every control's weight is then known at its own date. K = 20 random draws are
+  replaced by all eligible dates (the exact form of the inverse-probability weighting that K draws would need).
+* The month-block bootstrap resamples event months together with their controls; it nests dates in months, so it also
+  clusters by date. A separate date-clustered t is replaced by z = estimate / bootstrap standard deviation.
+* Calibration: calib/e1_null_calib.py runs the full machinery on 10 martingale surrogates (Student t(4), GARCH-type
+  volatility); calib/null-calibration.txt. Bias of forward-return entry value is within about +-0.1 (F20) and +-0.25 (F60)
+  for every event with n above 900; the conditional R1A measure has a bias of about +1 to +2 points (about +6 for AR).
+  Results are read against this table.
+* Task 2: timing value of our entries uses the same forward-window pooled controls. For the per-episode loss attribution,
+  c_k = mean outcome over k sessions of ALL valid days in the same market, direction, 12m sign, vol tercile and period
+  (2010-16, 2017-22, 2023-26), a large pool with negligible ratio bias, instead of the episode's own K controls.
