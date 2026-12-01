@@ -88,3 +88,11 @@ matched controls over k; first matching rule wins:
 4. sizing: e_k >= c_k > 0 and the episode was resized to at least 2 x its entry size;
 5. management: e_k >= c_k > 0 otherwise (the market moved our way from entry to exit but the position path lost).
 Dollar losses and counts per category, by strategy, side and period.
+
+## Post-registration addition 1 (2026-12-01, after the coordinator's JP225 note, before any outcome was computed)
+Not part of the original registration; no registered definition changes. One extra measurement, reported ONLY for the
+PB and LR events (both directions) against the same matched controls: N05 = P(-0.5 vol unit touched before +0.5 vol
+unit), both in the same bar counts 0.5; R1A = P(+1 vol unit reached in a bar strictly after the bar that first touched
+-0.5 vol unit), conditional on -0.5 being touched; and the unconditional joint share. Daily bars: within 60 bars of
+entry. Hourly subset (ES NQ NKD ZN ZB 6E 6J GC CL ZC): within 24 hourly bars of the hourly entry. Units and entry as in
+the registration (vol unit = event-date daily sigma).
