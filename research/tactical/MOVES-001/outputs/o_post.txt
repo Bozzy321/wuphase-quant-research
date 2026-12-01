@@ -1,0 +1,23 @@
+MOVES-001 post-outcome diagnostics (exploratory; transcribed from QC files o_mvpost.py, o_mvpost2.py, o_mvpost3.py; abbreviated where marked)
+== m_post (TSCHG and abrupt episodes)
+TSCHG ON days 4492; mean F20 in D -1.32; by D: long -1.56 (n 2513) short -1.01 (n 1979)
+  by class: ags n781 -0.46; equity n1275 +0.06; fx n1125 -4.68; metals n22 +0.23; rates n1289 -0.29  (energy none: every 20-session window of CL/NG contains a detected roll)
+  by market: 6A 257 -4.06; 6B 281 -4.65; 6E 284 -4.08; 6J 303 -5.79; ES 393 -0.21; NKD 375 +0.46; NQ 361 -0.07; RTY 146 +0.10; SI 22 +0.23; ZB 276 +0.18; ZC 348 -1.79; ZF 344 -0.10; ZN 291 -0.60; ZS 49 +0.80; ZT 378 -0.56; ZW 384 +0.58
+  by sessions to next roll: <=5 n448 -0.25; 6-10 n322 -0.39; 11-20 n478 -0.83; 21-40 n1348 -0.06; >40 n1896 -2.76
+  no-roll 20-session windows: n 3231; front move in D -1.66 vol units (close to close); spread change in D -104.1 bp
+abrupt episodes 39; by market: 6A 5; 6B 6; 6E 4; 6J 7; ES 6; GC 1; HG 1; NQ 1; RTY 1; SI 2; ZF 2; ZN 1; ZW 2
+  examples (tk start d J3 block-offset top-3 days in sd): ES 2018-01-26 d-1 J3 0.86 b+4 9.2 5.4 3.0; 6J 2010-05-24 d+1 J3 1.13 b+58 18.6 1.5 1.1;
+  6J 2011-05-23 d+1 J3 0.75 b+58 17.5; 6J 2015-11-18 d+1 J3 0.82 b+58 21.3; 6E 2016-08-22 d-1 J3 0.77 b+58 13.2 (list abbreviated)
+== m_post2 (spike check, |r| >= 8)
+spike days (reversed within 3 sessions) by market: ES 1(0) ZF 1(0) 6E 9(0) 6J 9(0) 6B 10(0) 6A 14(0) GC 1(0) SI 2(0) HG 1(0) CL 3(0) NG 1(0)
+TSCHG F20 by class (no change from spike exclusion, as no spike reverses): ags -0.60 equity +0.23 fx -4.31 metals -0.51 rates +0.28
+VOLUP F20 by class: ags -1.95 (n129) energy +0.38 (n70) equity -3.31 (n138) fx -1.15 (n717) metals -0.33 (n135) rates +0.51 (n110)
+PROPX F20 by class: fx +0.65 (n1293) rates +2.22 (n908)
+== m_post3 (every 8+ sd day: date, r, change of ln(front/next) RAW, weekday)
+FX (41 days, 2010-02-12 to 2017-02-13, every one on the Friday or Monday after a mid-quarter serial-month expiry in mid Feb, May, Aug or Nov,
+no roll flag, next-day r between -2.0 and +1.2, front/next ratio jump 150 to 1,140 bp):
+6E 2010-02-12 -17.8 -709bp; 2010-05-17 -15.9 -1053bp; 2010-11-15 +9.7 +689bp; 2014-05-19 -8.7 -150bp; 2014-11-17 -18.2 -407bp; 2015-02-13 -21.5 -892bp; 2015-05-18 +9.0 +753bp; 2015-11-16 -10.0 -591bp; 2016-11-14 -13.2 -375bp
+6J 2010-08-16 +18.6 +672bp; 2011-08-15 +17.5 +438bp; 2012-05-14 +13.5 +444bp; 2012-11-19 -11.9 -377bp; 2013-02-15 -27.2 -1140bp; 2014-11-17 -39.4 -829bp; 2016-02-12 +21.3 +668bp; 2016-08-15 +11.0 +560bp; 2016-11-14 -9.9 -574bp
+6B 2010-02-12 -8.6 -365bp; 2010-05-17 -10.5 -494bp; 2010-08-16 +14.1 +741bp; 2012-11-19 -9.5 -190bp; 2013-02-15 -19.1 -413bp; 2014-02-14 +14.1 +272bp; 2014-11-17 -16.2 -394bp; 2015-05-18 +17.4 +602bp; 2016-02-12 -15.1 -492bp; 2016-08-15 -25.2 -998bp
+6A 2010-11-15 +9.5 +582bp; 2011-05-16 +8.4 +365bp; 2012-02-13 +13.6 +703bp; 2012-05-14 -9.7 -646bp; 2013-05-13 -13.2 -480bp; 2013-08-19 -9.1 -514bp; 2014-05-19 +10.1 +302bp; 2014-11-17 -13.8 -390bp; 2015-02-13 -14.4 -623bp; 2015-08-17 -8.3 -489bp; (one line truncated in transcription); 2016-05-16 -9.5 -388bp; 2016-08-15 +8.6 +386bp; 2017-02-13 +11.5 +447bp
+Non-FX and 6A 2025 (genuine market events, small ratio change): ES 2018-02-05 -9.2; ZF 2021-02-25 -9.1; 6A 2025-04-04 -8.4 (+81bp); GC 2013-04-15 -8.5; SI 2019-08-28 +8.3 (+576bp); SI 2026-01-30 -11.9; HG 2025-07-30 -10.6; CL 2020-03-09 -9.1; CL 2020-04-20 -15.2; CL 2026-03-06 +9.0; NG 2018-11-14 +8.8
