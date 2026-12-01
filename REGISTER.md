@@ -39,3 +39,8 @@ node), UNI-002, PATH-A (CYP-CONTROL). CYP-AS-RUN reference: project 36133827, ba
 * In-browser derived sources for L1 parts 1/2 (output filter edits) and per-arm cfg files: reproducible from the
   committed templates plus the recorded settings; regeneration must be verified by checksum before being called
   identical.
+
+## Tactical and discretionary (added 2026-12-01)
+| ID | What | Status / verdict | Source (intake path) | QC |
+|---|---|---|---|---|
+| JP225 discretionary reconstruction (Nov 2026) | Bowen's 63 to 65 logged JP225 entries vs matched pool entries; frozen score H3c and rules H4, H6 on Dukascopy and his minute bars | REVIEWED read-only 2026-12-01: systematic surrogates all failed their own tests; his entries hit -0.5 ATR first more often (faded in holdout) and then reached +1 ATR more often (49% vs 28%, held in both halves); giveback and his actual P&L not measured; control matched on 3 features only | research/tactical/JP225-review.md; only surviving record is Colab notebook Untitled14.ipynb in Bowen's Drive. MISSING: the code packages, FROZEN_RULES.md, trade logs and written conclusions (local or Colab session files, not in Drive or the repo) | none (Colab) |
