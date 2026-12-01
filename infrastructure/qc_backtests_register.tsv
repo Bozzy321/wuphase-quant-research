@@ -193,6 +193,12 @@ project_id	backtest_id	name	status_note
 40237867	2629c940eadc81ce0b27a19d7d498006	XS-001 B-TC	XS-001 combined trend + carry XS, equal risk; CAGR +1.77 Sharpe 0.20 maxDD -35.6
 40237867	2592d200c52076a94a5e05e17ec3f9b3	XS-001 B-TCR	XS-001 combined trend + carry XS + RV, equal risk; CAGR +0.69 Sharpe 0.12 maxDD -39.0
 40226788	c0f38ae733a3490d31550b4e35d1edd9	LIVE shadow2 CE-M1-R0 to 2026-11-30	shadow v3.1-CE record-size fix observed: 25 SH keys, no error; save_record.py parse checked in scratch
-40239144	a7d27f0e8e94d2471e23f8e9c36b636e	XS PROBE	XS-002 universe probe (eligibility and yield alignment only, no positions); launched, not read (browser lost)
+40239144	a7d27f0e8e94d2471e23f8e9c36b636e	XS PROBE	XS-002 universe probe (eligibility and yield alignment only, no positions); read 2026-12-01 (eligible universe and YLAG 0, addendum-XS-002-universe.md)
 40226788	508a6c40faff3c468b3c3da6e1bdcac5	LIVE shadow2 CE-M1-R1 to 2026-11-30	shadow v3.1-CE record-size fix observed: 25 SH keys, no error, all lines present
 40226788	f71422b12cf0bdee7e5ecd689937d9c2	LIVE shadow2 CE-M3-R1 to 2026-11-30	shadow v3.1-CE record-size fix observed: 25 SH keys, no error, all lines present
+40239144	f706ce2ffd3d4647cd71981c127c2260	XS CHK-T12	XS-002 harness reproduction check: equals XS-001 S-T12 (final 1,956,288, same fees and contracts)
+40239144	6338aa2a3778c9438209b3e218beaf3d	XS X2-S-CXS	XS-002 broad carry cross-sectional (28 eligible markets) at 1M; CAGR -4.85 Sharpe -0.42
+40239144	99095fbf23a1a18e33a792ab371933dd	XS X2-S-CTS	XS-002 broad carry time series at 1M; CAGR -0.42 Sharpe 0.01; 2010-16 Sharpe 0.86, 2017-26 -0.53
+40239144	e9fe5bbbf830de79553fcff33482851c	XS X2-B-TC	XS-002 T12 + broad CXS equal risk; CAGR -1.18 Sharpe -0.04
+40239144	a5543df0cd5dab2cb93d6f2e01e4c313	XS X2-B-TCT	XS-002 T12 + broad CTS equal risk; CAGR +2.20 Sharpe 0.25
+40239144	11a9984c465e48e0120bdc33a2a41343	XS X3-RVD	XS-003 DV01-neutral curve RV; CAGR -5.58 Sharpe -0.63; gross notional mean 10.3x, max 20x; margin max 44%
