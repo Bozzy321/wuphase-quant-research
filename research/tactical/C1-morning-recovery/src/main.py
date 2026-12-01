@@ -117,8 +117,8 @@ class C1MorningRecovery(QCAlgorithm):
         self.adays = {tk: deque(maxlen=10) for tk in MK}
         self.sess = defaultdict(int)
         self.rng = np.random.default_rng(20261201)
-        self.tr, self.done = {}, []
-        self.oid = {}
+        self.trd, self.done = {}, []
+        self.bysym = {}
         self.cnt = defaultdict(int)
         self.err = []
         self.maxmar = 0.0
@@ -156,7 +156,7 @@ class C1MorningRecovery(QCAlgorithm):
                     self.agg[tk] = [dt, b.open, b.high, b.low, b.close]
                 else:
                     a[2] = max(a[2], b.high); a[3] = min(a[3], b.low); a[4] = b.close
-            for tk, x in list(self.tr.items()):
+            for tk, x in list(self.trd.items()):
                 sec = self.securities[x["sym"]]
                 b = data.bars.get(x["sym"])
                 if b is None or x["ep"] is None:
@@ -220,7 +220,7 @@ class C1MorningRecovery(QCAlgorithm):
     def _enter(self, tk):
         try:
             p = self.pend.pop(tk, None)
-            if p is None or tk in self.tr:
+            if p is None or tk in self.trd:
                 return
             s, sd, kind = p
             f = self.F[tk]; sym = f.mapped
@@ -240,24 +240,24 @@ class C1MorningRecovery(QCAlgorithm):
                 self.cnt["skip_size"] += 1; return
             if float(self.securities[use].price) <= 0:
                 self.cnt["no_price"] += 1; return
-            openrisk = sum(x["q"] * x["mult"] * x["sd"] for x in self.tr.values() if not x["exited"])
+            openrisk = sum(x["q"] * x["mult"] * x["sd"] for x in self.trd.values() if not x["exited"])
             if openrisk + n * mult * sd > RCAP * self.portfolio.total_portfolio_value:
                 self.cnt["skip_risk"] += 1; return
             lt = self.securities[use].local_time
             op = lt - timedelta(minutes=1)
             first_end = (op.replace(minute=0, second=0, microsecond=0) + timedelta(hours=1))
             xt = first_end + timedelta(hours=3)
-            t = self.market_order(use, s * n, tag=f"entry {kind}")
-            self.tr[tk] = dict(tk=tk, sym=use, s=s, q=n, mult=mult, sd=sd, kind=kind, xt=xt, d0=self.time, ep=None, emid=None,
+            self.bysym[use] = tk
+            self.trd[tk] = dict(tk=tk, sym=use, s=s, q=n, mult=mult, sd=sd, kind=kind, xt=xt, d0=self.time, ep=None, emid=None,
                                hi=-1e18, lo=1e18, mfe=0.0, mae=0.0, pxx=None, last=None, stopped=False, exited=False, stop=None,
-                               fees=0.0, exec=0.0, cash=0.0, xmid=None, micro=use != sym, entry_ticket=t)
-            self.oid[t.order_id] = tk
+                               fees=0.0, exec=0.0, cash=0.0, xmid=None, micro=use != sym)
+            self.market_order(use, s * n, tag=f"entry {kind}")
             self.cnt["entries"] += 1
         except Exception:
             self.err.append(traceback.format_exc()[-300:])
 
     def _flat(self, tk, why):
-        x = self.tr.get(tk)
+        x = self.trd.get(tk)
         if x is None or x["exited"]:
             return
         try:
@@ -266,8 +266,7 @@ class C1MorningRecovery(QCAlgorithm):
             q = self.portfolio[x["sym"]].quantity
             x["exited"] = True; x["why"] = "stop" if x["stopped"] else why
             if q != 0:
-                t = self.market_order(x["sym"], -q, tag=f"exit {why}")
-                self.oid[t.order_id] = tk
+                self.market_order(x["sym"], -q, tag=f"exit {why}")
             if why == "close" or x["stopped"]:
                 pass
         except Exception:
@@ -277,8 +276,8 @@ class C1MorningRecovery(QCAlgorithm):
         try:
             if oe.status not in (OrderStatus.FILLED, OrderStatus.PARTIALLY_FILLED) or oe.fill_quantity == 0:
                 return
-            tk = self.oid.get(oe.order_id)
-            x = self.tr.get(tk) if tk else None
+            tk = self.bysym.get(oe.symbol)
+            x = self.trd.get(tk) if tk else None
             if x is None:
                 return
             sec = self.securities[oe.symbol]
@@ -292,7 +291,7 @@ class C1MorningRecovery(QCAlgorithm):
                 x["ep"], x["emid"] = px, mid
                 sp = px - x["s"] * x["sd"]
                 st = self.stop_market_order(x["sym"], -x["s"] * x["q"], sp, tag="stop")
-                x["stop"] = st; self.oid[st.order_id] = tk
+                x["stop"] = st
             else:
                 if x["stop"] is not None and oe.order_id == x["stop"].order_id:
                     x["stopped"] = True
@@ -321,20 +320,20 @@ class C1MorningRecovery(QCAlgorithm):
 
     def on_end_of_algorithm(self):
         try:
-            for tk, x in list(self.tr.items()):
+            for tk, x in list(self.trd.items()):
                 if x["ep"] is not None:
                     self._finalize(x)
-            self.tr = {}
+            self.trd = {}
         except Exception:
             self.err.append(traceback.format_exc()[-300:])
         self._report()
 
     def _sweep(self):
-        for tk, x in list(self.tr.items()):
+        for tk, x in list(self.trd.items()):
             if x["exited"] and self.portfolio[x["sym"]].quantity == 0 and self.time.date() > x["d0"].date():
                 if x["ep"] is not None:
                     self._finalize(x)
-                del self.tr[tk]
+                del self.trd[tk]
 
     def _report(self):
         st = self.set_runtime_statistic
