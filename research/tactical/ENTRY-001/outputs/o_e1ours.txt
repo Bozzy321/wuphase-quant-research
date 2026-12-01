@@ -1,0 +1,37 @@
+ENTRY-001 Task 2: our entries vs matched controls (amendment 2 pooled forward controls). EV in event-date daily vol; * = month-block 95% excludes 0.
+== A2D: episodes 2056 (closed 2037), total P&L 5,632,210, orders 42439 missing pages 0; entries with valid controls 1919
+long n975 ev/ctl F5 -0.05/-0.06 F20 -0.04/-0.07 | EV F1 +0.01[-0.04,+0.06] z+0.4 F5 +0.01[-0.14,+0.16] z+0.1 F20 +0.03[-0.39,+0.43] z+0.1 F60 +0.16[-0.69,+0.92] z+0.4 | MFE20 -0.24[-0.52,+0.02] MAE20 +0.38[+0.06,+0.68]* UB +1[-2,+5]
+10-16 n360: F1 +0.07[-0.03,+0.16] F5 +0.09[-0.12,+0.31] F20 +0.38[-0.31,+1.04] F60 +1.08[-0.32,+2.50]
+17-22 n276: F1 -0.01[-0.13,+0.12] F5 -0.04[-0.35,+0.25] F20 -0.14[-0.88,+0.61] F60 -0.16[-1.76,+1.23]
+23-26 n339: F1 -0.04[-0.09,+0.02] F5 -0.05[-0.33,+0.23] F20 -0.25[-0.98,+0.46] F60 -0.69[-2.05,+0.62]
+short n944 ev/ctl F5 +0.05/-0.05 F20 -0.05/+0.01 | EV F1 -0.01[-0.07,+0.04] z-0.4 F5 +0.10[-0.09,+0.30] z+1.0 F20 -0.06[-0.54,+0.43] z-0.3 F60 -0.16[-1.05,+0.76] z-0.3 | MFE20 -0.13[-0.53,+0.30] MAE20 +0.17[-0.08,+0.43] UB +0[-3,+4]
+10-16 n347: F1 +0.04[-0.06,+0.14] F5 -0.02[-0.32,+0.29] F20 -0.51[-1.32,+0.27] F60 -1.00[-2.51,+0.42]
+17-22 n282: F1 -0.03[-0.12,+0.06] F5 +0.50[+0.14,+0.91]* F20 +0.78[-0.08,+1.75] F60 +1.04[-0.73,+2.83]
+23-26 n315: F1 -0.05[-0.12,+0.03] F5 -0.12[-0.42,+0.17] F20 -0.28[-1.12,+0.53] F60 -0.15[-1.50,+1.15]
+by class F20 (both sides): ags n277 +0.20[-0.27,+0.70]; energy n269 -0.20[-0.62,+0.26]; equity n261 +0.26[-0.36,+0.86]; fx n395 +0.07[-0.35,+0.51]; metals n344 -0.33[-0.79,+0.16]; rates n373 -0.06[-0.42,+0.32]
+never-favourable closed losers (MFE < 1R): n1077, loss -8,604,620 (30% of all closed losses -28,733,571); median k 2 sessions
+10-16 long n200 -1,335k: direction 67/-645k, timing 40/-382k, management 2/-1k, sizing 1/-9k, execution 90/-297k
+10-16 short n205 -1,791k: direction 69/-1,021k, timing 33/-463k, management 0/+0k, sizing 0/+0k, execution 103/-306k
+17-22 long n143 -1,237k: direction 45/-587k, timing 34/-497k, management 0/+0k, sizing 0/+0k, execution 64/-154k
+17-22 short n134 -896k: direction 49/-512k, timing 21/-260k, management 1/-1k, sizing 0/+0k, execution 63/-124k
+23-26 long n196 -1,615k: direction 63/-780k, timing 59/-625k, management 1/-0k, sizing 1/-1k, execution 72/-210k
+23-26 short n199 -1,730k: direction 89/-1,193k, timing 33/-323k, management 1/-0k, sizing 1/-2k, execution 75/-211k
+all: direction 382 -4,738k (55%), timing 220 -2,550k (30%), management 5 -2k (0%), sizing 3 -13k (0%), execution 467 -1,302k (15%); mean e_k -1.29 vs c_k -0.08
+== M1: episodes 245 (closed 235), total P&L 1,504,652, orders 3936 missing pages 0; entries with valid controls 232
+long n122 ev/ctl F5 +0.19/+0.00 F20 +0.99/+0.20 | EV F1 +0.24[+0.07,+0.42]* z+2.6 F5 +0.18[-0.21,+0.60] z+0.9 F20 +0.79[-0.14,+1.85] z+1.6 F60 +1.08[-0.60,+2.98] z+1.2 | MFE20 +0.59[-0.07,+1.35] MAE20 +0.53[-0.00,+1.11] UB +12[+3,+20]*
+10-16 n40: F1 +0.06[-0.19,+0.29] F5 +0.38[-0.41,+1.04] F20 -0.21[-1.68,+1.11] F60 -0.42[-3.26,+2.03]
+17-22 n48: F1 +0.50[+0.18,+0.83]* F5 +0.12[-0.60,+0.89] F20 +1.25[-0.32,+2.77] F60 +0.99[-2.01,+4.32]
+23-26 n34: F1 +0.07[-0.21,+0.32] F5 +0.04[-0.58,+0.67] F20 +1.29[-0.63,+3.43] F60 +2.93[+0.29,+5.58]*
+short n110 ev/ctl F5 +0.11/-0.15 F20 +0.59/-0.42 | EV F1 -0.09[-0.23,+0.06] z-1.2 F5 +0.26[-0.19,+0.75] z+1.1 F20 +1.02[-0.22,+2.44] z+1.5 F60 +0.92[-1.09,+3.07] z+0.9 | MFE20 +0.90[-0.11,+2.15] MAE20 +0.42[-0.17,+1.06] UB -6[-16,+4]
+10-16 n42: F1 -0.12[-0.33,+0.17] F5 -0.03[-0.59,+0.64] F20 +1.20[-1.04,+4.13] F60 -0.21[-3.28,+3.59]
+17-22 n39: F1 +0.00[-0.27,+0.27] F5 +0.50[-0.42,+1.56] F20 +0.79[-1.19,+2.92] F60 +1.11[-1.54,+3.67]
+23-26 n29: F1 -0.19[-0.41,+0.03] F5 +0.44[-0.35,+1.05] F20 +1.55[+0.00,+3.51]* F60 +4.27[+0.25,+9.56]*
+by class F20 (both sides): ags n39 +0.96[-0.57,+2.55]; energy n30 +2.05[+0.25,+4.27]*; equity n36 +1.43[-0.69,+3.59]; fx n48 +1.17[-0.95,+3.60]; metals n38 -0.26[-1.55,+1.23]; rates n41 +0.09[-1.15,+1.28]
+never-favourable closed losers (MFE < 1R): n40, loss -565,329 (26% of all closed losses -2,204,080); median k 22 sessions
+10-16 long n8 -45k: direction 2/-16k, timing 3/-26k, management 0/+0k, sizing 0/+0k, execution 3/-3k
+10-16 short n8 -117k: direction 4/-66k, timing 2/-50k, management 0/+0k, sizing 0/+0k, execution 2/-1k
+17-22 long n6 -97k: direction 3/-29k, timing 3/-68k, management 0/+0k, sizing 0/+0k, execution 0/+0k
+17-22 short n11 -191k: direction 6/-146k, timing 4/-44k, management 0/+0k, sizing 0/+0k, execution 1/-1k
+23-26 long n2 -29k: direction 0/+0k, timing 2/-29k, management 0/+0k, sizing 0/+0k, execution 0/+0k
+23-26 short n5 -86k: direction 5/-86k, timing 0/+0k, management 0/+0k, sizing 0/+0k, execution 0/+0k
+all: direction 20 -343k (61%), timing 14 -217k (38%), management 0 +0k (-0%), sizing 0 +0k (-0%), execution 6 -5k (1%); mean e_k -5.29 vs c_k -0.97
