@@ -1,0 +1,60 @@
+HORIZON-001 Q3 attribution (h_real.py at 3eed1c1). Transcribed from QC output o_hz3.py (runs of spaces collapsed). Loss and P&L in USD k from fills.
+== A2D: closed 2037; losers 1748 -28,734k; winners 289 +32,163k; open 19 +2,203k
+ losers (first match): category | n | fill loss | share of loss | median life | of which repeated-unresolved (n, loss) | loss by period 10-16/17-22/23-26
+ L1 execution friction n 320 -2,396k 8% life 2 | rep 109 -453k | -1,459k/-492k/-445k
+ L2 excessive exposure n 554 -14,892k 52% life 19 | rep 219 -4,905k | -4,484k/-4,847k/-5,562k
+ L3 profit giveback n 169 -5,419k 19% life 19 | rep 40 -630k | -1,817k/-1,523k/-2,079k
+ L4 incorrect direction n 385 -4,195k 15% life 2 | rep 230 -1,125k | -1,539k/-962k/-1,694k
+ L5 unattractive opportunity n 73 -467k 2% life 3 | rep 42 -147k | -154k/-112k/-202k
+ L6 poor entry timing n 116 -948k 3% life 3 | rep 0 | -306k/-323k/-320k
+ L7 premature exit n 10 -32k 0% life 2 | rep 0 | -7k/-8k/-16k
+ L8 incompatible horizon n 116 -344k 1% life 1 | rep 0 | -151k/-94k/-100k
+ L? recent (no 60-bar outcome) n 5 -40k 0% life 2
+ repeated expenditure overlay total: n643 -7,269k (25% of losses)
+ winners: category | n | fill P&L | median life | capture (marks / available move, median) | giveback vu median | exit causes | T12 still = s at exit | post60 mean | P&L by period
+ W1 large-move capture n 47 +12,903k life 174 capture +1.00 giveback 22.30 | E2 28%, E3 11%, E4 13%, E5 13%, E6 36% | T12same 83% | post60 +6.04 | +3,203k/+6,715k/+2,986k
+ W2 environment-supported n 132 +13,369k life 104 capture +0.47 giveback 15.31 | E2 36%, E3 23%, E4 20%, E5 7%, E6 13% | T12same 65% | post60 +2.40 | +6,169k/+5,595k/+1,605k
+ W3 idiosyncratic n 110 +5,891k life 9 capture +0.16 giveback 2.61 | E2 29%, E3 38%, E4 14%, E5 5%, E6 14% | T12same 57% | post60 -1.54 | +2,995k/+2,364k/+531k
+ winners overall: capture median +0.37, sum marks / sum available +2.63 (actual size grows above entry size); top 10% of winners earn 60% of winner P&L
+ opportunity windows (|120-session move| >= 2 vol units) per family: day-weighted aligned/flat/opposite inside windows | net USD inside windows | outside (no-window days), per year
+ A aligned 85% flat 1% opposite 14% | inside +996k/yr outside -562k/yr
+ M aligned 76% flat 15% opposite 9% | inside +247k/yr outside -121k/yr
+ B5 aligned 4% flat 95% opposite 2% | inside +4k/yr outside -4k/yr
+ B20 aligned 10% flat 86% opposite 3% | inside +14k/yr outside -15k/yr
+ B60 aligned 22% flat 72% opposite 6% | inside +38k/yr outside -42k/yr
+ B120 aligned 35% flat 54% opposite 10% | inside +60k/yr outside -54k/yr
+ C aligned 44% flat 47% opposite 9% | inside +264k/yr outside -85k/yr
+ D aligned 44% flat 47% opposite 9% | inside +130k/yr outside -23k/yr
+== M1: closed 235; losers 136 -2,204k; winners 99 +3,005k; open 10 +704k
+ L1 execution friction n 16 -111k 5% life 105 | rep 0 | -73k/-13k/-24k
+ L2 excessive exposure n 17 -214k 10% life 146 | rep 0 | -59k/-111k/-44k
+ L3 profit giveback n 64 -1,345k 61% life 64 | rep 3 -138k | -357k/-550k/-438k
+ L4 incorrect direction n 31 -464k 21% life 23 | rep 7 -87k | -143k/-208k/-113k
+ L5 unattractive opportunity n 1 -12k 1% life 21 | rep 1 -12k
+ L6 poor entry timing n 5 -57k 3% life 20 | -12k/+0k/-45k
+ L8 incompatible horizon n 2 -2k 0% life 1
+ repeated expenditure overlay total: n11 -237k (11% of losses)
+ W1 large-move capture n 12 +680k life 116 capture +0.71 giveback 4.71 | E2' 8%, E5' 92% | T12same 92% | post60 +4.04 | +155k/+525k/+0k
+ W2 environment-supported n 47 +1,697k life 344 capture +0.59 giveback 5.60 | E2' 57%, E5' 43% | T12same 43% | post60 +1.74 | +927k/+578k/+193k
+ W3 idiosyncratic n 40 +627k life 76 capture +0.38 giveback 4.20 | E2' 68%, E5' 32% | T12same 32% | post60 -3.28 | +148k/+358k/+121k
+ winners overall: capture median +0.48, sum marks / sum available +0.62; top 10% of winners earn 45% of winner P&L
+ windows: A aligned 38% flat 53% opposite 9% | inside +69k/yr outside -14k/yr; M 25/72/3 +68k/-17k; B5 1/99/0 +2k/+1k; B20 4/95/2 +8k/+2k; B60 9/89/2 +15k/-5k;
+   B120 15/82/3 +29k/-11k; C 26/71/3 +75k/-22k; D 26/71/3 +54k/-12k
+== BASE: closed 1995; losers 1716 -2,995k; winners 279 +3,045k; open 9 +94k
+ L1 execution friction n 340 -357k 12% life 2 | rep 104 -68k | -231k/-85k/-41k
+ L2 excessive exposure n 499 -1,569k 52% life 17 | rep 204 -630k | -550k/-516k/-502k
+ L3 profit giveback n 122 -366k 12% life 11 | rep 36 -88k | -169k/-126k/-71k
+ L4 incorrect direction n 386 -399k 13% life 2 | rep 251 -229k | -164k/-125k/-110k
+ L5 unattractive opportunity n 91 -65k 2% life 2 | rep 54 -35k
+ L6 poor entry timing n 122 -163k 5% life 2 | -64k/-67k/-31k
+ L7 premature exit n 6 -1k 0% life 2
+ L8 incompatible horizon n 141 -71k 2% life 1 | -29k/-25k/-17k
+ L? recent n 9 -4k
+ repeated expenditure overlay total: n653 -1,051k (35% of losses)
+ W1 large-move capture n 45 +2,073k life 134 capture +2.55 giveback 48.66 | E3 27%, E4 27%, E5 27%, E6 20% | T12same 89% | post60 +3.31 | +692k/+1,039k/+342k
+ W2 environment-supported n 108 +613k life 26 capture +0.29 giveback 3.44 | E3 40%, E4 37%, E5 9%, E6 14% | T12same 77% | post60 +3.25 | +348k/+189k/+75k
+ W3 idiosyncratic n 126 +359k life 8 capture +0.19 giveback 2.69 | E3 49%, E4 37%, E5 9%, E6 6% | T12same 63% | post60 -3.24 | +141k/+96k/+123k
+ winners overall: capture median +0.29, sum marks / sum available +2.70; top 10% of winners earn 67% of winner P&L
+ windows: A aligned 40% flat 54% opposite 6% | inside +534k/yr outside -246k/yr; M 40/55/5 +225k/-109k; B5 3/96/1 +4k/-5k; B20 7/90/3 +12k/-25k;
+   B60 15/80/5 +22k/-48k; B120 24/68/8 +62k/-53k; C 31/64/6 +361k/-107k; D 31/63/6 +152k/-16k
+windows: 99, market-days 16440
