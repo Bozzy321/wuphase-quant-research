@@ -1,0 +1,43 @@
+# SIMPLE-001 research-node estimate, raw output lines (QC project 40208954, notebook simple001.ipynb, s1_node.py at 688082b,
+# read from project files s1n_part00..08 on 2026-12-01). SB failed to load (QC history returned no close column): universe B ran on 27 markets.
+loaded 6A 6B 6E 6J BTC(2017-12) BZ CL ES GC GE GF HE HG HO KE(2009-05) LE NG NKD NQ RB RTY(2017-07) SI VX(2011-01) ZB ZC ZF ZL ZM ZN ZS ZT ZW
+S1A|N-A-025|CAGR 0.66|vol 2.81|Sharpe 0.249|Calmar 0.079|maxDD -8.39|peak 2022-09-26 trough 2025-08-01 rec none|dd_dur 1060|uw 1179|final 1116834
+S1B|N-A-025|w1 -4.78|w3 -7.87|w5 -2.04|mskew 0.654|trades 654|tpy 39.1|top5 286.3|win 39.4|payoff 1.82|cost 0.18|margin 1.6 max 6.3
+S1C|N-A-025|2010-16 0.50 2.38 0.22 -4.61|2017-22 2.12 3.14 0.68 -3.03|2023-26 -1.30 2.93 -0.43 -7.36|P50 0.00|Pbelow 26.91|medW 1.033|dd5pct -7.6|months 196
+S1D|N-A-025|long 41211 short 75623|entries:654 entries_micro:332 exit_stop:650 signals:4007 skip_size:3353
+S1P|N-A-025|6A:-18 6B:-28 6E:8 6J:12 CL:-4 ES:19 GC:26 HG:-0 NG:14 NKD:31 NQ:40 RTY:-6 SI:-0 ZB:-2 ZC:34 ZF:9 ZN:3 ZS:0 ZT:4 ZW:-24
+S1A|N-A-050|CAGR 1.60|vol 7.28|Sharpe 0.254|Calmar 0.085|maxDD -18.70|peak 2022-09-26 trough 2025-08-01 rec none|dd_dur 1060|uw 1506|final 1303766
+S1B|N-A-050|w1 -11.82|w3 -17.58|w5 -10.25|mskew 0.661|trades 951|tpy 56.8|top5 330.7|win 37.9|payoff 1.88|cost 0.48|margin 4.6 max 14.6
+S1C|N-A-050|2010-16 1.13 6.34 0.21 -13.88|2017-22 5.24 8.06 0.67 -8.80|2023-26 -3.09 7.46 -0.38 -16.71|P50 0.00|Pbelow 30.39|medW 1.072|dd5pct -19.4|months 196
+S1D|N-A-050|long 98585 short 205181|entries:951 entries_micro:342 exit_stop:946 signals:1754 skip_size:803
+S1P|N-A-050|6A:-45 6B:-64 6E:17 6J:68 CL:-26 ES:22 GC:58 HG:11 NG:29 NKD:69 NQ:68 RTY:-15 SI:14 ZB:47 ZC:60 ZF:13 ZN:5 ZS:16 ZT:25 ZW:-68
+S1A|N-A-100|CAGR 3.90|vol 16.60|Sharpe 0.314|Calmar 0.101|maxDD -38.53|peak 2022-09-26 trough 2025-08-01 rec none|dd_dur 1060|uw 1518|final 1898372
+S1B|N-A-100|w1 -24.47|w3 -35.85|w5 -26.22|mskew 0.710|trades 1044|tpy 62.4|top5 355.8|win 37.9|payoff 1.86|cost 1.06|margin 10.8 max 33.1
+S1C|N-A-100|2010-16 4.93 14.94 0.40 -30.26|2017-22 10.22 17.83 0.64 -18.60|2023-26 -6.80 17.24 -0.32 -35.37|P50 0.23|Pbelow 28.09|medW 1.197|dd5pct -39.0|months 196
+S1D|N-A-100|long 195601 short 702770|entries:1044 entries_micro:344 exit_stop:1038 signals:1111 skip_size:67
+S1P|N-A-100|6A:-143 6B:-181 6E:27 6J:268 CL:73 ES:83 GC:160 HG:-81 NG:6 NKD:232 NQ:169 RTY:-59 SI:117 ZB:83 ZC:158 ZF:52 ZN:11 ZS:33 ZT:84 ZW:-194
+S1A|N-A-200|CAGR 6.04|vol 34.34|Sharpe 0.343|Calmar 0.094|maxDD -64.53|peak 2022-09-26 trough 2025-08-01 rec none|dd_dur 1060|uw 1535|final 2666878
+S1B|N-A-200|w1 -44.87|w3 -61.19|w5 -53.36|mskew 0.714|trades 1048|tpy 62.6|top5 576.2|win 37.9|payoff 1.78|cost 2.20|margin 22.7 max 56.3
+S1C|N-A-200|2010-16 8.53 31.80 0.42 -55.20|2017-22 18.56 35.64 0.66 -36.98|2023-26 -14.35 36.29 -0.24 -60.64|P50 31.31|Pbelow 33.25|medW 1.316|dd5pct -66.4|months 196
+S1D|N-A-200|long -32089 short 1698967|entries:1048 entries_micro:343 exit_stop:1042 signals:1064 skip_margin:13 skip_size:3
+S1P|N-A-200|6A:-509 6B:-541 6E:57 6J:956 CL:29 ES:140 GC:379 HG:-285 NG:-58 NKD:642 NQ:464 RTY:-297 SI:258 ZB:301 ZC:322 ZF:98 ZN:-13 ZS:-59 ZT:296 ZW:-512
+S1A|N-B-025|CAGR 0.92|vol 2.23|Sharpe 0.423|Calmar 0.218|maxDD -4.23|peak 2014-10-03 trough 2017-09-28 rec 2019-05-10|dd_dur 1185|uw 1184|final 1166217
+S1B|N-B-025|w1 -2.68|w3 -3.38|w5 -0.43|mskew 0.618|trades 536|tpy 32.0|top5 180.2|win 41.2|payoff 1.90|cost 0.25|margin 1.5 max 4.7
+S1C|N-B-025|2010-16 0.48 1.94 0.26 -4.16|2017-22 1.81 2.31 0.79 -2.73|2023-26 0.28 2.54 0.12 -3.51|P50 0.00|Pbelow 16.92|medW 1.043|dd5pct -4.6|months 196
+S1D|N-B-025|long 186218 short -20001|entries:536 entries_micro:205 exit_GE:1 exit_stop:529 signals:7558 skip_inelig:1954 skip_size:5068
+S1P|N-B-025|6E:15 BTC:-2 CL:-3 ES:17 GC:26 GE:20 GF:21 HE:30 HG:-0 KE:-14 LE:1 NG:11 NQ:23 RTY:1 SI:-0 VX:-13 ZC:33 ZL:2 ZM:20 ZN:3 ZS:0 ZW:-25
+S1A|N-B-050|CAGR 2.66|vol 6.58|Sharpe 0.432|Calmar 0.191|maxDD -13.98|peak 2022-03-08 trough 2025-06-24 rec 2026-05-12|dd_dur 1081|uw 1521|final 1552789
+S1B|N-B-050|w1 -7.94|w3 -12.19|w5 -12.03|mskew 0.923|trades 921|tpy 55.0|top5 212.6|win 38.0|payoff 2.09|cost 0.62|margin 4.8 max 16.0
+S1C|N-B-050|2010-16 2.34 5.40 0.45 -8.04|2017-22 4.10 7.24 0.59 -8.70|2023-26 1.00 7.28 0.17 -10.16|P50 0.00|Pbelow 21.14|medW 1.126|dd5pct -14.6|months 196
+S1D|N-B-050|long 557700 short -4911|entries:921 entries_micro:217 exit_GE:1 exit_stop:912 signals:4428 skip_inelig:1953 skip_size:1554
+S1P|N-B-050|6E:29 BTC:-4 BZ:62 CL:53 ES:25 GC:64 GE:54 GF:25 HE:46 HG:18 HO:38 KE:-42 LE:-11 NG:23 NQ:55 RB:-7 RTY:3 SI:24 VX:-42 ZC:74 ZL:34 ZM:75 ZN:8 ZS:25 ZW:-75
+S1A|N-B-100|CAGR 5.41|vol 15.63|Sharpe 0.416|Calmar 0.144|maxDD -37.54|peak 2022-03-08 trough 2025-06-24 rec none|dd_dur 1204|uw 1327|final 2417378
+S1B|N-B-100|w1 -19.44|w3 -31.09|w5 -24.90|mskew 1.434|trades 1093|tpy 65.3|top5 253.1|win 37.9|payoff 2.00|cost 1.37|margin 11.8 max 35.1
+S1C|N-B-100|2010-16 4.50 13.25 0.40 -22.38|2017-22 9.56 16.87 0.63 -19.91|2023-26 0.74 17.24 0.13 -27.42|P50 0.02|Pbelow 25.40|medW 1.264|dd5pct -34.2|months 196
+S1D|N-B-100|long 1751831 short -334453|entries:1093 entries_micro:218 exit_GE:1 exit_stop:1081 signals:3145 skip_inelig:1953 skip_risk:4 skip_size:95
+S1P|N-B-100|6E:53 BTC:77 BZ:141 CL:54 ES:89 GC:168 GE:133 GF:-21 HE:149 HG:-103 HO:204 KE:-145 LE:-75 NG:1 NQ:173 RB:110 RTY:9 SI:122 VX:-36 ZC:163 ZL:69 ZM:220 ZN:26 ZS:31 ZW:-198
+S1A|N-B-200|CAGR 9.09|vol 32.30|Sharpe 0.431|Calmar 0.142|maxDD -64.03|peak 2022-03-08 trough 2025-06-24 rec none|dd_dur 1204|uw 1521|final 4290633
+S1B|N-B-200|w1 -39.52|w3 -56.30|w5 -50.75|mskew 1.545|trades 1101|tpy 65.8|top5 337.5|win 37.8|payoff 1.92|cost 2.84|margin 25.2 max 66.3
+S1C|N-B-200|2010-16 7.75 28.39 0.41 -44.09|2017-22 17.30 34.27 0.64 -37.62|2023-26 -0.52 35.22 0.16 -51.95|P50 23.47|Pbelow 30.95|medW 1.456|dd5pct -62.3|months 196
+S1D|N-B-200|long 5198159 short -1907526|entries:1101 entries_micro:217 exit_GE:1 exit_stop:1089 signals:3096 skip_inelig:1953 skip_margin:37 skip_size:5
+S1P|N-B-200|6E:107 BTC:276 BZ:382 CL:6 ES:170 GC:436 GE:426 GF:-233 HE:512 HG:-371 HO:825 KE:-526 LE:-231 NG:6 NQ:507 RB:231 RTY:34 SI:281 VX:-129 ZC:341 ZL:135 ZM:695 ZN:89 ZS:-86 ZW:-591
