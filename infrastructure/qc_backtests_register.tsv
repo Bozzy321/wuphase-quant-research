@@ -218,3 +218,6 @@ project_id	backtest_id	name	status_note
 40276281	3abb7d2e92be10308bcd411974ce0455	FR M1-R1	FRONTIER-001 control: R1 sizing instead of R0 (M1, 10%)
 40276281	101d2b959ce83169836d7d01efa5764b	FR M1-R1-TV15	FRONTIER-001 recommended-architecture confirmation: M1, R1 sizing, 15%
 40276281	c7628423ec389b6facf9e7a4b5508a04	FR B-TV30	FRONTIER-001 BASE frontier 30%
+40276281	db5654255cd96926ef5176a312cddca4	FR B-TV15	FRONTIER-001 BASE frontier 15%
+40276281	2a4af2deaedadd594276ee470dad56fc	FR B-TV05	FRONTIER-001 BASE frontier 5%
+40276281	4c6eb85fab872fa0b2c32ea746ddb1d8	FR B-TV25	FRONTIER-001 BASE frontier 25%
