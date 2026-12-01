@@ -11,3 +11,4 @@
 | 3c1cdca01d2687ef178767c4e2a7a3e7 | dbbf9ae | A, 2024-Q1 | smoke test (amendment 2; 10 of 10 signals traded, ledger equals QC net) |
 | c223fc9d2c4bb6b7f5b9809986540744 | dbbf9ae | A, 2010-2026 | FINAL arm A (results/armA-c223fc9d.txt) |
 | ce1748ad098c43efa1f631eaf0889014 | dbbf9ae | B, 2010-2026 | FINAL arm B |
+| 976b77a1032c6dc6aa2146f84a401977 | dbbf9ae | C, 2010-2026 | FINAL arm C |
