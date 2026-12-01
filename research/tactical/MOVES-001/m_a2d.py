@@ -42,5 +42,5 @@ for typ in ("abrupt", "mixed", "gradual"):
             continue
         o.append(f"  {typ:7s} {p:5s} n {len(x):3d} aligned at start {x.al.mean():.0%} opposite {x.op.mean():.0%} aligned days in dev60 {x.al60.mean():.0%} | USD per episode: pre20 {x.pre.mean():+,.0f} first5 {x.first5.mean():+,.0f} dev60 {x.dev.mean():+,.0f} span {x.span.mean():+,.0f} | span total {x.span.sum() / 1e3:+,.0f}k")
 MA2D_OUT = "\n".join(o)
-save("o_mva2d", MA2D_OUT)
+save("o_mva2d" + globals().get("MSUF", ""), MA2D_OUT)
 print(MA2D_OUT)

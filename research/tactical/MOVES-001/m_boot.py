@@ -78,5 +78,5 @@ lines.append("episodes and CTA proxy (mean, sd over seeds):")
 for k, r in Cq.iterrows():
     lines.append(f"  {k} {r['mean']:.3f} ({r['std']:.3f})")
 MVB_OUT = "\n".join(lines)
-save("o_mvboot", MVB_OUT)
+save("o_mvboot" + globals().get("MSUF", ""), MVB_OUT)
 print(MVB_OUT[:1500])

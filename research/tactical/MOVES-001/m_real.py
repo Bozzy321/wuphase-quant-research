@@ -85,7 +85,7 @@ for s in sorted(DIRECTIONAL):
     a = np.array(a, float)
     o.append(f"direction reading {s}: share D equal to T12 {np.mean(agree):.0%}; F20 in D minus F20 in T12 on ON days {np.nanmean(a):+.3f}")
 MV1_OUT = "\n".join(o)
-save("o_mv1", MV1_OUT)
+save("o_mv1" + globals().get("MSUF", ""), MV1_OUT)
 # ---- episodes and CTA proxy
 E = ep_table(MPRE)
 o = [f"MOVES-001 episodes (starts 2010-01 to 2026-07, full 60-session window). total {len(E)}; per market-year {len(E) / (sum(((MPRE[t]['dates'] >= MD0) & (MPRE[t]['dates'] <= MD1)).sum() for t in MPRE) / 252):.2f}"]
@@ -139,5 +139,5 @@ for s in STATES:
                 acc[typ][2] += fw[d][m_].sum(); acc[typ][3] += m_.sum()
     o.append(f"  {s:6s} " + " ".join(f"{typ} ON {a[0] / max(a[1], 1):.2%} OFF {a[2] / max(a[3], 1):.2%}" for typ, a in acc.items()))
 MV2_OUT = "\n".join(o)
-save("o_mv2", MV2_OUT)
+save("o_mv2" + globals().get("MSUF", ""), MV2_OUT)
 print(MV1_OUT[:1500]); print(MV2_OUT[:1500])
