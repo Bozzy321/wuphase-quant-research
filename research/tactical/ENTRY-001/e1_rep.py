@@ -19,11 +19,11 @@ def evb(df, m, freq="M", B=2000):
     bs = bs[np.isfinite(bs)]
     return mu, np.percentile(bs, 2.5), np.percentile(bs, 97.5), bs.std()
 
-def cell(df, m, freq="M", z=False, pct=False):
+def cell(df, m, freq="M", z=False, pct=False, dec=2):
     mu, lo, hi, sd = evb(df, m, freq)
     if not np.isfinite(mu):
         return "na"
-    k = 100 if pct else 1; f = "{:+.0f}" if pct else "{:+.2f}"
+    k = 100 if pct else 1; f = "{:+.0f}" if pct else "{:+.%df}" % dec
     s = "*" if (lo > 0 or hi < 0) else ""
     return (f.format(mu * k) + "[" + f.format(lo * k) + "," + f.format(hi * k) + "]" + s + (f" z{mu / sd:+.1f}" if z and sd > 0 else ""))
 

@@ -26,7 +26,7 @@ def eload(tk):
     g.index = pd.to_datetime(g.index).normalize()
     g = g[~g.index.duplicated(keep="last")]
     tick = float(qb.securities[f.symbol].symbol_properties.minimum_price_variation)
-    return dict(df=g, tick=tick)
+    return dict(df=g, tick=tick, sym=f.symbol)
 
 def onset(c):
     return c & ~np.r_[False, c[:-1]]
