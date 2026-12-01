@@ -119,6 +119,7 @@ class C1MorningRecovery(QCAlgorithm):
         self.rng = np.random.default_rng(20261201)
         self.trd, self.done = {}, []
         self.bysym = {}
+        self.lastbar = {}
         self.dbg = []
         self.cnt = defaultdict(int)
         self.err = []
@@ -147,6 +148,8 @@ class C1MorningRecovery(QCAlgorithm):
                 tk = self.tk_of.get(s)
                 if tk:
                     self.refetch[tk] = True
+            for b in data.bars.values():
+                self.lastbar[b.symbol] = self.time
             for tk, f in self.F.items():
                 b = data.bars.get(f.symbol)
                 if b is None:
@@ -241,8 +244,8 @@ class C1MorningRecovery(QCAlgorithm):
                 self.cnt["skip_size"] += 1; return
             if float(self.securities[use].price) <= 0:
                 self.cnt["no_price"] += 1; return
-            ld = self.securities[use].get_last_data()
-            if ld is None or (self.time - ld.end_time).total_seconds() > 600:
+            lb = self.lastbar.get(use)
+            if lb is None or (self.time - lb).total_seconds() > 600:
                 self.cnt["stale"] += 1; return
             openrisk = sum(x["q"] * x["mult"] * x["sd"] for x in self.trd.values() if not x["exited"])
             if openrisk + n * mult * sd > RCAP * self.portfolio.total_portfolio_value:
