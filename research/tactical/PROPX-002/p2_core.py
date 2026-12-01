@@ -8,12 +8,10 @@ import numpy as np, pandas as pd, math
 exec(open(globals().get("MCORE", "m_core.py")).read(), globals())
 
 FAM = {"rates": -1, "fx": 1}
-PAIRS = [("CL", "ZQ", "rates"), ("CL", "GE", "rates"), ("CL", "SR3", "rates"),
-         ("BZ", "ZQ", "rates"), ("BZ", "GE", "rates"), ("BZ", "SR3", "rates"),
-         ("RB", "ZQ", "rates"), ("RB", "GE", "rates"), ("RB", "SR3", "rates"),
+PAIRS = [("CL", "GE", "rates"), ("BZ", "GE", "rates"), ("RB", "GE", "rates"),
          ("ZN", "6C", "fx"), ("ZN", "6S", "fx"), ("ZN", "6M", "fx"), ("ZN", "6N", "fx")]
-P2MK = ["CL", "BZ", "RB", "ZN", "ZQ", "GE", "SR3", "6C", "6S", "6M", "6N"]
-P2CLS = {"CL": "energy", "BZ": "energy", "RB": "energy", "ZN": "rates", "ZQ": "rates", "GE": "rates", "SR3": "rates",
+P2MK = ["CL", "BZ", "RB", "ZN", "GE", "6C", "6S", "6M", "6N"]
+P2CLS = {"CL": "energy", "BZ": "energy", "RB": "energy", "ZN": "rates", "GE": "rates",
          "6C": "fx", "6S": "fx", "6M": "fx", "6N": "fx"}
 FXF = ["6C", "6S", "6M", "6N"]
 

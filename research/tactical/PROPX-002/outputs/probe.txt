@@ -1,0 +1,21 @@
+PROPX-002 step 1 probes (transcribed from QC project files o_p2diag.py and o_p2diag2.py; long lines shortened, nothing else changed)
+p2_diag (continuous, Panama depth 0, LAST_TRADING_DAY): tk first last n tick mult rolls nbig(|r|>=8) | big days: date weekday dom r roll dln(front/next)
+ZQ: error 'time' (no data)   SR3: no data   SR1: no data   B: no data   DX: no data   FGBL: no data   FGBM: no data
+GE: 2008-01-02 2026-10-30 n4861 tick 0.0025 mult 2500 rolls 154 nbig 5 | 2015-09-17 r+11 q-0.0001; 2020-03-03 r+10; 2020-04-13 r+9; 2022-02-10 r-8; 2022-04-18 r-14 (no ratio jumps)
+BZ: 2008-01-02 2026-10-30 n4852 tick 0.01 mult 1000 rolls 192 nbig 1 | 2020-03-09 r-9
+RB: 2008-01-02 2026-10-30 n4852 tick 0.0001 mult 42000 rolls 201 nbig 0
+HO: 2008-01-02 2026-10-30 n4852 tick 0.0001 mult 42000 rolls 201 nbig 1 | 2022-03-09 r-9
+6C: 2008-01-02 2026-10-30 n4857 tick 5e-05 mult 100000 rolls 110 nbig 10 | 2011-11-15 Tu r-11 R0 q-0.0310; 2012-02-14 Tu r+9 q+0.0383; 2012-08-14 Tu r+9 q+0.0310; 2013-02-19 r-10 q-0.0284; 2014-02-18 r-15 q-0.0339; 2014-11-18 r-10 q-0.0224; ... 2015-05-19 r+8 q+0.0433; 2015-08-18 r-12 q-0.0580; 2017-02-14 r+9 q+0.0253
+6S: 2008-01-02 2026-10-30 n4857 tick 5e-05 mult 125000 rolls 67 nbig 1 | 2015-01-15 Th r+42 q-0.0011 (SNB, genuine)
+6M: 2008-01-02 2026-10-30 n4857 tick 1e-05 mult 500000 rolls 84 nbig 10 | 2010-11-15 Mo r+13 q+0.0496; 2011-08-15 r-9 q-0.0290; 2012-02-13 r+16 q+0.0864; 2012-05-14 r-11 q-0.0855; 2014-11-17 r-12 q-0.0263; 2015-08-17 r-19 q-0.0663; 2016-02-12 r-17 q-0.0876; 2016-11-14 r-13 q-0.0918; 2018-05-14 r-11 q-0.0679; 2018-11-19 r-13 q-0.0802
+6N: 2008-01-02 2026-10-30 n4857 tick 5e-05 mult 100000 rolls 65 nbig 0
+6L: 2008-01-09 .. n4852 rolls 163 nbig 10 (serial and other shifts through 2026-10-26)   6Z: rolls 3 nbig 22
+CL: 2008-01-02 2026-10-30 n4852 tick 0.01 mult 1000 rolls 202 nbig 3 | 2020-03-09 r-9; 2020-04-20 r-15; 2026-03-06 r+9
+p2_diag2:
+ZQ/cbot rows 0; ZQ/cme rows 0; SR3/cme rows 0; SR1/cme rows 0; FGBL/eurex rows 0; B/ice rows 0; DX/ice rows 0
+GE by year: 2020 n259 zero11% mabs0.0196 | 2021 n258 zero24% mabs0.0037 | 2022 n258 zero6% mabs0.0224 | 2023 n259 zero57% mabs0.0100 | 2024 n261 zero100% | 2025 n259 zero100% | 2026 n217 zero100%; last nonzero change 2023-06-16; level end 94.49
+contract-level (p2_fx.cl_series), days with |r|>=6:
+6C: 2008-01-04 2026-10-30 n4855 rolls 75 | 2020-03-09 r-7
+6S: 2008-01-04 2026-10-30 n4855 rolls 75 | 2011-08-09 r+7; 2011-09-06 r-8; 2015-01-15 r+42; 2025-04-03 r+6; 2025-04-10 r+7
+6M: 2008-01-04 2026-10-30 n4855 rolls 75 | 2016-11-09 r-8; 2024-06-03 r-7
+6N: 2008-01-04 2026-10-30 n4855 rolls 75 | 2020-03-12 r-6
