@@ -1,7 +1,7 @@
 # SIMPLE-001 research-node estimate (2026-12-01). Registered system (experiments/SIMPLE-001/registration.md plus
 # amendment-1) simulated on the clean held-contract chain (research/data-layer/wp_data.py), not native LEAN.
 # Run in the QC research environment (project 40208954) with: exec(open('s1_node.py').read())
-# Needs wp_data.py and s1n_stats.py (= SIMPLE-001 src/s1stats.py) in the project; qb = QuantBook().
+# Needs s1_wp_data.py (= research/data-layer/wp_data.py) and s1n_stats.py (= SIMPLE-001 src/s1stats.py) in the project; qb = QuantBook().
 # Approximations (stated in the results): fills at the stitched next open (always inside the bar's range); fees USD 2.00
 # per standard contract side and 0.50 per micro side (all in), plus 1 tick per contract side, rolls charged 2 sides;
 # micros from listing + 63 business days (MJY never, as in CE-002), sized by the exchange multiplier ratio; margin per
@@ -15,7 +15,7 @@ from AlgorithmImports import *
 
 if "qb" not in globals():
     qb = QuantBook()
-exec(open("wp_data.py").read(), globals())
+exec(open("s1_wp_data.py").read(), globals())   # repo research/data-layer/wp_data.py at fa2908b+ (ck 39365168)
 exec(open("s1n_stats.py").read(), globals())
 PID_OUT = 40208954
 
