@@ -90,7 +90,7 @@ for key in KEYS:
     for (tk, s), g in EP.groupby(["tk", "s"]):
         ENZ[(tk, s)] = hexz(FE[tk]["n"], g.t0.values)
 
-    def actual_path(i, e):
+    def actual_path(i, e, POS=POS):
         P = FE[e.tk]; n = P["n"]; t0 = int(e.t0); a = t0 + 1; q0 = e.q0 if e.q0 > 0 else 1.0
         last = n - 1 if e.open or e.t1 < 0 else min(int(e.t1), n - 1)
         pp = POS[e.tk][a:last + 1]; X = np.where(np.sign(pp) == e.s, pp / q0, 0.0)

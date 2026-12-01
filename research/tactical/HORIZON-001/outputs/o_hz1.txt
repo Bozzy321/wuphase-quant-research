@@ -1,0 +1,69 @@
+HORIZON-001 real data (h_real.py at 726de1b, research node project 40208954, horizon001.ipynb). Units: vol units (daily sd at the reference date). * = month-block 95% interval excludes 0.
+(Transcribed from the QC output file o_hz1.py; runs of spaces collapsed; the f130 F120 period means were cut off in the read.)
+predictive horizon by signal (direction = sign of signal at the close; next-open entry; net of 3 ticks; vol units; month-block 95%; (10-16/17-22/23-26 means)):
+ f20  F1 -0.05[-0.06,-0.05]* (-0.04/-0.07/-0.05) | F5 -0.04[-0.08,-0.01]* (-0.07/-0.01/-0.07) | F20 -0.01[-0.15,+0.13] (-0.15/+0.17/-0.08) | F60 +0.22[-0.09,+0.53] (+0.16/+0.58/-0.24) | F120 +0.75[+0.26,+1.21]* (+0.70/+1.21/+0.03)
+ f60  F1 -0.06[-0.07,-0.05]* (-0.06/-0.06/-0.06) | F5 -0.03[-0.07,+0.01] (-0.01/+0.01/-0.12) | F20 +0.07[-0.08,+0.22] (+0.10/+0.22/-0.22) | F60 +0.33[-0.05,+0.72] (+0.51/+0.49/-0.26) | F120 +0.98[+0.39,+1.57]* (+0.89/+1.51/+0.22)
+ f130 F1 -0.06[-0.07,-0.05]* (-0.06/-0.07/-0.06) | F5 -0.03[-0.08,+0.01] (-0.02/-0.00/-0.10) | F20 +0.08[-0.08,+0.25] (+0.12/+0.19/-0.18) | F60 +0.47[+0.10,+0.86]* (+0.40/+0.87/-0.04) | F120 +1.20[+0.64,+1.75]*
+ f260 F1 ... (-0.07/-0.06/-0.06) | F5 -0.00[-0.05,+0.04] (-0.01/+0.02/-0.02) | F20 +0.20[+0.04,+0.37]* (+0.19/+0.28/+0.09) | F60 +0.73[+0.32,+1.08]* (+0.84/+0.81/+0.37) | F120 +1.71[+1.16,+2.26]* (+1.61/+1.80/+1.75)
+ F    F1 -0.06[-0.07,-0.05]* (-0.06/-0.06/-0.06) | F5 -0.02[-0.07,+0.02] (-0.03/+0.02/-0.08) | F20 +0.14[-0.00,+0.29] (+0.14/+0.29/-0.10) | F60 +0.52[+0.14,+0.87]* (+0.57/+0.88/-0.14) | F120 +1.43[+0.89,+1.98]* (+1.25/+2.00/+0.80)
+ Fs   F1 -0.06[-0.07,-0.05]* (-0.07/-0.07/-0.06) | F5 -0.02[-0.06,+0.03] (-0.01/+0.01/-0.06) | F20 +0.15[+0.00,+0.32]* (+0.21/+0.21/-0.03) | F60 +0.63[+0.24,+0.99]* (+0.68/+0.83/+0.19) | F120 +1.44[+0.87,+2.01]* (+1.21/+1.76/+1.31)
+ T12  F1 -0.06[-0.07,-0.05]* (-0.07/-0.06/-0.06) | F5 +0.00[-0.04,+0.05] (+0.00/+0.02/-0.02) | F20 +0.23[+0.07,+0.40]* (+0.22/+0.28/+0.15) | F60 +0.72[+0.33,+1.08]* (+0.84/+0.79/+0.40) | F120 +1.65[+1.10,+2.18]* (+1.60/+1.72/+1.63)
+== A2D: episodes 2056 (closed 2037, open 19); fill P&L +5,632k; reconstruction: entry sign match 84%; TPV mark scale 0.361; median life closed 6 bars; never-favourable closed losers (MFE<1R) median life 2
+ entry thesis carrier (largest blend contribution in trade direction): n / fill P&L / median life / share T12-aligned / exit causes
+ f20 n 790 -748k life 7 T12-aligned 43% | E2 10%, E3 59%, E4 19%, E5 1%, E6 10%
+ f60 n 467 +1,378k life 8 T12-aligned 45% | E2 13%, E3 50%, E4 21%, E5 4%, E6 11%
+ f130 n 363 +2,363k life 5 T12-aligned 37% | E2 10%, E3 57%, E4 20%, E5 2%, E6 11%
+ f260 n 436 +2,640k life 6 T12-aligned 96% | E2 12%, E3 55%, E4 17%, E5 2%, E6 13%
+ components agreeing with the trade at entry (0-4): 0: n24 -131k | 1: n202 -847k | 2: n832 +2,655k | 3: n834 +1,406k | 4: n164 +2,548k
+ T12 aligned at entry: 54% (fill P&L aligned +3,872k, not aligned +1,761k)
+ exit cause | n | share | fill P&L | median life | T12 still = s at exit | Fs still = s | post5/20/60 gross mean | EV20 | EV60 (post minus pooled same-environment control)
+ E2 structural (Fs flip) n 232 11% +11,314k life 138 T12same 58% Fssame 0% | +0.03/+0.49/+0.69 | EV20 +0.59[-0.11,+1.28] EV60 +0.98[-0.33,+2.32]
+ E3 blend sign n 1139 56% -12,986k life 4 T12same 41% Fssame 32% | -0.10/-0.07/-0.24 | EV20 -0.09[-0.36,+0.19] EV60 -0.43[-0.92,+0.06]
+   blend-sign exits by driver (most negative component change since entry): fast20 666 (-8,909k), med60 279 (-2,299k), slow130 135 (-1,227k), slow260 59 (-551k)
+ E4 forecast fade n 393 19% -946k life 5 T12same 55% Fssame 67% | +0.03/+0.18/+0.32 | EV20 +0.01[-0.50,+0.51] EV60 -0.29[-1.23,+0.75]
+ E5 risk rescale n 46 2% +2,386k life 47 T12same 78% Fssame 83% | -0.17/+0.10/+0.84 | EV20 -0.13[-2.77,+2.69] EV60 +1.20[-3.12,+6.09]
+   risk-rescale exits by largest negative piece: IDM 0, volatility 15, class weight 15, capital 16
+ E6 unexplained n 227 11% +3,661k life 15 T12same 69% Fssame 86% | -0.08/-0.30/-0.70 | EV20 -0.02[-0.78,+0.74] EV60 -0.09[-1.61,+1.42]
+ all closed: T12 still = s at exit 49%; EV5 -0.06[-0.16,+0.03] EV20 +0.01[-0.19,+0.20] EV60 -0.16[-0.55,+0.20]
+ T12 still = s n 1008 +14,783k post5/20/60 +0.05/+0.22/+0.28 EV20 +0.18[-0.28,+0.66] EV60 +0.37[-0.39,+1.18]
+ T12 flipped n 1029 -11,354k post5/20/60 -0.17/-0.17/-0.38 EV20 -0.14[-0.57,+0.30] EV60 -0.68[-1.48,+0.14]
+ life <= 5 n 942 -3,204k post5/20/60 -0.05/+0.04/+0.21 EV20 -0.10[-0.38,+0.17] EV60 -0.34[-0.82,+0.10]
+ life > 60 n 279 +23,215k post5/20/60 +0.23/+0.32/+0.63 EV20 +0.21[-0.55,+0.93] EV60 +0.48[-0.85,+1.76]
+ entry 10-16: n763 T12same at exit 51% EV20 -0.05[-0.43,+0.33] EV60 -0.35[-1.02,+0.33] | causes E2 12%, E3 54%, E4 20%, E5 4%, E6 12%
+ entry 17-22: n599 T12same at exit 49% EV20 -0.02[-0.35,+0.31] EV60 +0.41[-0.18,+0.99] | causes E2 15%, E3 53%, E4 19%, E5 2%, E6 11%
+ entry 23-26: n675 T12same at exit 48% EV20 +0.10[-0.20,+0.40] EV60 -0.53[-1.23,+0.06] | causes E2 8%, E3 61%, E4 19%, E5 1%, E6 11%
+ reconstruction check: exits with calibrated target |n_c| < 0.5 among E3-E5: 23%
+== M1: episodes 245 (closed 235, open 10); fill P&L +1,505k; reconstruction: entry sign match 82%; TPV mark scale 0.712; median life closed 65 bars; never-favourable closed losers (MFE<1R) median life 22
+ T12 aligned at entry: 82% (fill P&L aligned +1,022k, not aligned +483k)
+ E2' structural (T12 flip) n 161 69% -560k life 45 T12same 0% Fssame 25% | -0.24/-0.68/-0.83 | EV20 -0.74[-1.66,+0.06] EV60 -1.19[-2.74,+0.31]
+ E5' risk/rounding/eligibility n 74 31% +1,361k life 104 T12same 100% Fssame 86% | -0.18/-0.87/-1.39 | EV20 -1.12[-2.57,+0.16] EV60 -2.05[-4.09,+0.08]
+ all closed: T12 still = s at exit 31%; EV5 -0.24[-0.56,+0.07] EV20 -0.87[-1.61,-0.15]* EV60 -1.49[-2.64,-0.36]*
+ T12 still = s n 74 +1,361k post5/20/60 -0.18/-0.87/-1.39 EV20 -1.12[-2.57,+0.16] EV60 -2.05[-4.09,+0.08]
+ T12 flipped n 161 -560k post5/20/60 -0.24/-0.68/-0.83 EV20 -0.74[-1.66,+0.06] EV60 -1.19[-2.74,+0.31]
+ life <= 5 n 13 +9k post5/20/60 -0.33/-1.74/-1.03 EV20 -1.23[-4.21,+0.91] EV60 +0.11[-4.40,+3.46]
+ life > 60 n 131 +1,542k post5/20/60 -0.26/-1.15/-1.13 EV20 -1.50[-2.59,-0.43]* EV60 -1.66[-3.24,-0.12]*
+ entry 10-16: n85 T12same at exit 40% EV20 -0.08[-1.45,+1.17] EV60 -0.19[-2.24,+1.89] | causes E2' 60%, E5' 40%
+ entry 17-22: n94 T12same at exit 30% EV20 -1.12[-2.13,-0.21]* EV60 -1.81[-3.24,-0.48]* | causes E2' 70%, E5' 30%
+ entry 23-26: n56 T12same at exit 21% EV20 -1.87[-3.51,-0.18]* EV60 -4.06[-6.62,-1.50]* | causes E2' 79%, E5' 21%
+== BASE: episodes 2004 (closed 1995, open 9); fill P&L +145k; reconstruction: entry sign match 84%; TPV mark scale 0.136; median life closed 4 bars; never-favourable closed losers (MFE<1R) median life 2
+ f20 n 768 -124k life 4 T12-aligned 29% | E3 61%, E4 33%, E5 2%, E6 4%
+ f60 n 357 -115k life 4 T12-aligned 40% | E3 50%, E4 37%, E5 7%, E6 6%
+ f130 n 346 +220k life 4 T12-aligned 64% | E3 57%, E4 33%, E5 6%, E6 4%
+ f260 n 533 +163k life 5 T12-aligned 98% | E3 56%, E4 34%, E5 3%, E6 7%
+ components agreeing with the trade at entry (0-4): 0: n29 -3k | 1: n202 -89k | 2: n890 +202k | 3: n760 -87k | 4: n123 +123k
+ T12 aligned at entry: 55% (fill P&L aligned +447k, not aligned -303k)
+ E3 blend sign n 1137 57% -823k life 3 T12same 49% Fssame 43% | -0.07/-0.27/-0.27 | EV20 -0.25[-0.57,+0.03] EV60 -0.31[-0.85,+0.20]
+   blend-sign exits by driver: fast20 675 (-252k), med60 282 (-387k), slow130 130 (-114k), slow260 50 (-70k)
+ E4 forecast fade n 676 34% +62k life 4 T12same 59% Fssame 64% | +0.05/+0.19/+0.42 | EV20 +0.10[-0.36,+0.55] EV60 +0.24[-0.59,+1.12]
+ E5 risk rescale n 81 4% +441k life 20 T12same 72% Fssame 81% | +0.17/-0.48/-0.04 | EV20 -0.30[-1.19,+0.63] EV60 -0.16[-2.15,+1.94]
+   risk-rescale exits by largest negative piece: IDM 1, volatility 32, class weight 21, capital 27
+ E6 unexplained n 101 5% +371k life 15 T12same 80% Fssame 85% | -0.06/+0.39/-0.57 | EV20 +0.36[-0.71,+1.34] EV60 -0.65[-2.27,+0.98]
+ all closed: T12 still = s at exit 55%; EV5 -0.02[-0.12,+0.08] EV20 -0.10[-0.31,+0.09] EV60 -0.14[-0.52,+0.20]
+ T12 still = s n 1096 +1,140k post5/20/60 +0.05/+0.24/+0.67 EV20 +0.09[-0.28,+0.48] EV60 +0.28[-0.54,+1.06]
+ T12 flipped n 899 -1,089k post5/20/60 -0.10/-0.50/-0.90 EV20 -0.33[-0.71,+0.05] EV60 -0.61[-1.39,+0.22]
+ life <= 5 n 1103 -662k post5/20/60 -0.06/-0.03/+0.06 EV20 -0.15[-0.44,+0.12] EV60 -0.14[-0.69,+0.40]
+ life > 60 n 151 +2,409k post5/20/60 +0.05/-0.50/+0.12 EV20 -0.68[-1.81,+0.34] EV60 -1.11[-2.51,+0.39]
+ entry 10-16: n729 T12same at exit 57% EV20 -0.04[-0.37,+0.29] EV60 -0.44[-0.99,+0.08] | causes E3 47%, E4 41%, E5 5%, E6 7%
+ entry 17-22: n670 T12same at exit 54% EV20 -0.31[-0.76,+0.06] EV60 +0.12[-0.68,+0.87] | causes E3 59%, E4 33%, E5 4%, E6 5%
+ entry 23-26: n596 T12same at exit 54% EV20 +0.06[-0.25,+0.38] EV60 -0.04[-0.60,+0.48] | causes E3 67%, E4 26%, E5 4%, E6 3%
+ reconstruction check: exits with calibrated target |n_c| < 0.5 among E3-E5: 53%
