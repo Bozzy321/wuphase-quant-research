@@ -1,0 +1,27 @@
+== S1 synthetic GARCH random walks with class factor: 10 surrogates; mechanical entries per surrogate 2,659; D limit binds 37% of days
+  gross B5    minus M: dP&L mean    +2.7k/yr (sd across seeds  11.7k), CI excl 0 in 0/10 | dSharpe mean +0.054 (sd 0.230), CI excl 0 in 0/10 | family Sharpe mean +0.028, M -0.027
+  gross B20   minus M: dP&L mean    +1.0k/yr (sd across seeds  14.4k), CI excl 0 in 0/10 | dSharpe mean -0.005 (sd 0.269), CI excl 0 in 0/10 | family Sharpe mean -0.032, M -0.027
+  gross B60   minus M: dP&L mean    +6.2k/yr (sd across seeds  14.4k), CI excl 0 in 0/10 | dSharpe mean +0.117 (sd 0.238), CI excl 0 in 0/10 | family Sharpe mean +0.090, M -0.027
+  gross B120  minus M: dP&L mean    +1.4k/yr (sd across seeds  14.3k), CI excl 0 in 0/10 | dSharpe mean +0.017 (sd 0.222), CI excl 0 in 1/10 | family Sharpe mean -0.010, M -0.027
+  gross C     minus M: dP&L mean    +8.1k/yr (sd across seeds  41.4k), CI excl 0 in 0/10 | dSharpe mean +0.042 (sd 0.248), CI excl 0 in 0/10 | family Sharpe mean +0.016, M -0.027
+  gross D     minus M: dP&L mean    +6.6k/yr (sd across seeds  34.1k), CI excl 0 in 0/10 | dSharpe mean +0.053 (sd 0.262), CI excl 0 in 0/10 | family Sharpe mean +0.026, M -0.027
+  net   B5    minus M: dP&L mean    +8.8k/yr (sd across seeds  11.7k), CI excl 0 in 0/10 | dSharpe mean -0.281 (sd 0.247), CI excl 0 in 1/10 | family Sharpe mean -0.535, M -0.254
+  net   B20   minus M: dP&L mean    +3.7k/yr (sd across seeds  14.4k), CI excl 0 in 0/10 | dSharpe mean -0.245 (sd 0.286), CI excl 0 in 1/10 | family Sharpe mean -0.499, M -0.254
+  net   B60   minus M: dP&L mean    -0.1k/yr (sd across seeds  14.2k), CI excl 0 in 0/10 | dSharpe mean -0.210 (sd 0.244), CI excl 0 in 2/10 | family Sharpe mean -0.464, M -0.254
+  net   B120  minus M: dP&L mean   -18.4k/yr (sd across seeds  14.2k), CI excl 0 in 2/10 | dSharpe mean -0.482 (sd 0.205), CI excl 0 in 6/10 | family Sharpe mean -0.737, M -0.254
+  net   C     minus M: dP&L mean    +6.7k/yr (sd across seeds  40.7k), CI excl 0 in 0/10 | dSharpe mean +0.150 (sd 0.253), CI excl 0 in 1/10 | family Sharpe mean -0.104, M -0.254
+  net   D     minus M: dP&L mean    +6.3k/yr (sd across seeds  34.1k), CI excl 0 in 0/10 | dSharpe mean +0.137 (sd 0.266), CI excl 0 in 1/10 | family Sharpe mean -0.117, M -0.254
+  M exit value EV20 : mean -0.009 (sd 0.075); intervals excluding 0: 1/10
+  M exit value EV60 : mean -0.050 (sd 0.140); intervals excluding 0: 2/10
+  M exit value EV(20, 'same') : mean +0.271 (sd 0.198); intervals excluding 0: 4/10
+  M exit value EV(60, 'same') : mean +0.391 (sd 0.380); intervals excluding 0: 3/10
+  M exit value EV(20, 'flip') : mean -0.263 (sd 0.238); intervals excluding 0: 4/10
+  M exit value EV(60, 'flip') : mean -0.455 (sd 0.402); intervals excluding 0: 5/10
+  M exit value EV(20, 'grad') : mean +0.053 (sd 0.217); intervals excluding 0: 0/10
+  M exit value EV(60, 'grad') : mean +0.156 (sd 0.565); intervals excluding 0: 0/10
+  M exit value EV(20, 'young') : mean -0.021 (sd 0.070); intervals excluding 0: 0/10
+  M exit value EV(60, 'young') : mean -0.089 (sd 0.104); intervals excluding 0: 1/10
+  M exit value EV(20, 'life<=5') : mean +0.013 (sd 0.090); intervals excluding 0: 1/10
+  M exit value EV(60, 'life<=5') : mean +0.048 (sd 0.172); intervals excluding 0: 1/10
+  M exit value EV(20, 'life>60') : mean +0.156 (sd 0.321); intervals excluding 0: 1/10
+  M exit value EV(60, 'life>60') : mean +0.245 (sd 0.457); intervals excluding 0: 0/10
