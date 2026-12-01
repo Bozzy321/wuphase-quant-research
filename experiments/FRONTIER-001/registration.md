@@ -55,9 +55,14 @@ Stress scenarios (defined now; impairment = a drawdown of 50% or more):
     book), each applied at the trough of the arm's historical maximum drawdown; reported: combined drawdown.
  B5 2008 replay: NOT run. QC history before 2009-06 is reserved untouched history (DD-006); spending it on a frontier
     diagnostic would destroy it. It is run only if the coordinator explicitly releases that window.
-FX data (DD-008/008b): the harness builds its signal series from individual contracts (DATAFIX), not from QC's
-continuous series, but the data-integrity session's verdict is binding. If no clean settings arrive, the frontier is also
-run with FX forecasts masked to 0 before 2017-03-01 (arms -FXM; 6M is not in the universe) and both are reported.
+Data basis (DD-008/008b): DATAFIX = True. The harness builds its signal and risk series from the contract its own roll
+rule holds (CYCLE months, roll 5 business days before last trade or first notice), not from QC's continuous series. The
+data-integrity session (research/data-layer/, commit fa2908b) found these held-contract signals clean in all 34 markets
+audited and found that DD-008 does not touch this harness, so the frontier is run once on them; the FX mask (FR_FXMASK,
+arms -FXM) is built but not run. No QC continuous setting is clean everywhere, so none is used.
+Amendment (coordinator, 2026-12-01 after the reset mandate 2026-12-01e, before any result): judge complete systems;
+keep the lifecycle part short (only what bears on which controls to keep); end with one recommended risk level and
+control set, stated with its stress results.
 
 ## 2. Risk-control attribution (one control at a time, ex-ante risk re-matched)
 Baselines M1-TV10 and B-TV10. Counterfactuals: M1-IDMX and B-IDMX (IDM cap off), M1-NCX and B-NCX (notional cap off;
