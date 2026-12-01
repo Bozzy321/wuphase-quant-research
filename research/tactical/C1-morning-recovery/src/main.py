@@ -1,6 +1,6 @@
 # C1 morning recovery: one native LEAN test at USD 1,000,000 (registration.md, committed 6ce68b6 before this code).
 # Arms by cfg.py: A long PB/LR, B short mirrors, C random-day long placebo; COSTK scales fees and slippage ticks.
-# Minute data, regular hours only, continuous futures (BACKWARDS_PANAMA_CANAL, LAST_TRADING_DAY). Signals from daily
+# Minute data, regular hours only, continuous futures (BACKWARDS_PANAMA_CANAL, OPEN_INTEREST per amendment 1). Signals from daily
 # regular-hours bars of the standard contract built from the continuous minute feed (history refetched after rolls).
 # Trades the mapped contract (standard or CE-002 micro). Results reported as runtime statistics (tables only).
 from AlgorithmImports import *
@@ -102,13 +102,13 @@ class C1MorningRecovery(QCAlgorithm):
         self.F, self.M, self.tk_of = {}, {}, {}
         for tk in MK:
             f = self.add_future(tk, Resolution.MINUTE, data_normalization_mode=DataNormalizationMode.BACKWARDS_PANAMA_CANAL,
-                                data_mapping_mode=DataMappingMode.LAST_TRADING_DAY, contract_depth_offset=0, extended_market_hours=False)
-            f.set_filter(0, 62)
+                                data_mapping_mode=DataMappingMode.OPEN_INTEREST, contract_depth_offset=0, extended_market_hours=False)
+            f.set_filter(0, 182)
             self.F[tk] = f; self.tk_of[f.symbol] = tk
             if tk in MIC:
                 m = self.add_future(MIC[tk], Resolution.MINUTE, data_normalization_mode=DataNormalizationMode.BACKWARDS_PANAMA_CANAL,
-                                    data_mapping_mode=DataMappingMode.LAST_TRADING_DAY, contract_depth_offset=0, extended_market_hours=False)
-                m.set_filter(0, 62)
+                                    data_mapping_mode=DataMappingMode.OPEN_INTEREST, contract_depth_offset=0, extended_market_hours=False)
+                m.set_filter(0, 182)
                 self.M[tk] = m
         self.win = {tk: None for tk in MK}
         self.refetch = {tk: True for tk in MK}
@@ -241,6 +241,9 @@ class C1MorningRecovery(QCAlgorithm):
                 self.cnt["skip_size"] += 1; return
             if float(self.securities[use].price) <= 0:
                 self.cnt["no_price"] += 1; return
+            ld = self.securities[use].get_last_data()
+            if ld is None or (self.time - ld.end_time).total_seconds() > 600:
+                self.cnt["stale"] += 1; return
             openrisk = sum(x["q"] * x["mult"] * x["sd"] for x in self.trd.values() if not x["exited"])
             if openrisk + n * mult * sd > RCAP * self.portfolio.total_portfolio_value:
                 self.cnt["skip_risk"] += 1; return
@@ -262,8 +265,7 @@ class C1MorningRecovery(QCAlgorithm):
         if x is None or x["exited"]:
             return
         try:
-            if x["stop"] is not None and not x["stopped"]:
-                x["stop"].cancel()
+            self.transactions.cancel_open_orders(x["sym"])
             q = self.portfolio[x["sym"]].quantity
             x["exited"] = True; x["why"] = "stop" if x["stopped"] else why
             if q != 0:
@@ -300,6 +302,7 @@ class C1MorningRecovery(QCAlgorithm):
                     x["stopped"] = True
                     if not x["exited"]:
                         x["exited"] = True; x["why"] = "stop"
+                        self.transactions.cancel_open_orders(x["sym"])
                 x["xmid"] = mid
                 if self.portfolio[x["sym"]].quantity == 0:
                     x["closed_at"] = self.time
