@@ -48,7 +48,9 @@ reconstructed blend has the episode's sign at 84% of entries (M1: T12 at 82%).
 
 Of the 1,139 blend-sign exits, 666 (-8.91M) were driven mainly by f20 falling, 279 by f60, 194 by the slow components.
 Risk rescaling closed almost nothing: 46 episodes, and IDM was the main piece in none of them (volatility 15, class weight
-15, capital 16). Mandatory caps cannot close a position in this harness (the notional cap only limits size); the only
+15, capital 16). Implementation clarification (harness rule, in h_real.py before any run): E3 is not applied to graduated A2-D
+positions, which by the harness hold through blend sign changes; they can only leave by E2 or through E4 to E6.
+Mandatory caps cannot close a position in this harness (the notional cap only limits size); the only
 mandatory exit is the graduated slow exit (E2). Caveat: the E4/E5 split rests on a crude scale reconstruction (only 23%
 of E3-E5 exits have a reconstructed target below half a contract), so E4 versus E5 is indicative; E2 and E3 are sign
 based and reliable.
