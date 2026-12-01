@@ -1,0 +1,17 @@
+MOVES-001 actual A2-D attribution, FX treatment v3 episode set and days (transcribed from QC file o_mva2d_fx3.py; al = aligned at start, op = opposite at start, ald = aligned share of days in the development window; USD per episode at USD 1M)
+  total USD/yr +69,815; ordinary days -193,807; inside spans +263,622
+  10-16: total +67,951/yr ordinary -105,967/yr spans +173,918/yr
+  17-22: total +166,935/yr ordinary -215,145/yr spans +382,080/yr
+  23-26: total -78,925/yr ordinary -320,922/yr spans +241,997/yr
+  abrupt  all   n  19 al 16% op 79% ald 30% | pre20 +178 first5 -1,114 dev60 +871 span +2,135 | tot +41k
+  abrupt  10-16 n   6 al 0% op 83% ald 37% | pre20 -268 first5 +424 dev60 +1,187 span +4,929 | tot +30k
+  abrupt  17-22 n  10 al 30% op 70% ald 32% | pre20 +2,283 first5 -2,153 dev60 +1,438 span +3,258 | tot +33k
+  abrupt  23-26 n   3 al 0% op 100% ald 11% | pre20 -5,950 first5 -727 dev60 -1,650 span -7,198 | tot -22k
+  mixed   all   n 174 al 45% op 49% ald 67% | pre20 +365 first5 -313 dev60 +10,718 span +16,945 | tot +2,948k
+  mixed   10-16 n  55 al 33% op 55% ald 63% | pre20 +522 first5 -142 dev60 +8,837 span +12,142 | tot +668k
+  mixed   17-22 n  79 al 53% op 43% ald 68% | pre20 +171 first5 -196 dev60 +11,864 span +20,628 | tot +1,630k
+  mixed   23-26 n  40 al 45% op 55% ald 72% | pre20 +532 first5 -782 dev60 +11,040 span +16,275 | tot +651k
+  gradual all   n  56 al 64% op 30% ald 82% | pre20 -2,333 first5 +297 dev60 +18,358 span +25,853 | tot +1,448k
+  gradual 10-16 n  24 al 67% op 21% ald 83% | pre20 -1,841 first5 +310 dev60 +18,794 span +22,913 | tot +550k
+  gradual 17-22 n  21 al 62% op 38% ald 78% | pre20 -2,750 first5 +498 dev60 +17,150 span +30,406 | tot +639k
+  gradual 23-26 n  11 al 64% op 36% ald 86% | pre20 -2,611 first5 -114 dev60 +19,713 span +23,576 | tot +259k
