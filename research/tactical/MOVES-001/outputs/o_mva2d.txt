@@ -1,0 +1,17 @@
+MOVES-001 actual A2-D (BD2 10M, marks basis, /10 for USD 1M); orders 42439 missing pages 0 (transcribed from QC file o_mva2d.py; al = aligned at start, ald = share of aligned days in the 60-session development window; USD per episode)
+  total USD/yr +92,638; ordinary days -190,507; inside spans +283,145
+  10-16: total +122,848/yr ordinary -95,915/yr spans +218,763/yr
+  17-22: total +166,906/yr ordinary -217,615/yr spans +384,522/yr
+  23-26: total -78,925/yr ordinary -320,922/yr spans +241,997/yr
+  abrupt  all   n  39 al 26% opposite 67% ald 44% | pre20 +1,185 first5 -615 dev60 +3,268 span +7,749 | span total +302k
+  abrupt  10-16 n  26 al 27% opposite 62% ald 53% | pre20 +1,586 first5 -11 dev60 +4,539 span +11,201 | span total +291k
+  abrupt  17-22 n  10 al 30% opposite 70% ald 32% | pre20 +2,283 first5 -2,153 dev60 +1,438 span +3,258 | span total +33k
+  abrupt  23-26 n   3 al 0% opposite 100% ald 11% | pre20 -5,950 first5 -727 dev60 -1,650 span -7,198 | span total -22k
+  mixed   all   n 179 al 45% opposite 50% ald 68% | pre20 +315 first5 -297 dev60 +10,625 span +16,852 | span total +3,016k
+  mixed   10-16 n  60 al 33% opposite 55% ald 62% | pre20 +464 first5 -159 dev60 +8,323 span +12,020 | span total +721k
+  mixed   17-22 n  79 al 53% opposite 43% ald 70% | pre20 +92 first5 -156 dev60 +12,164 span +20,813 | span total +1,644k
+  mixed   23-26 n  40 al 45% opposite 55% ald 72% | pre20 +532 first5 -782 dev60 +11,040 span +16,275 | span total +651k
+  gradual all   n  56 al 64% opposite 30% ald 82% | pre20 -2,333 first5 +297 dev60 +18,358 span +25,853 | span total +1,448k
+  gradual 10-16 n  24 al 67% opposite 21% ald 83% | pre20 -1,841 first5 +310 dev60 +18,794 span +22,913 | span total +550k
+  gradual 17-22 n  21 al 62% opposite 38% ald 78% | pre20 -2,750 first5 +498 dev60 +17,150 span +30,406 | span total +639k
+  gradual 23-26 n  11 al 64% opposite 36% ald 86% | pre20 -2,611 first5 -114 dev60 +19,713 span +23,576 | span total +259k
