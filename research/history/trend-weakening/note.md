@@ -42,3 +42,8 @@ The weakness is concentrated in time spent in weak or ambiguous trends, not in t
 points at participation and breadth (how much risk sits in weak-signal markets, how correlated the book is) rather than
 at faster or more elaborate signals; it is consistent with H-SLOWFREQ-001 and with AS-001's slow symmetric result.
 Any rule built on "trend size" would have to be registered and tested out of sample, not read off this table.
+
+
+Note added 2026-12-01 (DI-001): rerun on the clean data layer qualifies items 2 to 4: FX 2010-15 trend size and the
+2016-22 weak-trend losses were largely QC data artefacts (DD-009, DD-010); the decline and 2023-26 scarcity hold. See
+research/data-layer/reassessment.md. The text above is unchanged.
