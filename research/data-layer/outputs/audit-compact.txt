@@ -1,0 +1,60 @@
+DI-001 audit, compact transcription of QC project 40208954 files o_diaud0.py and o_diaud1.py (di_audit.py at 9379af6, kernel
+Foundation-Py-Default, 2026-12-01). Window 2008-01 to 2026-10; jump and stale counts from 2010-01.
+Per market: first year of clean series, r rolls/yr, g gap days, s stale days, q quote-open-outside-range days, w wide-open-spread
+days, v median held volume share / share of days below 0.25, big = clean |r|>=6 days (X = next contract did not confirm; see
+list below). Per mapping mode (LTD LAST_TRADING_DAY, OI OPEN_INTEREST, FDM FIRST_DAY_MONTH, OIA OPEN_INTEREST_ANNUAL): o % of
+days mapped off the trading cycle (serial or off-cycle month), sm days on which the mapped contract has no bar of its own (QC
+fills forward), v median volume share of the mapped contract, BP days with |series change - mapped contract's own change| > 3 sd
+under BACKWARDS_PANAMA_CANAL (years), BR/FP the same for BACKWARDS_RATIO / FORWARD_PANAMA_CANAL when different from BP (RAW
+equals BP on every market: the jumps are not roll adjustments), s % of days the 12-month sign differs from the clean series /
+% of days the 20-60-130-260 blend sign differs.
+6E 2008 r4.0 g0 s0 q72 w0 v0.99/4.4% big1 | LTD o66.6 sm1231 v0.02 BP19(10-17) s3.0/12.3 | OI o28.7 sm631 v0.99 BP12(10-17) s2.1/7.6 | FDM o66.9 sm1227 v0.01 BP19(10-17) s6.3/13.3 | OIA o0.0 sm0 v0.99 BP1(12-12) s0.5/1.7
+ES 2008 r4.0 g0 s2 q167 w0 v1.00/0.2% big3 | LTD o0 sm0 v1.00 BP0 s0.2/0.4 | OI BP0 s0.1/0.3 | FDM BP0 s0.1/0.2 | OIA BP0 s0.1/0.3
+NQ 2008 r4.0 g0 s4 q180 w0 v1.00/0.3% big2 | LTD o0.0 sm0 v1.00 BP0 s0.1/0.3 | OI o0.0 sm0 v1.00 BP0 s0.1/0.2 | FDM o0.0 sm0 v1.00 BP0 s0.0/0.3 | OIA o0.0 sm0 v1.00 BP1(14-14) s0.1/0.3
+RTY 2017 r4.0 g0 s2 q104 w0 v1.00/0.5% big2 | LTD o0.0 sm0 v1.00 BP0 s0.8/0.9 | OI BP0 s0.6/0.8 | FDM BP0 s0.6/1.0 | OIA BP0 s0.6/0.8
+NKD 2008 r4.0 g0 s3 q763 w244 v1.00/5.1% big3 | LTD o0.0 sm0 v1.00 BP0 s0.3/1.2 | OI BP1(14-14) s0.5/1.2 | FDM BP0 s1.1/2.3 | OIA BP1(14-14) s0.5/1.2
+ZT 2008 r4.0 g0 s1 q0 w0 v1.00/2.9% big3(X2) | LTD o0.0 sm0 v0.99 BP0 FP13(11-26) s6.6/12.7 | OI BP0 FP10(10-26) s1.2/3.5 | FDM BP0 FP10(10-26) s2.0/3.9 | OIA BP0 FP10(10-26) s1.2/3.5
+ZF 2008 r4.0 g0 s1 q1 w2 v1.00/3.7% big1(X1) | LTD o0.0 sm0 v1.00 BP0 FP4(14-24) s2.6/7.4 | OI BP1(11-11) FP1(20-20) s0.4/1.2 | FDM BP0 FP1(20-20) s0.5/1.1 | OIA BP1(11-11) FP1(20-20) s0.4/1.2
+ZN 2008 r4.0 g0 s1 q9 w0 v1.00/4.2% big1(X1) | LTD o0.0 sm0 v1.00 BP0 s0.9/2.7 | OI BP0 s0.4/0.9 | FDM BP0 s0.5/1.0 | OIA BP0 s0.4/0.9
+ZB 2008 r4.0 g0 s1 q83 w0 v1.00/4.0% | LTD o0.0 sm0 v1.00 BP0 FP3(14-19) s1.9/3.4 | OI BP0 FP4(14-22) s0.3/0.6 | FDM BP0 FP4(14-22) s0.3/0.7 | OIA BP0 FP4(14-22) s0.3/0.6
+6J 2008 r4.0 g0 s3 q115 w1 v1.00/4.4% big4 | LTD o66.6 sm1231 v0.01 BP16(10-17) s4.1/14.0 | OI o31.1 sm631 v0.99 BP9(10-17) BR8(10-17) s2.8/7.5 | FDM o66.9 sm1227 v0.01 BP18(10-16) s3.4/11.2 | OIA o0.0 sm0 v1.00 BP0 s0.6/1.1
+6B 2008 r4.0 g0 s0 q90 w1 v1.00/4.5% big1 | LTD o66.6 sm1231 v0.01 BP19(10-16) s4.0/13.2 | OI o28.1 sm631 v1.00 BP9(10-17) s2.7/7.1 | FDM o66.9 sm1227 v0.01 BP17(10-16) s4.8/13.5 | OIA o0.0 sm1 v1.00 BP3(11-14) s0.8/1.5
+6A 2008 r4.0 g0 s0 q183 w1 v1.00/4.5% big2 | LTD o66.6 sm1231 v0.01 BP20(10-17) BR19(10-17) s6.3/15.4 | OI o29.1 sm631 v1.00 BP11(10-17) s4.4/9.7 | FDM o66.9 sm1227 v0.01 BP20(10-17) s6.5/16.2 | OIA o0.0 sm39 v1.00 BP2(12-12) FP3(12-12) s1.6/2.9
+GC 2008 r6.0 g0 s0 q324 w0 v0.97/20.4% big3 | LTD o49.9 sm1 v0.00 BP0 s5.6/9.3 | OI o19.3 sm713 v0.94 BP0 s0.9/2.4 | FDM o50.1 sm0 v0.01 BP0 s1.2/3.1 | OIA o17.7 sm713 v0.97 BP0 s0.2/0.8
+SI 2008 r5.0 g0 s0 q777 w2 v0.97/3.6% big4 | LTD o58.0 sm1 v0.00 BP2(16-19) FP3(16-25) s6.3/11.8 | OI o31.7 sm308 v0.87 BP0 s2.6/3.9 | FDM o58.9 sm0 v0.01 BP0 s1.6/3.9 | OIA o17.7 sm307 v0.97 BP0 s1.7/1.9
+HG 2008 r5.0 g0 s0 q881 w2 v0.92/1.0% big1 | LTD o57.9 sm0 v0.00 BP0 s3.3/8.5 | OI o29.6 sm342 v0.82 BP0 s2.2/6.2 | FDM o59.0 sm0 v0.01 BP0 s1.1/4.0 | OIA o17.9 sm342 v0.91 BP0 s0.9/3.0
+CL 2008 r12.0 g0 s1 q719 w0 v0.79/7.2% big6 | LTD o0.0 sm0 v0.78 BP0 FP2(20-20) s2.9/5.4 | OI v0.78 BP0 FP3(20-26) s1.3/2.9 | FDM v0.78 BP0 FP2(20-20) s2.9/5.4 | OIA v0.16 BP0 FP4(12-22) s6.7/9.2
+NG 2008 r12.0 g0 s1 q1147 w4 v0.64/2.9% big3 | LTD o0.0 sm1 v0.64 BP0 FP16(15-26) s6.8/8.4 | OI v0.43 BP0 FP11(13-26) s3.3/8.3 | FDM v0.64 BP0 FP16(15-26) s6.8/8.4 | OIA v0.31 BP0 FP29(10-26) s3.4/8.8
+ZW 2008 r5.0 g0 s0 q504 w8 v0.73/1.7% | LTD o0.0 sm0 v0.65 BP0 FP5(17-21) s7.1/10.8 | OI v0.73 BP0 s1.8/3.1 | FDM v0.72 BP0 s2.8/5.0 | OIA v0.73 BP0 s1.9/3.1
+ZC 2008 r5.0 g0 s0 q329 w1 v0.63/5.8% | LTD o0.0 sm0 v0.52 BP0 FP22(11-26) s7.7/12.0 | OI v0.63 BP0 FP11(12-25) s1.7/4.5 | FDM v0.61 BP0 FP13(12-26) s2.8/6.0 | OIA v0.61 BP0 FP14(11-26) s2.5/6.2
+ZS 2008 r5.0 g0 s9 q320 w3 v0.67/0.6% big1 | LTD o17.4 sm0 v0.45 BP0 FP15(10-24) s10.6/15.7 | OI o8.5 v0.64 BP0 FP6(13-24) s2.4/7.3 | FDM o17.4 v0.60 BP0 FP10(10-23) s6.3/10.8 | OIA o0.0 v0.65 BP0 FP19(10-25) s2.9/6.1
+MES 2019 r4.0 g0 s2 q75 w0 v1.00/0.8% big1 | all modes o0 sm0 BP0; s 0.0-0.1 / 0.8-1.0
+MNQ 2019 r4.0 g0 s2 q93 w0 v1.00/0.8% big1 | all modes o0 sm0 BP0; s 0.0 / 0.6-0.7
+M2K 2019 r4.0 g0 s2 q103 w0 v1.00/0.7% big1 | all modes o0 sm0 BP0; s 0.2-0.6 / 1.1-1.3
+M6E 2009 r4.0 g0 s1 q52 w5 v0.99/4.9% big1 | all modes o0 sm0 BP0; s 1.1-1.4 / 1.8-1.9
+MJY 2010 r3.5 g0 s29 q109 w198 v1.00/3.4% big9(X8) | LTD sm14 BP1(24-24) | OI sm4 | FDM sm36 BP5(11-24) | OIA sm4; s 2.4-3.9 / 4.8-6.0 (some BR/FP comparisons failed on zero prices)
+M6B 2009 r4.0 g0 s9 q77 w52 v1.00/4.5% big1(X1) | LTD BP0 s2.1/3.2 | OI BP0 s1.9/3.3 | FDM BP5(12-13) s2.4/3.1 | OIA BP0 s1.9/3.3
+M6A 2009 r4.0 g0 s6 q166 w78 v1.00/4.6% big2(X1) | LTD BP0 s0.7/2.2 | OI BP0 s0.7/2.2 | FDM BP3(11-13) FP2(11-13) s1.4/4.3 | OIA BP0 s0.7/2.2
+MGC 2010 r6.0 g0 s1 q261 w6 v0.96/19.5% big3 | LTD sm16 v0.06 BP0 FP5(12-14) s11.9/17.9 | OI sm16 v0.95 BP0 s1.6/1.9 | FDM v0.95 BP0 s1.9/3.2 | OIA sm16 v0.94 BP0 FP1(18-18) s1.6/2.0
+SIL 2013 r4.9 g0 s3 q565 w122 v0.96/4.6% big4(X1) | LTD o57.7 sm127 v0.00 BP22(13-23) FP25(13-25) s8.4/18.9 | OI o16.3 sm83 v0.61 BP8(13-17) FP9(13-19) s4.8/10.0 | FDM o59.3 sm53 v0.03 BP14(13-19) BR13(13-19) FP15(13-20) s5.6/12.5 | OIA o0.0 sm7 v0.96 BP0 s1.3/3.4
+MCL 2021 r11.9 g0 s1 q207 w0 v0.93/15.2% big4 | all modes o0 sm0 v0.93 BP0; s 2.2-2.3 / 4.2-4.6
+6C 2008 r4.0 g0 s0 q47 w0 v0.99/3.0% big1 | LTD o66.9 sm1237 v0.00 BP18(11-17) s5.8/16.9 | OI o27.7 sm716 v0.99 BP14(10-17) s3.9/9.7 | FDM o66.9 sm1227 v0.01 BP17(10-17) s7.3/16.1 | OIA o3.0 sm129 v0.99 BP1(11-11) s1.4/3.2
+6S 2008 r4.0 g0 s0 q85 w7 v1.00/4.4% big5 | all modes o0 sm0 BP0; s 0.6-1.0 / 1.2-1.4
+6M 2008 r4.0 g0 s0 q114 w40 v1.00/3.7% big2 | LTD o66.6 sm685 v0.00 BP36(10-26) BR38 FP35 s9.4/21.1 | OI o30.4 sm370 v1.00 BP17(10-26) s9.2/15.6 | FDM o66.9 sm831 v0.00 BP37(10-24) s12.0/23.2 | OIA o4.0 sm174 v1.00 BP3(11-14) s2.6/4.4
+6N 2008 r4.0 g0 s1 q212 w193 v1.00/4.2% big1(X1) | LTD/OI/FDM o0 sm0 BP0; s 0.5-1.0 / 1.3-1.9 (OIA line truncated in transcription)
+Clean big days not confirmed by the next contract (all checked: the next contract was stale or had no bar; the moves are dated
+events): ZT 2018-05-29 +6, 2021-11-26 +6; ZF 2021-02-25 -9; ZN 2021-02-25 -6 (next -3); M6B 2016-06-24 -12; M6A 2020-03-12 -8;
+SIL 2013-06-20 -11; 6N 2020-03-12 -6; MJY 2010-12-22 to 2011-01-05 (+inf, +39, +14, -7: broken first bars), 2011-10-31 -6,
+2012-03-12 -12 (roll), 2014-10-31 -6, 2020-03-09 +7 (roll).
+Confirmed big days (next contract same sign, ratio 0.5 to 2): 6E 2014-09-04 -6 (next -6); ES 2018-02-05 -9, 2018-10-10 -7, 2025-04-09 +7.
+All clean-series days with |r| >= 6 from 2009-06 (r = change / lagged EWMA sd; "next" = next cycle contract's own change the
+same day in the same units; A = agrees):
+6E 2014-09-04 -6 (next -6) | 6J 2011-10-31 -7 (-7); 2014-10-31 -6 (-6); 2015-08-24 +6 (+6); 2020-03-09 +6 roll day (+7)
+6B 2016-06-24 -12 (-12) | 6A 2020-03-12 -8 (-10); 2025-04-04 -9 (-10) | 6C 2020-03-09 -7 (-7) | 6M 2016-11-09 -8 (-8); 2024-06-03 -7 (-7)
+6S 2011-08-09 +7 (+6); 2011-09-06 -8 (-8); 2015-01-15 +42 (+42); 2025-04-03 +6 (+8); 2025-04-10 +7 (+7) | 6N 2020-03-12 -6 (next stale)
+M6E 2014-09-04 -6 (-6) | M6A 2020-03-12 -8 (no bar); 2025-04-04 -9 (-9) | M6B 2016-06-24 -12 (next stale)
+NQ 2018-10-10 -6; 2025-04-09 +7 | RTY 2018-02-05 -7; 2020-03-09 -7 | NKD 2013-04-04 +6; 2014-10-31 +7; 2018-02-05 -8 (all A)
+ZT 2023-03-13 +7 (+11 A) | GC 2013-04-12 -6; 2013-04-15 -8; 2026-01-30 -8 | SI 2013-04-15 -7; 2020-08-11 -7; 2025-12-26 +6; 2026-01-30 -11
+HG 2025-07-30 -10 | CL 2019-09-16 +6; 2020-03-09 -9; 2021-11-26 -7; 2022-03-01 +6; 2022-03-09 -6; 2026-03-06 +9
+NG 2018-11-14 +9; 2018-11-15 -8; 2026-02-02 -7 | ZS 2026-03-16 -7 | MES, MNQ 2025-04-09 +7 | M2K 2020-03-09 -7
+MGC 2013-04-12 -6; 2013-04-15 -8; 2026-01-30 -8 | MCL 2021-11-26 -7; 2022-03-01 +6; 2022-03-09 -6; 2026-03-06 +9 (all A)

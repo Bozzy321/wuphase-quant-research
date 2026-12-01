@@ -37,17 +37,19 @@ CYCLE.update({"GC": (2, 4, 6, 8, 10, 12), "MGC": (2, 4, 6, 8, 10, 12), "SI": (3,
               "HG": (3, 5, 7, 9, 12), "CL": tuple(range(1, 13)), "NG": tuple(range(1, 13)), "MCL": tuple(range(1, 13)),
               "ZW": (3, 5, 7, 9, 12), "ZC": (3, 5, 7, 9, 12), "ZS": (1, 3, 5, 7, 11)})
 ROLL_BDAYS = 5
-# Exchange specifications (CME Group contract specs; QC prices grains in cents per bushel, so 50 USD per cent).
-SPEC = {"ES": (50, 0.25), "NQ": (20, 0.25), "RTY": (50, 0.1), "NKD": (5, 5.0), "ZT": (2000, 0.00390625 / 4),
-        "ZF": (1000, 0.0078125 / 4), "ZN": (1000, 0.015625 / 2), "ZB": (1000, 0.03125), "6E": (125000, 0.00005),
+# Exchange specifications (CME Group contract specs) in QC's price units: QC quotes grains in USD per bushel (5,000 bushels,
+# tick 0.0025 = 1/4 cent); Treasury ticks ZT 1/8, ZF 1/4, ZN 1/2 of 1/32, ZB 1/32. All 34 QC multipliers and ticks match.
+SPEC = {"ES": (50, 0.25), "NQ": (20, 0.25), "RTY": (50, 0.1), "NKD": (5, 5.0), "ZT": (2000, 0.00390625),
+        "ZF": (1000, 0.0078125), "ZN": (1000, 0.015625), "ZB": (1000, 0.03125), "6E": (125000, 0.00005),
         "6J": (12500000, 0.0000005), "6B": (62500, 0.0001), "6A": (100000, 0.00005), "6C": (100000, 0.00005),
         "6S": (125000, 0.00005), "6M": (500000, 0.00001), "6N": (100000, 0.00005), "GC": (100, 0.1),
-        "SI": (5000, 0.005), "HG": (25000, 0.0005), "CL": (1000, 0.01), "NG": (10000, 0.001), "ZW": (50, 0.25),
-        "ZC": (50, 0.25), "ZS": (50, 0.25), "MES": (5, 0.25), "MNQ": (2, 0.25), "M2K": (5, 0.1), "M6E": (12500, 0.0001),
+        "SI": (5000, 0.005), "HG": (25000, 0.0005), "CL": (1000, 0.01), "NG": (10000, 0.001), "ZW": (5000, 0.0025),
+        "ZC": (5000, 0.0025), "ZS": (5000, 0.0025), "MES": (5, 0.25), "MNQ": (2, 0.25), "M2K": (5, 0.1), "M6E": (12500, 0.0001),
         "MJY": (1250000, 0.000001), "M6B": (6250, 0.0001), "M6A": (10000, 0.0001), "MGC": (10, 0.1),
         "SIL": (1000, 0.005), "MCL": (100, 0.01)}
 # Documented QC limits that no loader can repair (masked as limit = True inside the window).
-LIMITS = {"GE": [("2023-06-16", "2100-01-01", "stale after the SOFR conversion; rows continue unchanged")]}
+LIMITS = {"GE": [("2023-06-16", "2100-01-01", "stale after the SOFR conversion; rows continue unchanged")],
+          "MJY": [("2008-01-01", "2011-02-01", "first bars broken (zero and jumping prices, DI-001)")]}
 QOUT_PCT, WIDE_PCT = 0.01, 0.01
 
 
