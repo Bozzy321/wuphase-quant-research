@@ -252,7 +252,7 @@ class C1MorningRecovery(QCAlgorithm):
             first_end = (op.replace(minute=0, second=0, microsecond=0) + timedelta(hours=1))
             xt = first_end + timedelta(hours=3)
             self.bysym[use] = tk
-            self.trd[tk] = dict(tk=tk, sym=use, s=s, q=n, mult=mult, sd=sd, kind=kind, xt=xt, d0=self.time, ep=None, emid=None,
+            self.trd[tk] = dict(op=op, tk=tk, sym=use, s=s, q=n, mult=mult, sd=sd, kind=kind, xt=xt, d0=self.time, ep=None, emid=None,
                                hi=-1e18, lo=1e18, mfe=0.0, mae=0.0, pxx=None, last=None, stopped=False, exited=False, stop=None,
                                fees=0.0, exec=0.0, cash=0.0, xmid=None, micro=use != sym)
             self.market_order(use, s * n, tag=f"entry {kind}")
@@ -292,7 +292,9 @@ class C1MorningRecovery(QCAlgorithm):
             mid = (bid + ask) / 2 if bid > 0 and ask > 0 and ask >= bid else px
             x["fees"] += fee; x["cash"] += -q * px * x["mult"]
             x["exec"] += (px - mid) * q * x["mult"]
+            x["slip"] = x.get("slip", 0.0) + COSTK * float(sec.symbol_properties.minimum_price_variation) * abs(q) * x["mult"]
             if x["ep"] is None:
+                x["delay"] = (sec.local_time - x["op"]).total_seconds() / 60.0
                 x["ep"], x["emid"] = px, mid
                 sp = px - x["s"] * x["sd"]
                 st = self.stop_market_order(x["sym"], -x["s"] * x["q"], sp, tag="stop")
@@ -315,7 +317,8 @@ class C1MorningRecovery(QCAlgorithm):
         sdv = x["sd"]
         rec = dict(d0=x["d0"], s=x["s"], kind=x["kind"], tk=x["tk"], pnl=pnl, gross=gross, fees=x["fees"], exec=x["exec"],
                    mfe=x["mfe"] / sdv, mae=x["mae"] / sdv, sd=sdv, why=x.get("why", "?"), micro=x["micro"], q=x["q"], mult=x["mult"],
-                   notional=abs(x["q"]) * x["mult"] * (x["ep"] or 0.0) * 2,
+                   notional=abs(x["q"]) * x["mult"] * (x["ep"] or 0.0) * 2, risk=abs(x["q"]) * x["mult"] * sdv,
+                   slip=x.get("slip", 0.0), delay=x.get("delay", np.nan),
                    up4=(x["pxx"] - x["ep"]) * x["s"] if x["pxx"] is not None and x["ep"] is not None else np.nan,
                    upc=(x["last"] - x["ep"]) * x["s"] if x["last"] is not None and x["ep"] is not None else np.nan)
         self.done.append(rec)
@@ -379,6 +382,15 @@ class C1MorningRecovery(QCAlgorithm):
                 X = [r for r in D if r["kind"] == kind]
                 if X:
                     st(f"C1 kind {kind}", f"n {len(X)} net {sum(r['pnl'] for r in X):,.0f} gross {sum(r['gross'] for r in X):,.0f}")
+            Dn = len(D) or 1
+            st("C1 risk", f"trades/yr {len(D) / 16.83:.1f} mean risk {np.mean([r['risk'] for r in D]) if D else 0:,.0f} total risk {sum(r['risk'] for r in D):,.0f} net/risk {sum(r['pnl'] for r in D) / max(sum(r['risk'] for r in D), 1):+.4f} gross/risk {sum(r['gross'] for r in D) / max(sum(r['risk'] for r in D), 1):+.4f}")
+            st("C1 costs", f"fees {sum(r['fees'] for r in D):,.0f} slip {sum(r['slip'] for r in D):,.0f} spread {sum(r['exec'] - r['slip'] for r in D):,.0f} entry delay min mean {np.nanmean([r['delay'] for r in D]) if D else 0:.1f} p90 {np.nanpercentile([r['delay'] for r in D], 90) if D else 0:.1f}")
+            cells = defaultdict(lambda: [0, 0.0, 0.0])
+            for r in D:
+                c = cells[(r["tk"], per(r))]; c[0] += 1; c[1] += r["pnl"]; c[2] += r["risk"]
+            cs = " ".join(f"{k[0]}|{k[1][:2]}:{v[0]}/{v[1] / 1e3:+.1f}/{v[2] / 1e3:.0f}" for k, v in sorted(cells.items()))
+            for i in range(0, len(cs), 190):
+                st(f"C1 cell{i // 190:02d}", cs[i:i + 190])
             bym = defaultdict(lambda: [0, 0.0, 0.0])
             for r in D:
                 bym[r["tk"]][0] += 1; bym[r["tk"]][1] += r["pnl"]; bym[r["tk"]][2] += r["gross"]
