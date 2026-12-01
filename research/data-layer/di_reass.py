@@ -1,5 +1,5 @@
 # DI-001 Part 2 (narrowed 2026-12-01e): trend scarcity and cross-market correlation (research/history/trend-weakening)
-# rerun on the clean layer. Runs trend_weakening.py unchanged twice: on wp_load's LTD Panama series (original) and on
+# rerun on the clean layer. Runs trend_weakening.py unchanged (uploaded as di_tw.py) twice: on wp_load's LTD Panama series (original) and on
 # wp_data contract chains (DI_E from di_audit.py, same window 2009-06-01 .. 2026-11-01). Only result tables leave QC.
 from AlgorithmImports import *
 import numpy as np, pandas as pd, math, json
@@ -7,7 +7,7 @@ if "qb" not in globals():
     qb = QuantBook()
 _res = []
 exec(open("wp_load.py").read(), globals())
-exec(open("trend_weakening.py").read(), globals())
+exec(open("di_tw.py").read(), globals())
 _res.append("ORIGINAL (wp_load: LAST_TRADING_DAY, BACKWARDS_PANAMA_CANAL)\n" + TW_OUT)
 P2_ORIG = P2
 P2 = {tk: DI_E[tk].close[(DI_E[tk].index >= "2009-06-01") & (DI_E[tk].index < "2026-11-01")] for tk in G}
@@ -35,7 +35,7 @@ for tk, p in P2.items():
     sig["P>MA200"] = np.sign(p - p.rolling(200).mean())
     sig["BLEND20-260"] = sum(np.sign(p - p.shift(h)) for h in (20, 60, 130, 260)) / 4.0
     SIG[tk] = (r, sig); SD[tk] = sd
-exec(open("trend_weakening.py").read(), globals())
+exec(open("di_tw.py").read(), globals())
 _res.append("CLEAN (wp_data contract chain, DATAFIX roll rule)\n" + TW_OUT)
 DIREASS_OUT = "\n".join(_res)
 print(DIREASS_OUT)
