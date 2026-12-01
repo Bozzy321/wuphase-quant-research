@@ -13,5 +13,5 @@ for tk in ("6E", "6J", "6B", "6A"):
     sw = np.array([(x.month in (2, 5, 8, 11)) and (12 <= x.day <= 19) for x in d])
     o.append(f"{tk}: |r|>=4 days in serial window {int(((r >= 4) & sw & m).sum())} of {int((sw & m).sum())} days; outside {int(((r >= 4) & ~sw & m).sum())} of {int((~sw & m).sum())}")
 MPOST4_OUT = "\n".join(o)
-save("o_mvpost4", MPOST4_OUT)
+save("o_mvpost4" + globals().get("MSUF", ""), MPOST4_OUT)
 print(MPOST4_OUT)

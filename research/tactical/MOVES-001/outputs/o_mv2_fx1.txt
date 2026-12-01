@@ -1,0 +1,39 @@
+MOVES-001 episodes and CTA proxy, FX serial-expiry artefacts repaired (m_fix.py; transcribed from QC file o_mv2_fx.py; al = aligned at start, Fd = blend forecast in move direction at start, tot = span USD total, cap = dev60 / move)
+total 271; per market-year 0.81
+  10-16: n 106 (15.1/yr) abrupt 23 mixed 59 gradual 24; long 58 short 48; J3 median 0.327; first-5 share 0.027; jump start 11%
+  17-22: n 111 (18.5/yr) abrupt 11 mixed 79 gradual 21; long 61 short 50; J3 median 0.305; first-5 share 0.037; jump start 14%
+  23-26: n 54 (15.0/yr) abrupt 3 mixed 40 gradual 11; long 33 short 21; J3 median 0.305; first-5 share 0.088; jump start 17%
+  all: abrupt 37 mixed 178 gradual 56; J3 median 0.317; first-5 share 0.043; jump start 13%; mean move 16.54
+  equity: n 47 abrupt 8 mixed 26 gradual 13 long 30 short 17
+  rates: n 67 abrupt 3 mixed 53 gradual 11 long 35 short 32
+  fx: n 50 abrupt 20 mixed 25 gradual 5 long 20 short 30
+  metals: n 50 abrupt 4 mixed 35 gradual 11 long 34 short 16
+  energy: n 20 abrupt 0 mixed 13 gradual 7 long 9 short 11
+  ags: n 37 abrupt 2 mixed 26 gradual 9 long 24 short 13
+  abrupt long: n 12 by period 7/4/1; abrupt short: n 25 16/7/2; mixed long: n 104 34/46/24; mixed short: n 74 25/33/16; gradual long: n 36 17/11/8; gradual short: n 20 7/10/3
+CTA proxy (mechanical A2-D blend, constant risk, costs 1.5 ticks + fee, rolls not charged); USD per vol unit 670 (book daily sd USD 6,325)
+  book P&L a year USD +19,546; ordinary days -159,164; inside episode spans +178,710; Sharpe 0.19
+  10-16: book +10,818/yr ordinary -144,073/yr spans +154,891/yr
+  17-22: book +75,954/yr ordinary -153,571/yr spans +229,525/yr
+  23-26: book -54,610/yr ordinary -178,218/yr spans +123,608/yr
+  abrupt  all   n  37 al 32% (Fd -0.64) | pre20 +0.08 first5 -0.61 dev60 +3.78 span +7.94 | tot +197k; cap +0.22
+  abrupt  10-16 n  23 al 30% (Fd -0.52) | pre20 -1.16 first5 -0.14 dev60 +5.07 span +12.07 | tot +186k; cap +0.30
+  abrupt  17-22 n  11 al 27% (Fd -0.92) | pre20 +3.61 first5 -1.44 dev60 +1.28 span +2.88 | tot +21k; cap +0.07
+  abrupt  23-26 n   3 al 67% (Fd -0.56) | pre20 -3.34 first5 -1.17 dev60 +3.16 span -5.14 | tot -10k; cap +0.20
+  mixed   all   n 178 al 39% (Fd -0.20) | pre20 -0.01 first5 -0.41 dev60 +11.59 span +16.08 | tot +1,917k; cap +0.70
+  mixed   10-16 n  59 al 31% (Fd -0.26) | pre20 -0.17 first5 -0.27 dev60 +11.55 span +14.28 | tot +564k; cap +0.69
+  mixed   17-22 n  79 al 46% (Fd -0.09) | pre20 +0.01 first5 -0.25 dev60 +12.48 span +18.96 | tot +1,003k; cap +0.76
+  mixed   23-26 n  40 al 38% (Fd -0.34) | pre20 +0.18 first5 -0.94 dev60 +9.91 span +13.04 | tot +349k; cap +0.60
+  gradual all   n  56 al 61% (Fd +0.11) | pre20 -2.30 first5 +0.01 dev60 +17.30 span +23.63 | tot +886k; cap +1.06
+  gradual 10-16 n  24 al 75% (Fd +0.21) | pre20 -2.85 first5 -0.05 dev60 +19.17 span +23.09 | tot +371k; cap +1.18
+  gradual 17-22 n  21 al 52% (Fd +0.09) | pre20 -1.58 first5 +0.23 dev60 +15.97 span +27.09 | tot +381k; cap +0.98
+  gradual 23-26 n  11 al 45% (Fd -0.05) | pre20 -2.47 first5 -0.24 dev60 +15.78 span +18.18 | tot +134k; cap +0.96
+start-type rates within 20 sessions, ON vs OFF valid days (position direction), descriptive:
+  VOLUP  abrupt ON 1.26% OFF 0.24% gradual ON 0.77% OFF 1.07%
+  VOLDN  abrupt ON 0.53% OFF 0.20% gradual ON 0.72% OFF 1.14%
+  PROPC  abrupt ON 0.72% OFF 0.25% gradual ON 0.72% OFF 1.06%
+  PROPX  abrupt ON 0.64% OFF 0.26% gradual ON 0.64% OFF 1.08%
+  CORRHI abrupt ON 0.18% OFF 0.30% gradual ON 1.02% OFF 1.08%
+  TSCHG  abrupt ON 0.61% OFF 0.23% gradual ON 0.21% OFF 1.08%
+  VOLEXP abrupt ON 0.09% OFF 0.28% gradual ON 1.31% OFF 1.03%
+  OIEXP  abrupt ON 0.63% OFF 0.12% gradual ON 1.01% OFF 1.08%

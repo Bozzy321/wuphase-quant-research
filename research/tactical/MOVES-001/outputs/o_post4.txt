@@ -1,0 +1,7 @@
+MOVES-001 post-outcome check 3 (transcribed from QC file o_mvpost4.py): FX abrupt episodes remaining after repair v1 (|r| >= 8 and ratio change >= 100bp).
+Largest day in each development window (date, r, change of ln(front/next), inside the mid-quarter serial-expiry window days 12-19 of Feb/May/Aug/Nov):
+6E 2010-06-04: 2010-08-16 r +14.5 +572bp sw True | 6E 2012-03-08: 2012-05-14 r -7.9 -269bp True | 6E 2014-05-30: 2014-08-18 r -9.8 -129bp True | 6E 2014-12-10: 2015-02-26 r -5.8 -148bp False | 6E 2025-01-16: 2025-04-03 r +4.5 +26bp False
+6J 2013-02-15: 2013-05-13 r -20.8 -661bp True | 6J 2014-06-12: 2014-08-20 r -3.9 -82bp False | 6J 2015-06-01: 2015-08-24 r +9.6 +302bp False | 6J 2016-03-10: 2016-05-16 r +15.4 +443bp True | 6J 2017-01-18: 2017-02-13 r +9.2 +372bp True
+6B 2010-08-24: 2010-11-15 r +18.3 +446bp True | 6B 2012-12-11: 2013-02-20 r -7.6 -127bp False | 6B 2013-08-26: 2013-11-18 r +8.0 +141bp True | 6B 2014-06-12: 2014-08-18 r -9.3 -145bp True | 6B 2014-12-10: 2015-02-13 r -9.7 -195bp True | 6B 2016-08-24: 2016-11-14 r -11.1 -396bp True
+6A 2010-03-01: 2010-05-17 r -11.4 -448bp True | 6A 2012-05-22: 2012-08-13 r +10.9 +398bp True | 6A 2014-08-28: 2014-11-19 r -4.7 -114bp True (list may continue; transcription cut at 1,000 characters)
+Reading: repair v1 was incomplete. Its |r| >= 8 condition is circular: once an earlier jump is removed, the EWMA sd falls and later jumps that had been below 8 sd become visible. Repair v2 drops the r condition.

@@ -1,0 +1,17 @@
+MOVES-001 actual A2-D attribution on the FX-repaired episode set (transcribed from QC file o_mva2d_fx.py; A2-D marks themselves are QC's unrepaired Panama marks)
+  total USD/yr +92,638; ordinary days -181,400; inside spans +274,038
+  10-16: total +122,848/yr ordinary -75,375/yr spans +198,223/yr
+  17-22: total +166,906/yr ordinary -216,035/yr spans +382,942/yr
+  23-26: total -78,925/yr ordinary -320,922/yr spans +241,997/yr
+  abrupt  all   n  37 al 32% opposite 62% ald 46% | pre20 +2,463 first5 -592 dev60 +2,935 span +5,326 | tot +197k
+  abrupt  10-16 n  23 al 39% opposite 52% ald 58% | pre20 +3,746 first5 +79 dev60 +4,460 span +8,244 | tot +190k
+  abrupt  17-22 n  11 al 27% opposite 73% ald 30% | pre20 +2,076 first5 -1,958 dev60 +997 span +2,639 | tot +29k
+  abrupt  23-26 n   3 al 0% opposite 100% ald 11% | pre20 -5,950 first5 -727 dev60 -1,650 span -7,198 | tot -22k
+  mixed   all   n 178 al 44% opposite 51% ald 67% | pre20 +306 first5 -296 dev60 +10,546 span +16,670 | tot +2,967k
+  mixed   10-16 n  59 al 31% opposite 58% ald 60% | pre20 +425 first5 -155 dev60 +8,207 span +11,490 | tot +678k
+  mixed   17-22 n  79 al 53% opposite 43% ald 69% | pre20 +103 first5 -156 dev60 +12,044 span +20,738 | tot +1,638k
+  mixed   23-26 n  40 al 45% opposite 55% ald 72% | pre20 +532 first5 -782 dev60 +11,040 span +16,275 | tot +651k
+  gradual all   n  56 al 64% opposite 30% ald 82% | pre20 -2,333 first5 +297 dev60 +18,358 span +25,853 | tot +1,448k
+  gradual 10-16 n  24 al 67% opposite 21% ald 83% | pre20 -1,841 first5 +310 dev60 +18,794 span +22,913 | tot +550k
+  gradual 17-22 n  21 al 62% opposite 38% ald 78% | pre20 -2,750 first5 +498 dev60 +17,150 span +30,406 | tot +639k
+  gradual 23-26 n  11 al 64% opposite 36% ald 86% | pre20 -2,611 first5 -114 dev60 +19,713 span +23,576 | tot +259k
