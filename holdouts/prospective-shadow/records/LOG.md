@@ -4,5 +4,6 @@
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-11-30 | recorded | recorded | recorded | recorded | recorded | n/a | n/a | n/a |  |
 | 2026-12-01 | MISSING | MISSING | MISSING | MISSING | MISSING | MISSING | MISSING | MISSING |  |
+| 2026-12-02 | MISSING | MISSING | MISSING | MISSING | MISSING | MISSING | MISSING | MISSING |  |
 
 Record files modified after their first commit (must be empty): none
