@@ -134,6 +134,9 @@ class WuPhasePolicy(QCAlgorithm):
                     store[d] = v
                     lag[(self.time.date() - d).days] += 1
                     return
+        if self.cnt["attr_miss"] == 0:
+            self.errors.append("no yield attribute; fields: " + ",".join(m for m in dir(y) if not m.startswith("_"))[:600])
+        self.cnt["attr_miss"] += 1
 
     def on_data(self, data):
         try:
